@@ -1,0 +1,28 @@
+{
+  "name": "getrestore-site",
+  "version": "1.0.0",
+  "description": "getrestore.ai, compiled from the Restore.ai Design canvas",
+  "scripts": {
+    "build": "node compiler/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preview": "node compiler/build.mjs && node compiler/preview.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marketech-Labs/getrestore-site.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Marketech-Labs/getrestore-site/issues"
+  },
+  "homepage": "https://github.com/Marketech-Labs/getrestore-site#readme",
+  "dependencies": {
+    "parse5": "7.3.0",
+    "preact": "10.29.8",
+    "preact-render-to-string": "6.8.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

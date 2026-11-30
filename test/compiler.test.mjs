@@ -1,0 +1,168 @@
+// One test per .dc.html feature the compiler supports (see the Design type's
+// format.md), plus the guards and a golden build of the canvas as approved.
+// UPDATE_GOLDEN=1 npm test rewrites test/golden/ after a reviewed change.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build } from '../compiler/build.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const CONFIG = {
+  stage: 'staging',
+  domains: { staging: 'new.example.com', production: 'example.com' },
+  home: 'Main',
+  routes: {},
+  tracking: { metaPixelId: '111', googleAdsId: 'AW-222' },
+};
+
+const page = (body, logic = 'class Component extends DCLogic {}', props = '{}') => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>T</title><script src="./support.js"></script></head>
+<body><x-dc>${body}</x-dc>
+<script type="text/x-dc" data-dc-script data-props='${props}'>${logic}</script></body></html>`;
+
+const vals = (obj) => `class Component extends DCLogic { renderVals() { return ${obj}; } }`;
+
+function site(files, config = CONFIG) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  for (const [f, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    fs.writeFileSync(path.join(root, f), content);
+  }
+  const res = build({ root, config });
+  return { ...res, read: (f) => fs.readFileSync(path.join(root, 'dist', f), 'utf8') };
+}
+
+const ok = (files, config) => {
+  const s = site(files, config);
+  assert.deepEqual(s.errors, []);
+  return s;
+};
+const fails = (files, pattern) => {
+  const s = site(files);
+  assert.ok(s.errors.some((e) => pattern.test(e)), `expected an error matching ${pattern}, got:\n${s.errors.join('\n')}`);
+};
+
+test('text holes, dotted paths and literals', () => {
+  const s = ok({ 'src/Main.dc.html': page('<p>{{ user.name }}/{{n}}/{{ true }}/{{ 7 }}</p>', vals("{ user: { name: 'Ana' }, n: 0 }")) });
+  assert.match(s.read('index.html'), /<p>Ana\/0\/true\/7<\/p>/);
+});
+
+test('an expression in a hole is an error', () => {
+  fails({ 'src/Main.dc.html': page('<p>{{ a + b }}</p>') }, /is an expression/);
+});
+
+test('attribute holes: whole value, interpolated, literal', () => {
+  const s = ok({ 'src/Main.dc.html': page('<div class="box {{cls}}" data-n="{{n}}" title="plain"></div>', vals("{ cls: 'on', n: 3 }")) });
+  assert.match(s.read('index.html'), /<div class="box on" data-n="3" title="plain"><\/div>/);
+});
+
+test('sc-if and sc-for with $index and per-item paths', () => {
+  const s = ok({
+    'src/Main.dc.html': page(
+      '<sc-if value="{{show}}"><b>yes</b></sc-if><sc-if value="{{hide}}"><i>no</i></sc-if><ul><sc-for list="{{items}}" as="it"><li>{{$index}}:{{it.label}}</li></sc-for></ul>',
+      vals("{ show: true, hide: false, items: [{ label: 'a' }, { label: 'b' }] }"),
+    ),
+  });
+  const html = s.read('index.html');
+  assert.match(html, /<b>yes<\/b>/);
+  assert.doesNotMatch(html, /<i>no<\/i>/);
+  assert.match(html, /<li>0:a<\/li><li>1:b<\/li>/);
+});
+
+test('events become handlers; onChange on an input fires on every keystroke', () => {
+  const s = ok({ 'src/Main.dc.html': page('<input value="{{v}}" onChange="{{set}}"><button onClick="{{go}}">x</button>', vals("{ v: '', set: () => {}, go: () => {} }")) });
+  const html = s.read('index.html');
+  assert.match(html, /"oninput":\{"h":\{"p":\["set"\]\}\}/);
+  assert.match(html, /"onclick":\{"h":\{"p":\["go"\]\}\}/);
+});
+
+test('an event bound to anything but one hole is an error', () => {
+  fails({ 'src/Main.dc.html': page('<button onClick="alert(1)">x</button>') }, /must be a single \{\{handler\}\}/);
+});
+
+test('boolean attributes written bare stay on', () => {
+  const s = ok({ 'src/Main.dc.html': page('<form novalidate><input required></form>') });
+  assert.match(s.read('index.html'), /<input required/);
+});
+
+test('links between artboards become routes; dead links fail', () => {
+  const s = ok(
+    {
+      'src/Main.dc.html': page('<a href="Trial.dc.html">t</a><a href="Trial.dc.html#f">f</a><a href="#top">a</a><a href="/privacy-policy">p</a>'),
+      'src/Trial.dc.html': page('<a href="/Main.dc.html">home</a>'),
+      'static/privacy-policy.html': '<html><head></head><body></body></html>',
+    },
+    { ...CONFIG, routes: { Trial: '/start-free-trial' } },
+  );
+  const html = s.read('index.html');
+  assert.match(html, /href="\/start-free-trial"/);
+  assert.match(html, /href="\/start-free-trial#f"/);
+  assert.match(s.read('start-free-trial.html'), /href="\/"/);
+  fails({ 'src/Main.dc.html': page('<a href="Nope.dc.html">x</a>') }, /no artboard Nope\.dc\.html/);
+  fails({ 'src/Main.dc.html': page('<a href="pricing">x</a>') }, /goes nowhere/);
+});
+
+test('dc-import mounts the sibling artboard with camelCased props', () => {
+  const s = ok({
+    'src/Main.dc.html': page('<dc-import name="Card" card-title="Hello" hint-size="100%,10px"></dc-import>'),
+    'src/Card.dc.html': page('<h2>{{t}}</h2>', 'class Component extends DCLogic { renderVals() { return { t: this.props.cardTitle }; } }'),
+  });
+  assert.match(s.read('index.html'), /<h2>Hello<\/h2>/);
+  fails({ 'src/Main.dc.html': page('<dc-import name="Ghost"></dc-import>') }, /has no Ghost\.dc\.html/);
+});
+
+test('data-props defaults reach this.props', () => {
+  const s = ok({ 'src/Main.dc.html': page('<p>{{w}}</p>', 'class Component extends DCLogic { renderVals() { return { w: this.props.weight }; } }', '{"weight":{"editor":"text","default":"400"},"$preview":{"width":1}}') });
+  assert.match(s.read('index.html'), /<p>400<\/p>/);
+});
+
+test('helmet styles and links go to <head>; style text is kept verbatim', () => {
+  const s = ok({ 'src/Main.dc.html': page('<helmet><style>a > b { color: red }</style></helmet><p>x</p>') });
+  assert.match(s.read('index.html'), /<head>[\s\S]*a > b \{ color: red \}[\s\S]*<\/head>/);
+});
+
+test('unsupported syntax and scripts fail', () => {
+  fails({ 'src/Main.dc.html': page('<sc-switch></sc-switch>') }, /not supported by the site compiler/);
+  fails({ 'src/Main.dc.html': page('<script>alert(1)</script>') }, /not allowed/);
+});
+
+test('only artboards and their assets may sit in src/, and no comments', () => {
+  fails({ 'src/Main.dc.html': page('<p>x</p>'), 'src/x.js': '' }, /src\/x\.js: this kind of file/);
+  fails({ 'src/Main.dc.html': page('<p>x</p>'), 'src/canvas.json': '{}' }, /canvas\.json holds the canvas notes/);
+  fails({ 'src/Main.dc.html': page('<!-- note --><p>x</p>') }, /HTML comment/);
+});
+
+test('a missing asset fails, including CSS url()', () => {
+  fails({ 'src/Main.dc.html': page('<div style="background: url(logos/a.png)"></div>') }, /"logos\/a\.png" is not a file/);
+  ok({ 'src/Main.dc.html': page('<div style="background: url(logos/a.png)"></div>'), 'src/logos/a.png': 'png' });
+});
+
+test('staging: noindex and tags that send nothing; production: live events', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>') };
+  const staging = ok(files).read('index.html');
+  assert.match(staging, /noindex/);
+  assert.doesNotMatch(staging, /fbq\('track'/);
+  assert.doesNotMatch(staging, /gtag\('config'/);
+  assert.match(staging, /autoConfig',false/);
+  const prod = ok(files, { ...CONFIG, stage: 'production' }).read('index.html');
+  assert.doesNotMatch(prod, /noindex/);
+  assert.match(prod, /fbq\('track','PageView'\)/);
+  assert.match(prod, /gtag\('config','AW-222'\)/);
+  assert.match(prod, /rel="canonical" href="https:\/\/example\.com\/"/);
+});
+
+test('golden: the approved canvas still compiles to the same pages', () => {
+  const root = path.join(here, 'fixtures');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'golden-'));
+  const res = build({ root, out: path.relative(root, out) });
+  assert.deepEqual(res.errors, []);
+  for (const p of res.pages) {
+    const got = fs.readFileSync(path.join(out, p.file), 'utf8');
+    const want = path.join(here, 'golden', p.file);
+    if (process.env.UPDATE_GOLDEN) fs.mkdirSync(path.dirname(want), { recursive: true }), fs.writeFileSync(want, got);
+    assert.equal(got, fs.readFileSync(want, 'utf8'), `${p.file} changed; review it, then UPDATE_GOLDEN=1 npm test`);
+  }
+});
