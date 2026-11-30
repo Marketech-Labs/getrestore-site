@@ -1,7 +1,7 @@
 // Ad tags injected into every page's <head>. Mirrors the Webflow site's custom
 // code. With live=false (staging) the tags load but send nothing: Google gets no
 // config call, Meta skips PageView and its automatic button-click events.
-export function trackingHead({ metaPixelId, googleAdsId }, live) {
+export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute }, live) {
   const out = [];
   if (googleAdsId) {
     // Staging skips the config call: with it, the Ads account's automatic events
@@ -16,8 +16,7 @@ export function trackingHead({ metaPixelId, googleAdsId }, live) {
   if (metaPixelId) {
     const events = live
       ? `fbq('track','PageView');
-if(location.pathname.indexOf('/start-free-trial')===0)fbq('track','ViewContent');
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mkt-link-clicked'))fbq('track','AddToCart');},true);
+${viewContentRoute ? `if(location.pathname.indexOf(${JSON.stringify(viewContentRoute)})===0)fbq('track','ViewContent');\n` : ''}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mkt-link-clicked'))fbq('track','AddToCart');},true);
 document.addEventListener('submit',function(e){if(e.target.closest&&e.target.closest('.mkt-form-submitted'))fbq('track','Lead');},true);`
       : `fbq('set','autoConfig',false,'${metaPixelId}');`;
     out.push(

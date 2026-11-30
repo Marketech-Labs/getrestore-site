@@ -38,6 +38,7 @@ function parseHole(expr, where, errors) {
 // "a {{b}} c" -> ["a ", {p:["b"]}, " c"]; a string with no holes stays a string.
 function parts(text, where, errors) {
   if (!text.includes('{{')) return text;
+  if (text.replace(HOLES, '').includes('{{')) errors.push(`${where}: a "{{" with no matching "}}".`);
   const out = [];
   let last = 0;
   for (const m of text.matchAll(HOLES)) {
@@ -72,6 +73,7 @@ export function compileDC(source, ctx) {
   };
 
   const checkCss = (css, n) => {
+    if (css.includes('/*')) errors.push(`${where(n)}: CSS comment. Comments stay in the canvas (the repo is public).`);
     for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) checkAsset(m[1].trim(), n);
   };
 
@@ -148,7 +150,7 @@ export function compileDC(source, ctx) {
       if (tag === 'sc-for') {
         const l = WHOLE.exec(attrOf(n, 'list') || '');
         const as = attrOf(n, 'as');
-        if (!l || !as || !PATH.test(as)) errors.push(`${where(n)}: <sc-for> needs list="{{name}}" and as="item".`);
+        if (!l || !as || !/^[A-Za-z_$][\w$]*$/.test(as)) errors.push(`${where(n)}: <sc-for> needs list="{{name}}" and as="item" (one plain name).`);
         out.push({ for: l ? parseHole(l[1], where(n), errors) : { v: [] }, as: as || 'item', c: convert(n.childNodes) });
         continue;
       }
@@ -163,6 +165,7 @@ export function compileDC(source, ctx) {
           continue;
         }
         imports.add(child);
+        if (n.childNodes.some((c) => c.nodeName !== '#text' || c.value.trim())) errors.push(`${where(n)}: <dc-import> must be empty; its content would be dropped.`);
         const a = convertAttrs({ ...n, attrs: n.attrs.filter((x) => x.name !== 'name') });
         const props = {};
         for (const k in a) props[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = a[k];
@@ -180,6 +183,10 @@ export function compileDC(source, ctx) {
         out.push({ e: 'style', a: convertAttrs(n), raw: css });
         continue;
       }
+      if (tag.includes('-') && n.namespaceURI === 'http://www.w3.org/1999/xhtml') {
+        errors.push(`${where(n)}: <${tag}> is not supported by the site compiler yet. Ask engineering to add it.`);
+        continue;
+      }
       out.push({ e: tag, a: convertAttrs(n), c: convert(n.childNodes) });
     }
     return out;
@@ -189,6 +196,9 @@ export function compileDC(source, ctx) {
   const html = doc.childNodes.find((c) => c.tagName === 'html');
   const headEl = html.childNodes.find((c) => c.tagName === 'head');
   const bodyEl = html.childNodes.find((c) => c.tagName === 'body');
+
+  for (const a of html.attrs) if (a.name !== 'lang') errors.push(`${ctx.file}: <html ${a.name}> is not supported; only lang.`);
+  for (const a of bodyEl.attrs) errors.push(`${ctx.file}: <body ${a.name}> is not supported; style the page's root element instead.`);
 
   const head = [];
   let title = '';

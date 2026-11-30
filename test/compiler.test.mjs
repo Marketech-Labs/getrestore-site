@@ -92,7 +92,7 @@ test('links between artboards become routes; dead links fail', () => {
   const s = ok(
     {
       'src/Main.dc.html': page('<a href="Trial.dc.html">t</a><a href="Trial.dc.html#f">f</a><a href="#top">a</a><a href="/privacy-policy">p</a>'),
-      'src/Trial.dc.html': page('<a href="/Main.dc.html">home</a>'),
+      'src/Trial.dc.html': page('<a href="/Main.dc.html">home</a><form id="f"></form>'),
       'static/privacy-policy.html': '<html><head></head><body></body></html>',
     },
     { ...CONFIG, routes: { Trial: '/start-free-trial' } },
@@ -152,6 +152,40 @@ test('staging: noindex and tags that send nothing; production: live events', () 
   assert.match(prod, /fbq\('track','PageView'\)/);
   assert.match(prod, /gtag\('config','AW-222'\)/);
   assert.match(prod, /rel="canonical" href="https:\/\/example\.com\/"/);
+});
+
+test('syntax the compiler would silently drop fails instead', () => {
+  fails({ 'src/Main.dc.html': page('<sc-for list="{{xs}}" as="a.b"></sc-for>') }, /one plain name/);
+  fails({ 'src/Main.dc.html': page('<p>{{ open</p>') }, /no matching "\}\}"/);
+  fails({ 'src/Main.dc.html': page('<my-widget></my-widget>') }, /<my-widget> is not supported/);
+  fails({ 'src/Main.dc.html': page('<dc-import name="Card"><p>lost</p></dc-import>'), 'src/Card.dc.html': page('<p>c</p>') }, /must be empty/);
+  fails({ 'src/Main.dc.html': page('<p>x</p>').replace('<body>', '<body class="dark">') }, /<body class> is not supported/);
+  fails({ 'src/Main.dc.html': page('<helmet><style>/* note */ a{}</style></helmet>') }, /CSS comment/);
+});
+
+test('two artboards on one route fail', () => {
+  const s = site({ 'src/Main.dc.html': page('<p>x</p>'), 'src/Demo.dc.html': page('<p>d</p>'), 'src/Other.dc.html': page('<p>o</p>') }, { ...CONFIG, routes: { Other: '/demo' } });
+  assert.ok(s.errors.some((e) => /claimed by both/.test(e)), s.errors.join('\n'));
+});
+
+test('rendered output is checked: links, anchors and files from renderVals()', () => {
+  fails({ 'src/Main.dc.html': page('<a href="{{to}}">x</a>', vals("{ to: 'Trial.dc.html' }")), 'src/Trial.dc.html': page('<p>t</p>') }, /comes from renderVals/);
+  fails({ 'src/Main.dc.html': page('<img src="{{logo}}" alt="">', vals("{ logo: 'logos/missing.png' }")) }, /"logos\/missing\.png" is not a page or a file/);
+  fails({ 'src/Main.dc.html': page('<a href="#nowhere">x</a>') }, /no element with id="nowhere"/);
+  ok({ 'src/Main.dc.html': page('<a href="#here">x</a><section id="here"></section>') });
+});
+
+test('static/ holds only top-level pages; dotfiles are ignored', () => {
+  fails({ 'src/Main.dc.html': page('<p>x</p>'), 'static/logo.png': 'x' }, /only top-level \.html pages/);
+  ok({ 'src/Main.dc.html': page('<p>x</p>'), 'src/.DS_Store': 'x', 'src/logos/.DS_Store': 'x' });
+});
+
+test('ViewContent fires on the configured route, which must exist', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Trial.dc.html': page('<p>t</p>') };
+  const cfg = { ...CONFIG, stage: 'production', routes: { Trial: '/start-free-trial' }, tracking: { ...CONFIG.tracking, viewContentRoute: '/start-free-trial' } };
+  assert.match(ok(files, cfg).read('index.html'), /indexOf\("\/start-free-trial"\)===0\)fbq\('track','ViewContent'\)/);
+  const s = site(files, { ...cfg, tracking: { ...cfg.tracking, viewContentRoute: '/gone' } });
+  assert.ok(s.errors.some((e) => /viewContentRoute "\/gone" is not a page/.test(e)), s.errors.join('\n'));
 });
 
 test('golden: the approved canvas still compiles to the same pages', () => {
