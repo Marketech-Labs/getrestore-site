@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore.ai — The first-party revenue engine for email</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/restore-ai/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500&amp;display=swap">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#141414}
+@property --t2{syntax:'<color>';inherits:true;initial-value:#63666a}
+@property --t3{syntax:'<color>';inherits:true;initial-value:#888b8d}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(20,20,20,0.1)}
+@property --card{syntax:'<color>';inherits:true;initial-value:#f5f5f5}
+@property --hl{syntax:'<color>';inherits:true;initial-value:#0000ff}
+@property --ac{syntax:'<color>';inherits:true;initial-value:#0000ff}
+@property --inv{syntax:'<color>';inherits:true;initial-value:#141414}
+@property --invfg{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --sq{syntax:'<color>';inherits:true;initial-value:#0000ff}
+@property --sq2{syntax:'<color>';inherits:true;initial-value:rgba(0,0,255,0.28)}
+@property --bxbg{syntax:'<color>';inherits:true;initial-value:#0000ff}
+@property --bxfg{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --grid{syntax:'<color>';inherits:true;initial-value:rgba(245,245,245,0)}
+@property --sq0{syntax:'<color>';inherits:true;initial-value:rgba(20,20,20,0.06)}
+
+body{margin:0;background:#ffffff;color:#141414;font-family:'Epilogue',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0000ff}a:hover{color:#0000cc}
+html{scroll-behavior:smooth}
+
+.rs-site,[data-bg="light"],[data-bg="gray"],[data-bg="dark"]{--bxbg:var(--ac);--bxfg:#ffffff}
+.rs-site,[data-bg="light"]{--gblue:#0000ff;--gpeak:rgba(0,0,255,0.07);--grid:rgba(245,245,245,0);--bg:#ffffff;--fg:#141414;--t2:#63666a;--t3:#888b8d;--line:rgba(20,20,20,0.1);--card:#f5f5f5;--hl:#0000ff;--ac:#0000ff;--inv:#141414;--invfg:#ffffff;--sq:#0000ff;--sq2:rgba(0,0,255,0.28);--sq0:rgba(20,20,20,0.06)}
+[data-bg="gray"]{--gblue:#0000ff;--gpeak:rgba(0,0,255,0.07);--grid:rgba(20,20,20,0);--bg:#f1f2f5;--fg:#141414;--t2:#63666a;--t3:#76797d;--line:rgba(20,20,20,0.1);--card:#ffffff;--hl:#0000ff;--ac:#0000ff;--inv:#141414;--invfg:#ffffff;--sq:#0000ff;--sq2:rgba(0,0,255,0.28);--sq0:rgba(20,20,20,0.07)}
+[data-bg="dark"]{--gblue:#8080ff;--gpeak:rgba(128,128,255,0.14);--grid:rgba(255,255,255,0);--bg:#141414;--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);--card:#1e1e1e;--hl:#ff0090;--ac:#ff4db0;--inv:#ffffff;--invfg:#141414;--sq:#2a2aff;--sq2:rgba(90,90,255,0.45);--sq0:rgba(255,255,255,0.06)}
+[data-bg="blue"]{--gblue:#ffffff;--gpeak:rgba(255,255,255,0.12);--grid:rgba(255,255,255,0);--bxbg:#ffffff;--bxfg:#141414;--bg:#0000ff;--fg:#ffffff;--t2:rgba(255,255,255,0.88);--t3:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.22);--card:#1414e6;--hl:#ffffff;--ac:#ffffff;--inv:#141414;--invfg:#ffffff;--sq:#ffffff;--sq2:rgba(255,255,255,0.4);--sq0:rgba(255,255,255,0.1)}
+.rs-site.bgfx{transition:--bg .9s cubic-bezier(0.22,0.61,0.36,1),--fg .9s,--t2 .9s,--t3 .9s,--line .9s,--card .9s,--hl .9s,--ac .9s,--inv .9s,--invfg .9s,--sq .9s,--sq2 .9s,--sq0 .9s,--bxbg .9s,--bxfg .9s,--grid .9s}
+.rs-site.bgfx [data-bg]{--gblue:inherit;--gpeak:inherit;--grid:inherit;--bxbg:inherit;--bxfg:inherit;--bg:inherit;--fg:inherit;--t2:inherit;--t3:inherit;--line:inherit;--card:inherit;--hl:inherit;--ac:inherit;--inv:inherit;--invfg:inherit;--sq:inherit;--sq2:inherit;--sq0:inherit}
+.rs-site.bgfx.th-gray{--gblue:#0000ff;--gpeak:rgba(0,0,255,0.07);--grid:rgba(20,20,20,0);--bg:#f1f2f5;--t3:#76797d;--card:#ffffff;--sq0:rgba(20,20,20,0.07)}
+.rs-site.bgfx.th-dark{--gblue:#8080ff;--gpeak:rgba(128,128,255,0.14);--grid:rgba(255,255,255,0);--bg:#141414;--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);--card:#1e1e1e;--hl:#ff0090;--ac:#ff4db0;--inv:#ffffff;--invfg:#141414;--sq:#2a2aff;--sq2:rgba(90,90,255,0.45);--sq0:rgba(255,255,255,0.06)}
+.rs-site.bgfx.th-blue{--gblue:#ffffff;--gpeak:rgba(255,255,255,0.12);--grid:rgba(255,255,255,0);--bxbg:#ffffff;--bxfg:#141414;--bg:#0000ff;--fg:#ffffff;--t2:rgba(255,255,255,0.88);--t3:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.22);--card:#1414e6;--hl:#ffffff;--ac:#ffffff;--inv:#141414;--invfg:#ffffff;--sq:#ffffff;--sq2:rgba(255,255,255,0.4);--sq0:rgba(255,255,255,0.1)}
+
+.rs-site{--eo:cubic-bezier(0.16,1,0.3,1);--ez:cubic-bezier(0.22,0.61,0.36,1);position:relative;overflow-x:clip;background:var(--bg);color:var(--fg)}
+.rs-site *{box-sizing:border-box}
+[data-bg]{background:var(--bg);color:var(--fg);position:relative}
+.rs-site.bgfx [data-bg]{background:transparent}
+.hl{color:var(--hl)}
+.alt{font-family:'Space Grotesk','Epilogue',system-ui,sans-serif}
+.disp{font-weight:var(--dw);letter-spacing:-0.045em;line-height:1.02}
+
+.lines{position:fixed;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));pointer-events:none;z-index:3}
+.lines i{display:block;border-left:1px solid var(--grid)}
+.lines i:first-child{border-left:0}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.c1{grid-column:1 / 2}.c2{grid-column:2 / 3}.c3{grid-column:3 / 4}.c4{grid-column:4 / 5}.c5{grid-column:5 / 6}
+.c2-5{grid-column:2 / 6}.c2-4{grid-column:2 / 5}.c2-3{grid-column:2 / 4}.c4-5{grid-column:4 / 6}.c1-3{grid-column:1 / 4}.c1-5{grid-column:1 / 6}.c3-5{grid-column:3 / 6}.c3-4{grid-column:3 / 5}
+.pad{padding:0 32px}
+.bt{border-top:1px solid var(--line)}
+.bb{border-bottom:1px solid var(--line)}
+
+.lbl{display:inline-flex;align-items:center;gap:12px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--t2)}
+.lbl svg{color:var(--fg);flex:0 0 auto}
+
+.sb{display:inline-flex;align-items:stretch;height:48px;border-radius:6px;overflow:hidden;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;transition:transform .2s var(--ez),box-shadow .25s var(--ez)}
+.sb .bx{width:48px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background .2s}
+.sb .bx svg{transition:transform .3s var(--eo)}
+.sb .tx{display:flex;align-items:center;padding:0 22px}
+.sb:hover{transform:translateY(-2px)}
+.sb:hover .bx svg{transform:rotate(45deg)}
+.sb:active{transform:translateY(0) scale(.98)}
+.sb.solid{background:var(--inv);color:var(--invfg)}
+.sb.solid .bx{background:var(--bxbg);color:var(--bxfg)}
+.sb.solid:hover{color:var(--invfg);box-shadow:0 14px 36px rgba(0,0,0,0.18)}
+.sb.line{box-shadow:inset 0 0 0 1px var(--fg);color:var(--fg)}
+.sb.line .bx{box-shadow:inset -1px 0 0 var(--fg)}
+.sb.line:hover{color:var(--fg);background:var(--card)}
+.sb:focus-visible,.nav a:focus-visible,.row:focus-visible,.pil:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+
+.hdr{position:fixed;left:0;right:0;top:0;z-index:40;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s,backdrop-filter .3s}
+.hdr.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{display:flex;height:24px;color:var(--fg)}
+.logo svg{height:100%;width:auto;display:block}
+.hdr-r{display:flex;align-items:center;gap:32px}
+.nav{display:flex;gap:28px}
+.nav a{color:var(--t2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav a:hover{color:var(--fg)}
+.hdr .sb{height:40px;font-size:14px}
+.hdr .sb .bx{width:40px}
+.hdr .sb .tx{padding:0 16px}
+
+.hero{position:relative;overflow:hidden;padding:168px 0 104px;min-height:720px}
+.stair{position:absolute;left:40%;top:140px;display:flex;flex-direction:column;gap:14px;font-size:34px;font-weight:400;letter-spacing:-0.03em;padding-left:32px}
+.stair span{display:block;color:var(--fg)}
+.stair span:nth-child(2){padding-left:24px}.stair span:nth-child(3){padding-left:48px}.stair span:nth-child(4){padding-left:72px}
+.hero-b{position:relative}
+.hero h1{font-size:96px;margin:0;max-width:820px}
+.hero .sub{font-size:18px;line-height:1.6;color:var(--t2);max-width:520px;margin:28px 0 36px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-v{position:absolute;right:32px;bottom:104px;width:calc(40% - 64px)}
+.hgrid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+.c{aspect-ratio:1;border-radius:4px;background:var(--sq0);display:block}
+.c.solid{background:var(--sq)}
+.c.half{background:var(--sq2)}
+.c.flag{background:#ff0090}
+.hero-cap{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--t3)}
+.hero-foot{position:absolute;right:32px;bottom:28px;font-size:12px;color:var(--t3)}
+.hero-note{position:absolute;left:32px;bottom:28px;font-size:12px;color:var(--t3)}
+
+.trust{align-items:center;min-height:120px}
+.trust .lbl{padding:0 32px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:marq 60s linear infinite}
+.track.rev{animation-direction:reverse}
+.marq:hover .track{animation-play-state:paused}
+.brand{font-size:28px;font-weight:500;letter-spacing:-0.04em;color:var(--t3);padding:0 40px;white-space:nowrap;transition:color .2s}
+.brand:hover{color:var(--fg)}
+.brand.logo-m:hover{background:var(--fg)}
+.brand.logo-m{display:block;flex:0 0 auto;padding:0;margin:0 40px;background:var(--t3);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;align-self:center}
+.trust .track{align-items:center}
+
+.ticker{padding:18px 0}
+.ri{display:flex;align-items:center;gap:12px;padding:0 28px;font-size:15px;color:var(--t2);white-space:nowrap}
+.ri b{color:var(--fg);font-weight:500;font-size:18px;letter-spacing:-0.02em}
+.ri em{font-style:normal;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3)}
+.ri .sqd{width:7px;height:7px;border-radius:2px;background:var(--ac);display:block;margin-left:28px}
+
+.sec{padding:160px 0 120px}
+.sh h2{font-size:64px;margin:24px 0 0;max-width:820px}
+.sh p{font-size:17px;line-height:1.65;color:var(--t2);max-width:560px;margin:24px 0 0}
+.sh .btns{margin-top:36px}
+
+.scrub{font-size:52px;line-height:1.14;letter-spacing:-0.035em;font-weight:var(--dw);margin:0;max-width:1000px}
+.sw{opacity:calc(0.16 + 0.84 * clamp(0, var(--sp, 1) * var(--n, 30) - var(--i, 0), 1));transition:opacity .15s linear}
+.scrub-sub{font-size:17px;line-height:1.65;color:var(--t2);max-width:560px;margin:32px 0 0}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:120px;border-top:1px solid var(--line)}
+.pil{padding:36px 32px 40px;border-left:1px solid var(--line);text-decoration:none;color:var(--fg);display:flex;flex-direction:column;transition:background .3s}
+.pil:first-child{border-left:0}
+.pil:hover{background:var(--card);color:var(--fg)}
+.pil .art{height:240px;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px;margin:0 -32px 32px;padding:0 32px}
+.pgrid{display:grid;gap:7px;width:200px}
+.pgrid .c{border-radius:5px}
+.pil .pt{font-family:'Space Grotesk',system-ui,sans-serif;font-size:18px;font-weight:500;letter-spacing:0.02em}
+.pil .pk{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+.pil p{font-size:15px;line-height:1.6;color:var(--t2);margin:14px 0 28px;max-width:340px}
+.pil .ps{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+.pil .ps .n{font-size:48px;line-height:1;letter-spacing:-0.05em;font-weight:var(--dw)}
+.pil .ps .l{font-size:13px;color:var(--t2);margin-top:8px}
+.pil .go{width:40px;height:40px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:transform .3s var(--eo),background .3s,color .3s}
+.pil:hover .go{background:var(--inv);color:var(--invfg);transform:rotate(45deg)}
+.assure{display:flex;gap:28px;flex-wrap:wrap;padding:22px 32px;font-size:14px;color:var(--t2)}
+.assure span{display:inline-flex;align-items:center;gap:10px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:40px 32px 44px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .k{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3)}
+.stat .n{font-size:80px;line-height:1;letter-spacing:-0.06em;font-weight:var(--dw);margin-top:40px}
+.stat .n .u{color:var(--hl)}
+.stat .l{font-size:15px;color:var(--t2);margin-top:14px;line-height:1.5;max-width:220px}
+
+.pin{height:min(300vh,2100px);position:relative}
+.pin-in{position:sticky;top:0;height:min(100vh,940px);display:flex;align-items:center}
+.pin-in > .g5{width:100%;align-items:center}
+#data.anchor{height:0;scroll-margin-top:0}
+#problem{padding-top:0}
+#problem .pin-in,#journey .pin-in{flex-direction:column;justify-content:center;align-items:stretch;padding-top:84px}
+#problem .pin-head{margin-bottom:64px}
+#journey .pin-head{margin-bottom:44px}
+.pin-head h2{margin-top:0}
+.pin-head p{margin-top:16px}
+@media (max-height: 880px) and (min-width: 821px){.pin-head .disp{font-size:48px !important}#problem .pin-head,#journey .pin-head{margin-bottom:32px}.pin-head p{font-size:16px}}
+.rv.rd1{transition-delay:.15s !important}.rv.rd2{transition-delay:.3s !important}
+.plist{display:flex;flex-direction:column;padding:0 32px}
+.pli{appearance:none;background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;font:inherit;padding:14px 0;min-height:44px;font-size:15px;color:var(--t3);display:flex;align-items:center;gap:12px;cursor:pointer;position:relative;transition:color .3s,padding .35s cubic-bezier(0.16,1,0.3,1)}
+.pli::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:2px;background:var(--ac);transform:scale(0);transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+.pli:hover{color:var(--fg)}
+.pli.on{padding-left:16px}
+.pli.on::before{transform:scale(1)}
+.pli:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pli .k{padding-top:0 !important;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;padding-top:2px}
+.pli.on{color:var(--fg)}
+.pli.on .k{color:var(--ac)}
+.ctr{height:180px;overflow:hidden;margin-top:36px}
+.ctr-s{transition:transform .8s var(--eo)}
+.ctr-i{height:180px;display:flex;flex-direction:column;justify-content:center}
+.ctr-i .n{font-size:132px;line-height:1;letter-spacing:-0.06em;font-weight:var(--dw)}
+.ctr-i .n.sm{font-size:96px;padding-top:18px}
+.ctr-i .n s{text-decoration-color:#ff0090;text-decoration-thickness:10px}
+.ctr-i .l{font-size:17px;color:var(--t2);margin-top:6px}
+.pbar{display:flex;gap:6px;margin-top:28px;max-width:420px}
+.pbar i{height:3px;flex:1 1 0;background:var(--line);display:block;transition:background .4s}
+.pbar i.on{background:var(--ac)}
+.pnote{font-size:16px;line-height:1.55;color:var(--t2);margin:28px 0 0;max-width:420px}
+.pnote b{color:var(--fg);font-weight:500}
+.box{background:var(--card);border-radius:20px;padding:28px}
+.box-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
+.live i{width:7px;height:7px;border-radius:99px;background:#ff0090;display:block;animation:pulse 1.6s ease-in-out infinite}
+.loss{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.loss .c{transition:background .6s var(--ez),box-shadow .6s var(--ez),transform .6s var(--eo)}
+.loss.s1 .t1,.loss.s2 .t1,.loss.s2 .t2,.loss.s3 .t1,.loss.s3 .t2,.loss.s3 .t3,.loss.s4 .t1,.loss.s4 .t2,.loss.s4 .t3,.loss.s4 .t4{background:transparent;box-shadow:inset 0 0 0 1px var(--line);transform:scale(.82)}
+.loss.s1 .t1,.loss.s2 .t2,.loss.s3 .t3,.loss.s4 .t4{animation:lose .9s var(--ez)}
+
+.brk{display:flex;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.brk .ix{width:36px;height:36px;border-radius:8px;background:rgba(255,0,144,0.1);color:#d6007a;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.brk .t{font-size:18px;font-weight:500;letter-spacing:-0.02em}
+.brk .d{font-size:15px;color:var(--t2);margin-top:4px;line-height:1.5}
+.touches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.touch{padding:14px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.touch .tk{font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3)}
+.touch .tv{font-size:15px;font-weight:500}
+.thread{height:40px;position:relative;margin:0 16.6%}
+.thread i{position:absolute;inset:0;border:2px solid #0000ff;border-top:0;border-radius:0 0 14px 14px;transform-origin:top;transition:transform 1s var(--eo) .4s}
+.thread::after{content:"";position:absolute;left:50%;bottom:-16px;width:2px;height:16px;background:#0000ff}
+.profile{margin-top:16px;display:flex;gap:14px;align-items:center;padding:18px;border-radius:14px;background:#0000ff;color:#ffffff}
+.profile .pv{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.profile .a{font-size:17px;font-weight:500}
+.profile .b{font-size:14px;color:rgba(255,255,255,0.9);margin-top:2px}
+.rv-on .stitch .thread i{transform:scaleY(0)}
+.rv-on .stitch.in .thread i{transform:none}
+.rv-on .stitch .profile{opacity:0;transform:translateY(18px);transition:opacity .8s var(--eo) 1s,transform .9s var(--eo) 1s}
+.rv-on .stitch.in .profile{opacity:1;transform:none}
+
+.rows{margin-top:96px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;min-height:150px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);transition:background .3s}
+.row:hover{background:var(--card);color:var(--fg)}
+.row .bn{padding:0 32px;font-size:24px;font-weight:600;letter-spacing:-0.04em;text-align:center}
+.row .bn-l{display:block;margin:0 auto;background:var(--fg);-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.row .yr{padding:0 32px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;letter-spacing:0.06em;color:var(--t3)}
+.row .tt{grid-column:3 / 5;padding:0 32px}
+.row .tt b{display:block;font-size:22px;font-weight:500;letter-spacing:-0.02em}
+.row .tt span{display:block;font-family:'Space Grotesk',system-ui,sans-serif;font-size:14px;line-height:1.55;color:var(--t2);margin-top:8px}
+.row .fg{padding:0 32px;display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.row .fg .n{font-size:52px;line-height:1;letter-spacing:-0.055em;font-weight:var(--dw)}
+.row .fg .go{width:40px;height:40px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:transform .3s var(--eo),background .3s,color .3s}
+.row:hover .fg .go{background:var(--inv);color:var(--invfg);transform:rotate(45deg)}
+
+.m-big{font-size:120px;line-height:1;letter-spacing:-0.06em;font-weight:var(--dw)}
+.m-cap{font-size:16px;color:var(--t2);margin-top:8px}
+.meter{position:relative;height:12px;border-radius:12px;background:var(--sq0);margin-top:32px;overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;left:0;border-radius:12px;transform-origin:left;transition:transform 1.4s var(--eo) .3s}
+.meter .top{width:80%;background:var(--line)}
+.meter .avg{width:50%;background:var(--hl)}
+.rv-on .mcard .meter i{transform:scaleX(0)}
+.rv-on .mcard.in .meter i{transform:none}
+.m-scale{display:flex;justify-content:space-between;margin-top:12px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;color:var(--t3)}
+.sig{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.sig .sd{width:9px;height:9px;border-radius:2px;background:var(--ac);display:block;animation:pulse 1.8s ease-in-out infinite}
+.sig:nth-child(3) .sd{animation-delay:.3s}.sig:nth-child(4) .sd{animation-delay:.6s}
+.pops{position:relative;height:180px;margin-top:28px}
+.pop{position:absolute;border-radius:14px;background:var(--bg);padding:16px;width:230px;box-shadow:0 1px 0 var(--line)}
+.pop .bar{height:9px;border-radius:5px;background:var(--sq0);margin-top:10px}
+.pop .bar.s{width:60%}
+.pop .bm{height:28px;border-radius:6px;background:var(--sq0);margin-top:14px;width:110px}
+.pop .tag{font-family:'Space Grotesk',system-ui,sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3)}
+.pop.a{left:0;top:0;opacity:.5}
+.pop.b{left:80px;top:48px;box-shadow:0 0 0 2px #ff0090,0 20px 50px rgba(255,0,144,0.2)}
+.pop.b .tag{color:var(--ac)}
+.pop.b .bm{background:#0000ff}
+.rv-on .ocard .pop.b{transform:translate(36px,28px);opacity:0;transition:transform .9s var(--eo) .3s,opacity .6s .3s}
+.rv-on .ocard.in .pop.b{transform:none;opacity:1}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.duo > div{padding:40px 32px}
+.duo > div + div{border-left:1px solid var(--line)}
+.duo.duo-in{grid-template-columns:repeat(5,minmax(0,1fr))}
+.duo-in > div:first-child{grid-column:2 / 4}
+.duo-in > div:last-child{grid-column:4 / 6}
+.duo .n{font-size:104px;line-height:1;letter-spacing:-0.06em;font-weight:var(--dw)}
+.duo .l{font-size:16px;color:var(--t2);margin-top:14px}
+
+.ib{background:#f1f2f5;color:#141414;border-radius:18px;padding:10px 10px 46px;position:relative;overflow:hidden}
+.ib-tabs{display:flex;gap:4px;padding:6px 6px 12px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;color:#63666a}
+.ib-tabs span{padding:9px 14px;border-radius:10px}
+.ib-tabs span.on{background:#ffffff;color:#141414;box-shadow:0 1px 3px rgba(20,20,30,0.08)}
+.ib-tabs b{font-weight:500;color:#0000ff;margin-left:4px}
+.ib-row{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:13px 14px;border-radius:10px;font-size:14px;background:#ffffff;margin:0 4px 4px}
+.ib-row .fr{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-row .sbj{color:#63666a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-row .tm{font-size:12px;color:#76797d;text-align:right}
+.ib-row.you{box-shadow:inset 0 0 0 2px #0000ff}
+.ib-row.you .fr{color:#0000ff}
+.ib-row.you.out{box-shadow:inset 0 0 0 2px #ff0090}
+.ib-row.you.out .fr{color:#c20070}
+.ibcol{display:flex;flex-direction:column;gap:16px}
+.ibt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ibt-tag{font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.ibt-tag.off{background:rgba(255,0,144,0.1);color:#c20070}
+.ibt-tag.on{background:#0000ff;color:#ffffff}
+.ibt-txt{font-size:20px;font-weight:500;letter-spacing:-0.02em;color:var(--fg)}
+.ibt-sub{font-size:14px;color:var(--t3);width:100%}
+.ib{padding-bottom:10px !important}
+.ib-cap{position:absolute;left:20px;bottom:14px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#63666a}
+.rv-on .inbox .you.in{opacity:0;transform:translateY(-22px) scale(.97);transition:opacity .7s var(--eo) .8s,transform .9s var(--eo) .8s}
+.rv-on .inbox.in .you.in{opacity:1;transform:none}
+.rv-on .inbox .you.out{transition:opacity .6s var(--ez) .4s}
+.rv-on .inbox.in .you.out{opacity:.4}
+.inbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lift-r{display:grid;grid-template-columns:190px minmax(0,1fr) 88px;gap:16px;align-items:center;padding:15px 0;border-top:1px solid var(--line);font-size:15px}
+.lift-r.hd{border-top:0;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);grid-template-columns:minmax(0,1fr) auto;padding-top:0}
+.lift-r b{font-weight:500;text-align:right}
+.sz{display:flex;align-items:center;gap:12px}
+.szc{width:34px;height:34px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--fg);display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;font-weight:500;flex:0 0 auto}
+.szc.l{background:var(--ac);color:#ffffff;box-shadow:none}
+.lb{height:8px;border-radius:8px;background:var(--sq0);overflow:hidden;display:block}
+.lb i{display:block;height:100%;background:var(--ac);border-radius:8px;transform-origin:left;transition:transform 1.3s var(--eo) .3s}
+.rv-on .beta .lb i{transform:scaleX(0)}
+.rv-on .beta.in .lb i{transform:none}
+.dist{display:flex;gap:48px;margin-top:28px}
+.dist .n{font-size:56px;line-height:1;letter-spacing:-0.05em;font-weight:var(--dw)}
+.dist .l{font-size:14px;color:var(--t2);margin-top:8px;max-width:190px}
+
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
+.tab{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;font:inherit;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;gap:12px;height:64px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;border-left:1px solid var(--line);color:var(--t2);transition:background .4s,color .4s}
+.tab:first-child{border-left:0}
+.tab.on{background:var(--inv);color:var(--invfg)}
+.tab:not(.on):hover{background:rgba(255,255,255,0.08)}
+.tab:focus-visible{outline:3px solid #ffffff;outline-offset:-3px}
+.tab .k{opacity:.6}
+.panes{position:relative;min-height:380px}
+.pane{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;border-bottom:1px solid var(--line);opacity:0;transition:opacity .45s var(--ez);pointer-events:none}
+.pane.on{opacity:1;pointer-events:auto}
+.pc{padding:48px 32px 44px;display:flex;flex-direction:column}
+.pc + .pc{border-left:1px solid var(--line)}
+.pc-1{grid-column:1 / 2}.pc-2{grid-column:2 / 4}.pc-3{grid-column:4 / 6}
+.pc-n{font-size:132px;line-height:.85;letter-spacing:-0.065em;font-weight:var(--dw)}
+.pc-s{font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);margin-top:auto;padding-top:28px}
+.pc-k{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--t3)}
+.pc-k::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.pc-2 .pc-k{color:#ffffff}
+.pc-h{font-size:52px;line-height:1.02;letter-spacing:-0.045em;font-weight:var(--dw);margin:22px 0 0}
+.pc-d{font-size:18px;line-height:1.55;color:var(--t2);margin:20px 0 0;max-width:460px}
+.pc-y{font-size:22px;line-height:1.35;letter-spacing:-0.015em;color:var(--t2);margin:22px 0 0;max-width:380px}
+.pc-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding:8px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
+.pane .pc-n,.pane .pc-h,.pane .pc-d,.pane .pc-y,.pane .pc-chip{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ez),transform .9s var(--eo)}
+.pane.on .pc-n,.pane.on .pc-h,.pane.on .pc-d,.pane.on .pc-y,.pane.on .pc-chip{opacity:1;transform:none}
+.pane.on .pc-h{transition-delay:.08s}.pane.on .pc-d{transition-delay:.16s}.pane.on .pc-y{transition-delay:.22s}.pane.on .pc-chip{transition-delay:.3s}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.promise > div{padding:32px;font-size:20px;color:var(--t2);letter-spacing:-0.01em;border-left:1px solid var(--line)}
+.promise > div:first-child{border-left:0}
+.promise b{color:var(--fg);font-weight:500}
+.incr-l > div{padding:16px 0;border-top:1px solid var(--line);font-size:18px;color:var(--t2)}
+
+.quotes{display:flex;flex-direction:column;gap:16px;margin-top:96px}
+.q{width:420px;flex:0 0 auto;margin-right:16px;background:var(--card);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;white-space:normal}
+.q p{margin:0;font-size:18px;line-height:1.5;letter-spacing:-0.01em}
+.q .by{display:flex;align-items:center;gap:14px}
+.av{width:42px;height:42px;border-radius:8px;background:#0000ff;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;font-weight:500}
+.q .nm{font-size:15px;font-weight:500}
+.q .rl{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;color:var(--t3);margin-top:3px}
+
+.cta h2{font-size:112px;margin:28px 0 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0}
+.badges span{padding:9px 14px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t2)}
+.fcol{padding:0 32px}
+.fcol h4{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);font-weight:500;margin:0 0 18px}
+.fcol a{display:block;color:var(--t2);text-decoration:none;font-size:15px;padding:6px 0}
+.fcol a:hover{color:var(--fg)}
+footer > .c1,footer > .fcol{text-align:center;display:flex;flex-direction:column;align-items:center}
+footer > .c1 p{margin-left:auto !important;margin-right:auto !important}
+footer .soc{justify-content:center}
+.soc{width:44px;height:44px;border-radius:6px;display:flex;align-items:center;justify-content:flex-start;color:var(--t2)}
+.soc:hover{color:var(--fg)}
+.huge{font-size:min(18vw,300px);line-height:0.9;letter-spacing:-0.06em;font-weight:500;color:var(--fg);opacity:.08;white-space:nowrap;padding:0 32px 0.08em;margin-top:80px;user-select:none;text-align:center;max-width:100%}
+
+.dgraph{--g-ink:var(--fg);--g-mute:var(--t3);--g-grid:var(--line);--g-bg:var(--card);--g-blue:var(--gblue,#8080ff);--g-peak:var(--gpeak,rgba(128,128,255,0.14));--g-low:rgba(255,0,144,0.12)}
+.dcard{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:40px 44px}
+.dcard.curve{padding:40px 32px 28px}
+.d-num{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:84px;line-height:1;color:var(--g-blue)}
+.d-cap{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g-mute);margin-top:12px}
+.d-bar{position:relative;margin-top:64px;height:12px;border-radius:6px;background:var(--sq0)}
+.d-lab{position:absolute;left:30%;top:-30px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--g-blue);white-space:nowrap}
+.d-fill{position:absolute;left:30%;width:20%;top:0;bottom:0;background:var(--g-blue);border-radius:6px;transform-origin:left center}
+.d-mark{position:absolute;left:80%;top:-8px;width:3px;height:28px;background:var(--g-ink)}
+.d-top{position:absolute;right:0;top:26px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--g-ink);white-space:nowrap;text-align:right}
+.d-scale{display:flex;justify-content:space-between;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;color:var(--g-mute);margin-top:64px;letter-spacing:.14em}
+.d-h{font-size:36px;line-height:1.1;letter-spacing:-.03em;font-weight:var(--dw);margin:0 0 28px}
+.d-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.d-list li{display:flex;gap:18px;font-size:17px;line-height:1.55;color:var(--t2)}
+.d-sq{width:10px;height:10px;border-radius:2px;background:var(--ac);flex:0 0 auto;margin-top:9px}
+.dgraph svg text{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;letter-spacing:.14em}
+@keyframes rs-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes rs-fade{from{opacity:0}to{opacity:1}}
+@keyframes rs-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes rs-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rs-draw{from{stroke-dashoffset:var(--len,1600)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+.rv-on .dgraph:not(.in) [data-anim]{opacity:0}
+.rv-on .dgraph:not(.in) [data-anim=draw]{opacity:1;stroke-dashoffset:var(--len,1600)}
+.rv-on .dgraph:not(.in) [data-anim=grow]{opacity:1;transform:scaleX(0)}
+.rv-on .dgraph.in [data-anim]{animation-duration:.52s;animation-timing-function:cubic-bezier(.22,.61,.36,1);animation-fill-mode:both}
+.rv-on .dgraph.in [data-anim=up]{animation-name:rs-up}
+.rv-on .dgraph.in [data-anim=fade]{animation-name:rs-fade}
+.rv-on .dgraph.in [data-anim=pop]{animation-name:rs-pop}
+.rv-on .dgraph.in [data-anim=popin]{animation-name:rs-pop;transform-box:fill-box;transform-origin:center;animation-duration:.5s}
+.rv-on .dgraph.in [data-anim=draw]{animation-name:rs-draw;animation-duration:1.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.rv-on .dgraph.in [data-anim=grow]{animation-name:rs-grow;animation-duration:.8s}
+.dgraph [data-anim][data-d="1"]{animation-delay:calc(1 * .09s)}
+.dgraph [data-anim][data-d="2"]{animation-delay:calc(2 * .09s)}
+.dgraph [data-anim][data-d="3"]{animation-delay:calc(3 * .09s)}
+.dgraph [data-anim][data-d="4"]{animation-delay:calc(4 * .09s)}
+.dgraph [data-anim][data-d="5"]{animation-delay:calc(5 * .09s)}
+.dgraph [data-anim][data-d="6"]{animation-delay:calc(6 * .09s)}
+.dgraph [data-anim][data-d="7"]{animation-delay:calc(7 * .09s)}
+.dgraph [data-anim][data-d="8"]{animation-delay:calc(8 * .09s)}
+.dgraph [data-anim][data-d="9"]{animation-delay:calc(9 * .09s)}
+.dgraph [data-anim][data-d="10"]{animation-delay:calc(10 * .09s)}
+.dgraph [data-anim][data-d="11"]{animation-delay:calc(11 * .09s)}
+.dgraph [data-anim][data-d="12"]{animation-delay:calc(12 * .09s)}
+.dgraph [data-anim][data-d="13"]{animation-delay:calc(13 * .09s)}
+.dgraph [data-anim][data-d="14"]{animation-delay:calc(14 * .09s)}
+}
+.jloss{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.jloss .c{transition:background .6s var(--ez),box-shadow .6s var(--ez),transform .6s var(--eo)}
+.jloss .t1,.jloss .t2,.jloss .t3{background:transparent;box-shadow:inset 0 0 0 1px var(--line);transform:scale(.82)}
+.jloss.s1 .t1,.jloss.s2 .t1,.jloss.s2 .t2,.jloss.s3 .t1,.jloss.s3 .t2,.jloss.s3 .t3,.jloss.s4 .t1,.jloss.s4 .t2,.jloss.s4 .t3,.jloss.s5 .t1,.jloss.s5 .t2,.jloss.s5 .t3{background:var(--sq);box-shadow:none;transform:none}
+.jloss.s1 .t1,.jloss.s2 .t2,.jloss.s3 .t3{animation:jrestore 1s var(--eo) both}
+.jloss.s4 .c,.jloss.s5 .c{background:var(--sq)}
+.jloss.s4 .c{animation:jstitch .9s var(--eo) both}
+.jloss.s5 .c{animation:glint 2.6s ease-in-out infinite;animation-delay:var(--g,0s)}
+@keyframes jrestore{0%{background:transparent;transform:scale(.6)}55%{background:#ff0090;transform:scale(1.1)}100%{background:var(--sq);transform:none}}
+@keyframes jstitch{0%{transform:scale(1)}45%{transform:scale(.86)}100%{transform:none}}
+.jstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.jstrip span{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);transition:background .5s,color .5s}
+.jstrip i{width:7px;height:7px;border-radius:2px;background:currentColor;display:block;flex:0 0 auto}
+.jstrip span.on{background:#0000ff;color:#ffffff}
+.cmp{margin-top:96px;border-bottom:1px solid var(--line)}
+.cmp .cr{border-top:1px solid var(--line);padding:28px 0;align-items:start}
+.cmp .ch{padding:18px 0}
+.cmp .k{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);padding-top:6px}
+.cmp .us{display:flex;gap:14px;align-items:flex-start;font-size:21px;line-height:1.4;font-weight:500;letter-spacing:-0.02em;color:var(--fg)}
+.cmp .us i{width:10px;height:10px;border-radius:3px;background:var(--ac);flex:0 0 auto;margin-top:10px}
+.cmp .them{font-size:17px;line-height:1.55;color:var(--t2)}
+.cmp-t{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3)}
+.cmp-t.on{color:var(--ac)}
+@media (max-width: 820px){.row .bn-l{margin:0}.cmp .cr{row-gap:10px}.cmp .ch{display:none}.cmp .them::before{content:'The network model: ';color:var(--t3)}}
+.st3{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st3 > div{padding-top:36px;padding-bottom:44px}
+.st{border-left:1px solid var(--line)}
+.st-n{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3)}
+.st-a{display:flex;gap:6px;margin:28px 0 32px}
+.st-a i{width:14px;height:14px;border-radius:3px;background:var(--sq0);display:block}
+.st-a i.on{background:var(--sq)}
+.st-r .st-a i.on:last-child{background:#ff0090}
+.st h4{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-0.025em;margin:0}
+.st p{font-size:15px;line-height:1.6;color:var(--t2);margin:12px 0 0}
+.st-r h4{color:var(--hl)}
+.hund{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px}
+.hund i{aspect-ratio:1;border-radius:3px;background:var(--sq0);display:block}
+.hund i.on{background:var(--sq)}
+.rv-on .hund:not(.in) i.on{background:var(--sq0)}
+.rv-on .hund.in i.on{animation:hpop 1s var(--eo) both,glint 4.5s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + 1.2s)}
+@keyframes hpop{0%{background:var(--sq0);transform:scale(.4)}60%{background:#ff0090;transform:scale(1.25)}100%{background:var(--sq);transform:none}}
+.hund-k{display:flex;gap:24px;margin-top:20px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3)}
+.hund-k span{display:inline-flex;align-items:center;gap:8px}
+.hund-k i{width:10px;height:10px;border-radius:2px;background:var(--sq0);display:block}
+.hund-k i.on{background:var(--sq)}
+.hund-t .n{font-size:120px;line-height:.9;letter-spacing:-0.06em;font-weight:var(--dw)}
+.hund-t .l{font-size:24px;line-height:1.3;letter-spacing:-0.02em;margin:20px 0 0;max-width:420px}
+.hund-t .d{font-size:16px;line-height:1.6;color:var(--t2);margin:18px 0 0;max-width:420px}
+@media (max-width: 820px){.st{border-left:0;border-top:1px solid var(--line)}.st3 > div{padding-top:28px;padding-bottom:28px}.hund-t{margin-top:40px}.hund-t .n{font-size:88px}}
+.rv-on .rv.up{opacity:0;transform:translateY(44px);filter:blur(10px);transition:opacity 1s var(--eo),transform 1.1s var(--eo),filter 1s var(--eo)}
+.rv-on .rv.up.in{opacity:1;transform:none;filter:none}
+.rv-on .rv.fade{opacity:0;transition:opacity 1.2s var(--ez)}
+.rv-on .rv.fade.in{opacity:1}
+.rv-on .rv.zoom{opacity:0;transform:translateY(70px) scale(.95);transition:opacity 1.2s var(--eo),transform 1.4s var(--eo)}
+.rv-on .rv.zoom.in{opacity:1;transform:none}
+.words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:0.1em;margin-bottom:-0.1em}
+.words .w > span{display:inline-block}
+.rv-on .words .w > span{transform:translateY(110%);transition:transform 1.1s var(--eo)}
+.rv-on .words.in .w > span{transform:none}
+.words .w:nth-child(2) > span{transition-delay:.06s}.words .w:nth-child(3) > span{transition-delay:.12s}.words .w:nth-child(4) > span{transition-delay:.18s}.words .w:nth-child(5) > span{transition-delay:.24s}.words .w:nth-child(6) > span{transition-delay:.30s}.words .w:nth-child(7) > span{transition-delay:.36s}.words .w:nth-child(8) > span{transition-delay:.42s}.words .w:nth-child(9) > span{transition-delay:.48s}.words .w:nth-child(10) > span{transition-delay:.54s}.words .w:nth-child(11) > span{transition-delay:.60s}
+.rv-on .stag > *{opacity:0;transform:translateY(50px);transition:opacity .9s var(--eo),transform 1.1s var(--eo),background .3s}
+.rv-on .stag.in > *{opacity:1;transform:none}
+.stag > *:nth-child(2){transition-delay:.1s}.stag > *:nth-child(3){transition-delay:.2s}.stag > *:nth-child(4){transition-delay:.3s}.stag > *:nth-child(5){transition-delay:.4s}.stag > *:nth-child(6){transition-delay:.5s}
+.rv-on .stag.in > *:hover{transition-delay:0s}
+.hgrid .c{--to:var(--sq0)}.hgrid .c.solid{--to:var(--sq)}.hgrid .c.half{--to:var(--sq2)}.hgrid .c.flag{--to:#ff0090}
+.rv-on .hgrid .c{animation:assemble 1.3s var(--eo) both,wave 5.2s var(--ez) infinite;animation-delay:var(--d,0s),calc(var(--g,0s) + 0.6s)}
+.rv-on .hgrid .c.empty{animation:assemble 1.3s var(--eo) both,ghost 5.2s var(--ez) infinite;animation-delay:var(--d,0s),calc(var(--g,0s) + 0.6s)}
+.rv-on .hgrid .c.solid{animation:assemble 1.3s var(--eo) both,wave 5.2s var(--ez) infinite,glint 5.2s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--g,0s) + 0.6s),calc(var(--g,0s) + 0.6s)}
+.rv-on .intro{animation:rise 1.1s var(--eo) both}
+.rv-on .intro.d2{animation-delay:.55s}.rv-on .intro.d3{animation-delay:.7s}
+.rv-on .stair span{animation:stairIn 1s var(--eo) both}
+.stair span:nth-child(1){--o:1}.stair span:nth-child(2){--o:.62}.stair span:nth-child(3){--o:.38}.stair span:nth-child(4){--o:.2}
+.stair span{opacity:var(--o)}
+.rv-on .stair span:nth-child(2){animation-delay:.12s}.rv-on .stair span:nth-child(3){animation-delay:.24s}.rv-on .stair span:nth-child(4){animation-delay:.36s}
+.rv-on .pgrid .c.solid{animation:glint 4.5s ease-in-out infinite;animation-delay:var(--g,0s)}
+
+@keyframes assemble{from{opacity:0;transform:translate(var(--x,0px),var(--y,0px)) scale(.2) rotate(35deg)}to{opacity:1;transform:none}}
+@keyframes wave{0%,40%{background:var(--to);transform:none}52%{background:var(--sq0);transform:scale(.5) rotate(20deg)}66%{background:var(--to);transform:scale(1.12)}76%,100%{background:var(--to);transform:none}}
+@keyframes ghost{0%,40%,100%{background:var(--sq0);transform:none}58%{background:var(--sq2);transform:scale(1.08)}72%{background:var(--sq0);transform:none}}
+@keyframes glint{0%,86%,100%{filter:none}92%{filter:brightness(1.8)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stairIn{from{opacity:0;transform:translateX(-30px);filter:blur(6px)}to{opacity:var(--o);transform:none;filter:none}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes lose{0%{background:#ff0090;transform:scale(1)}100%{background:transparent}}
+
+@media (prefers-reduced-motion: reduce){
+  .track,.live i,.sig .sd{animation:none}
+  .rv-on .hgrid .c,.rv-on .stair span,.rv-on .pgrid .c.solid{animation:none}
+}
+
+@media (max-width: 1180px){
+  .hero h1{font-size:80px}
+  .stair{font-size:26px}
+  .sh h2{font-size:52px}
+  .scrub{font-size:40px}
+  .stat .n{font-size:60px}
+  .ctr-i .n,.m-big{font-size:96px}
+  .ctr-i .n.sm{font-size:70px;padding-top:13px}
+  .pc-n{font-size:96px}
+  .pc-h{font-size:40px}
+  .duo .n{font-size:80px}
+  .cta h2{font-size:84px}
+  .nav{display:none}
+}
+@media (max-width: 820px){
+  .lines{display:none}
+  .g5,.pane{grid-template-columns:minmax(0,1fr)}
+  .g5 > *,.pane > *{grid-column:1 / -1 !important}
+  .pad,.fcol,.plist{padding:0 20px}
+  .pc{padding:28px 20px}
+  .pc + .pc{border-left:0;border-top:1px solid var(--line)}
+  .pc-1,.pc-2,.pc-3{grid-column:1 / -1}
+  .pc-n{font-size:72px}
+  .pc-h{font-size:34px}
+  .pc-chip{margin-top:18px}
+  .hdr{padding:0 20px;height:68px}
+  .hdr .sb .tx{display:none}
+  .hero{height:auto;padding:120px 0 64px}
+  .stair{position:static;padding:0 20px;font-size:22px;margin-bottom:48px}
+  .hero-b{position:static}
+  .hero h1{font-size:50px}
+  .hero-v{position:static;width:auto;padding:0 20px;margin-top:56px}
+  .hero-foot,.hero-note{display:none}
+  .trust .lbl{padding:24px 20px 8px}
+  .sec{padding:100px 0 80px}
+  .sh h2{font-size:40px}
+  .scrub{font-size:30px}
+  .pillars,.stats,.duo,.inbox,.promise,.tabs{grid-template-columns:minmax(0,1fr)}
+  .pil,.stat,.duo > div + div,.promise > div,.tab{border-left:0}
+  .duo.duo-in{grid-template-columns:minmax(0,1fr)}
+  .duo.duo-in > div{grid-column:1 / -1 !important;padding:28px 20px}
+  .duo.duo-in > div + div{border-top:1px solid var(--line)}
+  .pil,.stat{border-top:1px solid var(--line)}
+  .pin{height:auto}
+  .pin-in{position:static;height:auto;padding:24px 0}
+  .ctr-i .n,.m-big{font-size:80px}
+  .ctr-i .n.sm{font-size:56px;padding-top:12px}
+  .row{grid-template-columns:minmax(0,1fr);padding:24px 0;gap:12px}
+  .row > *{grid-column:1 / -1 !important;text-align:left !important;justify-content:flex-start !important;padding:0 20px !important}
+  .panes{min-height:0}
+  .pane{position:static;opacity:1;transform:none;margin-bottom:40px;gap:16px}
+  .pane .pc-n,.pane .pc-h,.pane .pc-d,.pane .pc-y,.pane .pc-chip{transform:none;opacity:1}
+  .tab{display:none}
+  .duo .n{font-size:64px}
+  .cta h2{font-size:52px}
+  .ib-row{grid-template-columns:88px minmax(0,1fr) 52px}
+  .lift-r:not(.hd){grid-template-columns:minmax(0,1fr) 64px;row-gap:10px}
+  .lift-r:not(.hd) .lb{grid-column:1 / -1;grid-row:2}
+  .touches{grid-template-columns:minmax(0,1fr)}
+  .thread{display:none}
+  .q{width:300px}
+  .brand{font-size:22px;padding:0 24px}
+  .brand.logo-m{margin:0 22px;zoom:.8}
+  .dcard{padding:28px 24px}
+  .d-num{font-size:64px}
+  .dcard.curve{padding:20px 12px 12px;overflow-x:auto}
+  .dcard.curve svg{min-width:720px}
+}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="width: 100%; min-height: 8000px; --dw: {{dw}}">
+
+<div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="{{hdrCls}}">
+<a class="logo" href="#top" aria-label="Restore.ai home"><svg viewBox="0 0 1822 303.55" fill="currentColor" aria-hidden="true"><rect x="112.49" y="252.36" width="51.19" height="51.19" rx="7.08"></rect><rect x="112.49" y="126.18" width="51.19" height="51.19" rx="7.08"></rect><rect y="139.87" width="23.81" height="23.81" rx="7.08"></rect><rect x="55.35" y="195.22" width="39.28" height="39.28" rx="7.08"></rect><rect x="55.35" y="69.04" width="39.28" height="39.28" rx="7.08"></rect><rect x="169.63" y="183.32" width="63.09" height="63.09" rx="7.08"></rect><rect x="232.72" y="120.23" width="63.09" height="63.09" rx="7.08"></rect><rect x="169.63" y="57.14" width="63.09" height="63.09" rx="7.08"></rect><rect x="112.49" width="51.19" height="51.19" rx="7.08"></rect><path d="M555.73,100.33c0-47.09-31.87-75.21-85.26-75.21h-93.98v247.27h37.8v-95.85h57.950l45.25,95.85h42.05l-49.760-103.26c29.66-10.64,45.95-34.96,45.95-68.81ZM414.3,59.57h56.17c29.52,0,45.78,14.59,45.78,41.09s-16.57,41.760-45.45,41.760h-56.51V59.57Z"></path><path d="M696.56,218.29c-5.05,17.68-20.11,27.02-43.53,27.02-29.07,0-45.95-16.81-48.93-48.67l126.48-.34v-14.2c0-49.8-31.97-83.25-79.56-83.25s-82.58,36.71-82.58,89.28,34.51,88.28,83.92,88.28c41.62,0,70.23-20.74,78.49-56.89l.69-3.03h-34.47l-.52,1.8ZM604.98,170.58c4.58-26.01,20.84-40.29,46.03-40.29s42,15.73,43.05,40.29h-89.08Z"></path><path d="M834.29,176.68l-28.81-7.03c-14.97-3.74-22.25-10.3-22.25-20.05,0-13.75,10.07-21.31,28.35-21.31s27.73,8.9,28.36,24.43l.1,2.38h35.07l-.05-2.53c-.7-32.62-25.22-53.7-62.47-53.7s-64.15,20.8-64.150,51.75c0,25.36,14.23,40.61,44.82,47.99l28.77,6.69c17.14,4.37,20.59,10.79,20.59,19.72,0,13.76-11.8,21.65-32.38,21.65-19.43,0-31.03-9.1-31.03-24.33v-2.48h-35.12v2.48c0,32.86,25.7,54.09,65.49,54.09s68.17-21.47,68.17-53.42c0-24.79-13.4-39.07-43.45-46.31Z"></path><polygon points="953.98 52.27 917.52 52.27 917.52 103.55 885.35 103.55 885.35 134.98 917.52 134.98 917.52 272.39 953.98 272.39 953.98 134.98 986.16 134.98 986.16 103.55 953.98 103.55 953.98 52.27"></polygon><path d="M1076.18,99.19c-50.96,0-87.94,37.27-87.94,88.61s36.98,88.61,87.94,88.61,87.61-37.27,87.61-88.61-36.84-88.61-87.61-88.61ZM1076.18,243.31c-30.11,0-51.15-22.82-51.15-55.5s21.03-55.5,51.15-55.5,51.15,22.82,51.15,55.5-21.03,55.5-51.15,55.5Z"></path><path d="M1266.74,100.2c-19.17,0-34.96,8.09-43.82,22.03l-1.49-18.34h-34.26v168.51h36.46v-89.28c0-29.51,17.11-47.13,45.78-47.13h16.56v-33.31l-1.97-.41c-6.05-1.28-11.05-2.06-17.27-2.06Z"></path><path d="M1418.62,218.29c-5.05,17.68-20.1,27.02-43.53,27.02-29.07,0-45.95-16.81-48.93-48.67l126.48-.34v-14.2c0-49.8-31.97-83.25-79.56-83.25s-82.58,36.71-82.58,89.28,34.51,88.28,83.92,88.28c41.62,0,70.23-20.74,78.49-56.89l.69-3.03h-34.47l-.52,1.8ZM1327.05,170.58c4.58-26.01,20.84-40.29,46.03-40.29s42,15.73,43.05,40.29h-89.08Z"></path><path d="M1499.1,224.2c-14.42,0-26.61,12.03-26.61,26.28s12.19,25.94,26.61,25.94,26.27-11.88,26.27-25.94-12.03-26.28-26.27-26.28Z"></path><path d="M1636.11,25.12l-90.29,247.27h39.48l21.45-60.33h98.4l21.78,60.33h39.81l-90.64-247.27h-40ZM1655.91,75.54c.53,1.72,1.12,3.49,1.73,5.2l35.98,97.88h-75.02l35.68-97.95c.52-1.56,1.09-3.33,1.64-5.13Z"></path><rect x="1784.2" y="25.12" width="37.8" height="247.27"></rect></svg></a>
+<div class="hdr-r">
+<nav class="nav" aria-label="Primary">
+<a href="#platform">Product</a>
+<a href="#data">How it works</a>
+<a href="#first-party">First-party</a>
+<a href="#impact">Results</a>
+<a href="#results">Case studies</a>
+</nav>
+<a class="sb solid" href="Trial.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Start free trial</span></a>
+</div>
+</header>
+
+<section class="hero" id="top" data-bg="light">
+<div class="hero-b g5">
+<div class="c1-3 pad">
+<h1 class="disp rv words"><span class="w"><span>The</span></span> <span class="w hl"><span>first-party</span></span> <span class="w"><span>revenue</span></span> <span class="w"><span>engine</span></span> <span class="w"><span>for</span></span> <span class="w"><span>email.</span></span></h1>
+<p class="sub intro d2">First-party identity resolution and AI-driven list growth for Klaviyo brands. We recover the visitors your ESP can’t see, capture more high-intent subscribers, and land more email in the primary inbox. No identity graph. Just more revenue.</p>
+<div class="btns intro d3">
+<a class="sb solid" href="Trial.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Start free trial</span></a>
+<a class="sb line" href="Demo.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="tx">Get a free revenue audit</span></a>
+</div>
+</div>
+</div>
+<div class="hero-v intro d3" aria-hidden="true">
+<div class="hgrid">
+<sc-for list="{{heroCells}}" as="c" hint-placeholder-count="140"><span class="c {{c.k}}" style="{{c.st}}"></span></sc-for>
+</div>
+<div class="hero-cap alt"><span>Fragmented data</span><span>Restored profiles</span></div>
+</div>
+<div class="hero-note alt">$9.9M+ generated for brands, and counting</div>
+<div class="hero-foot alt">A Marketech product</div>
+</section>
+
+<section data-bg="light" aria-label="Trusted by">
+<div class="g5 trust bt">
+<div class="c1"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Trusted by</span></div>
+<div class="c2-5 marq">
+<div class="track">
+<span class="brand logo-m" role="img" aria-label="Revival Rugs" style="-webkit-mask-image: url(logos/revival.png); mask-image: url(logos/revival.png); width: 115px; height: 33px"></span><span class="brand logo-m" role="img" aria-label="Evirelle" style="-webkit-mask-image: url(logos/evirelle.png); mask-image: url(logos/evirelle.png); width: 122px; height: 31px"></span><span class="brand logo-m" role="img" aria-label="Andie Swim" style="-webkit-mask-image: url(logos/andie.png); mask-image: url(logos/andie.png); width: 110px; height: 35px"></span><span class="brand logo-m" role="img" aria-label="Boat Outfitters" style="-webkit-mask-image: url(logos/boat.png); mask-image: url(logos/boat.png); width: 93px; height: 41px"></span><span class="brand logo-m" role="img" aria-label="Peace Collective" style="-webkit-mask-image: url(logos/peace.png); mask-image: url(logos/peace.png); width: 36px; height: 44px"></span><span class="brand logo-m" role="img" aria-label="Payne Glasses" style="-webkit-mask-image: url(logos/payne.png); mask-image: url(logos/payne.png); width: 111px; height: 34px"></span><span class="brand logo-m" role="img" aria-label="Wondercide" style="-webkit-mask-image: url(logos/wondercide.png); mask-image: url(logos/wondercide.png); width: 172px; height: 22px"></span><span class="brand logo-m" role="img" aria-label="Hours" style="-webkit-mask-image: url(logos/hours.png); mask-image: url(logos/hours.png); width: 129px; height: 29px"></span><span class="brand logo-m" role="img" aria-label="Compartés" style="-webkit-mask-image: url(logos/compartes.png); mask-image: url(logos/compartes.png); width: 157px; height: 24px"></span><span class="brand logo-m" role="img" aria-label="Ophora" style="-webkit-mask-image: url(logos/ophora.png); mask-image: url(logos/ophora.png); width: 131px; height: 29px"></span><span class="brand logo-m" role="img" aria-label="AirSkirts" style="-webkit-mask-image: url(logos/airskirts.png); mask-image: url(logos/airskirts.png); width: 150px; height: 25px"></span><span class="brand logo-m" role="img" aria-label="Canvasback" style="-webkit-mask-image: url(logos/canvasback.png); mask-image: url(logos/canvasback.png); width: 133px; height: 28px"></span>
+<span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/revival.png); mask-image: url(logos/revival.png); width: 115px; height: 33px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/evirelle.png); mask-image: url(logos/evirelle.png); width: 122px; height: 31px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/andie.png); mask-image: url(logos/andie.png); width: 110px; height: 35px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/boat.png); mask-image: url(logos/boat.png); width: 93px; height: 41px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/peace.png); mask-image: url(logos/peace.png); width: 36px; height: 44px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/payne.png); mask-image: url(logos/payne.png); width: 111px; height: 34px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/wondercide.png); mask-image: url(logos/wondercide.png); width: 172px; height: 22px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/hours.png); mask-image: url(logos/hours.png); width: 129px; height: 29px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/compartes.png); mask-image: url(logos/compartes.png); width: 157px; height: 24px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/ophora.png); mask-image: url(logos/ophora.png); width: 131px; height: 29px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/airskirts.png); mask-image: url(logos/airskirts.png); width: 150px; height: 25px"></span><span class="brand logo-m" aria-hidden="true" style="-webkit-mask-image: url(logos/canvasback.png); mask-image: url(logos/canvasback.png); width: 133px; height: 28px"></span>
+</div>
+</div>
+</div>
+<div class="ticker marq bt bb" aria-label="Customer results">
+<div class="track rev">
+<div class="ri"><b>53%</b> revenue growth in abandonment flows <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>50%</b> revenue uplift in welcome series <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>66%</b> boost in email flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>$163,362</b> added email flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>57%</b> increase in abandonment flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>9%</b> storewide revenue growth <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>$43,000</b> additional revenue captured <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>164%</b> increase in flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>$38,732</b> incremental revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri"><b>$111,478</b> additional email revenue <em>60 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>53%</b> revenue growth in abandonment flows <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>50%</b> revenue uplift in welcome series <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>66%</b> boost in email flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>$163,362</b> added email flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>57%</b> increase in abandonment flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>9%</b> storewide revenue growth <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>$43,000</b> additional revenue captured <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>164%</b> increase in flow revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>$38,732</b> incremental revenue <em>30 days</em><span class="sqd"></span></div>
+<div class="ri" aria-hidden="true"><b>$111,478</b> additional email revenue <em>60 days</em><span class="sqd"></span></div>
+
+</div>
+</div>
+</section>
+
+<section class="sec" id="platform" data-bg="dark">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>What we do</span></div>
+<div class="c2-5 pad">
+<p class="scrub" style="--n: 32; --sp: {{sp}}"><span class="sw" style="--i: 0">See</span> <span class="sw" style="--i: 1">every</span> <span class="sw hl" style="--i: 2">shopper.</span> <span class="sw" style="--i: 3">Capture</span> <span class="sw" style="--i: 4">every</span> <span class="sw hl" style="--i: 5">opportunity.</span> <span class="sw" style="--i: 6">Maximize</span> <span class="sw" style="--i: 7">every</span> <span class="sw hl" style="--i: 8">send.</span> <span class="sw" style="--i: 9">Restore.ai</span> <span class="sw" style="--i: 10">is</span> <span class="sw" style="--i: 11">one</span> <span class="sw" style="--i: 12">first-party</span> <span class="sw" style="--i: 13">engine</span> <span class="sw" style="--i: 14">with</span> <span class="sw" style="--i: 15">three</span> <span class="sw" style="--i: 16">outputs,</span> <span class="sw" style="--i: 17">running</span> <span class="sw" style="--i: 18">inside</span> <span class="sw" style="--i: 19">your</span> <span class="sw" style="--i: 20">own</span> <span class="sw" style="--i: 21">Klaviyo.</span> <span class="sw" style="--i: 22">No</span> <span class="sw" style="--i: 23">identity</span> <span class="sw" style="--i: 24">graph.</span> <span class="sw" style="--i: 25">No</span> <span class="sw" style="--i: 26">shared</span> <span class="sw" style="--i: 27">network.</span> <span class="sw" style="--i: 28">Your</span> <span class="sw" style="--i: 29">data</span> <span class="sw" style="--i: 30">stays</span> <span class="sw hl" style="--i: 31">yours.</span></p>
+<p class="scrub-sub rv up">Three plays. One principle: everything stays first-party. Every contact opts in to your list, every signal starts on your own site. GDPR and CCPA compliant.</p>
+</div>
+</div>
+<div class="pillars rv stag">
+<a class="pil" href="#data">
+<div class="art"><div class="pgrid" style="grid-template-columns: repeat(8, minmax(0, 1fr))"><sc-for list="{{pB}}" as="c" hint-placeholder-count="48"><span class="c {{c.k}}" style="{{c.st}}"></span></sc-for></div></div>
+<div class="pk">01 · Flows</div>
+<div class="pt">Data Restoration</div>
+<p>We restore the visitor data your ESP loses, server-side on your own domain, so abandonment flows fire on everyone who should get them.</p>
+<div class="ps"><div><div class="n">50–100%</div><div class="l">More identified data, sends and flow revenue</div></div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></div>
+</a>
+<a class="pil" href="#offer">
+<div class="art"><div class="pgrid" style="grid-template-columns: repeat(8, minmax(0, 1fr))"><sc-for list="{{pA}}" as="c" hint-placeholder-count="48"><span class="c {{c.k}}" style="{{c.st}}"></span></sc-for></div></div>
+<div class="pk">02 · List growth</div>
+<div class="pt">Predictive Offer</div>
+<p>Reads each visitor’s first-party intent and serves the offer most likely to win them, at the moment they’re most likely to say yes.</p>
+<div class="ps"><div><div class="n">20–25%</div><div class="l">Pop-up conversion, vs ~5% for a standard pop-up</div></div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></div>
+</a>
+<a class="pil" href="#inbox">
+<div class="art"><div class="pgrid" style="grid-template-columns: repeat(8, minmax(0, 1fr))"><sc-for list="{{pC}}" as="c" hint-placeholder-count="48"><span class="c {{c.k}}" style="{{c.st}}"></span></sc-for></div></div>
+<div class="pk">03 · Blasts</div>
+<div class="pt">Inbox Restore</div>
+<p>Lands more of your campaigns in the inbox your customers actually open, instead of the Promotions tab they ignore.</p>
+<div class="ps"><div><div class="n">72.4%</div><div class="l">Mean blast revenue lift across a ten-brand cohort</div></div><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></div>
+</a>
+</div>
+<div class="bt"></div>
+
+<div class="g5" id="impact" style="margin-top: 160px; scroll-margin-top: 96px">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Results</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>The</span></span> <span class="w"><span>revenue</span></span> <span class="w"><span>is</span></span> <span class="w"><span>real.</span></span> <span class="w"><span>And</span></span> <span class="w"><span>it’s</span></span> <span class="w hl"><span>only</span></span> <span class="w hl"><span>the</span></span> <span class="w hl"><span>revenue</span></span> <span class="w hl"><span>we</span></span> <span class="w"><span>added.</span></span></h2>
+<p class="rv up">Proof for every pillar, measured in Klaviyo’s own attribution.</p>
+<div class="btns rv up"><a class="sb line" href="#results"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">View case studies</span></a></div>
+</div>
+</div>
+<div class="stats rv stag">
+<div class="stat"><div class="k">Generated for brands</div><div class="n">$9.9M<span class="u">+</span></div><div class="l">And counting, updated daily</div></div>
+<div class="stat"><div class="k">Data Restoration</div><div class="n">50<span class="u">%</span></div><div class="l">More flow revenue for Peace Collective, $111,478 in 60 days</div></div>
+<div class="stat"><div class="k">Predictive Offer</div><div class="n">4–5<span class="u">×</span></div><div class="l">Pop-up conversion rate, from ~5% to 20–25%</div></div>
+<div class="stat"><div class="k">Inbox Restore</div><div class="n">134<span class="u">%</span></div><div class="l">Blast revenue lift for Planet Rhinestone</div></div>
+</div>
+</section>
+
+<div id="data" class="anchor" aria-hidden="true"></div>
+<section class="pin" id="problem" data-bg="gray">
+<div class="pin-in">
+<div class="g5 pin-head">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>01 · Data Restoration</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Your</span></span> <span class="w"><span>data</span></span> <span class="w"><span>has</span></span> <span class="w"><span>been</span></span> <span class="w"><span>disappearing.</span></span> <span class="w hl"><span>We</span></span> <span class="w hl"><span>put</span></span> <span class="w hl"><span>it</span></span> <span class="w hl"><span>back.</span></span></h2>
+</div>
+</div>
+<div class="g5 pin-body">
+<div class="c1 plist rv stag" aria-label="Privacy changes">
+<button type="button" class="{{r0}}" onClick="{{go0}}" aria-pressed="{{a0}}"><span class="k">01</span>Pre-privacy</button>
+<button type="button" class="{{r1}}" onClick="{{go1}}" aria-pressed="{{a1}}"><span class="k">02</span>Ad blockers</button>
+<button type="button" class="{{r2}}" onClick="{{go2}}" aria-pressed="{{a2}}"><span class="k">03</span>Safari 7-day cap</button>
+<button type="button" class="{{r3}}" onClick="{{go3}}" aria-pressed="{{a3}}"><span class="k">04</span>Firefox &amp; ETP</button>
+<button type="button" class="{{r4}}" onClick="{{go4}}" aria-pressed="{{a4}}"><span class="k">05</span>Today</button>
+</div>
+<div class="c2-3 pad rv up rd1">
+<div class="ctr">
+<div class="ctr-s" style="transform: {{ctrY}}">
+<div class="ctr-i"><div class="n">Full</div><div class="l">picture of every shopper, the way email used to work</div></div>
+<div class="ctr-i"><div class="n">Gone</div><div class="l">tracking scripts blocked before Klaviyo ever loads</div></div>
+<div class="ctr-i"><div class="n">7 days</div><div class="l">until Safari wipes the cookie and a returning shopper<br>becomes a stranger</div></div>
+<div class="ctr-i"><div class="n">½</div><div class="l">of the web: Safari and Firefox already block third-party cookies by default</div></div>
+<div class="ctr-i"><div class="n">~50%</div><div class="l">of your email traffic is all your ESP can still see</div></div>
+</div>
+</div>
+<div class="pbar" aria-hidden="true"><i class="{{d0}}"></i><i class="{{d1}}"></i><i class="{{d2}}"></i><i class="{{d3}}"></i><i class="{{d4}}"></i></div>
+<p class="pnote">Your ESP sees barely <b>half</b> your email traffic, and less of it every week.</p>
+</div>
+<div class="c4-5 pad rv zoom rd2">
+<div class="box">
+<div class="box-top"><span>Klaviyo event data</span><span class="live"><i></i>{{stageName}}</span></div>
+<div class="{{lossCls}}">
+<sc-for list="{{lossCells}}" as="c" hint-placeholder-count="144"><span class="c {{c.k}}"></span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="pin pin3" id="journey" data-bg="gray">
+<div class="pin-in">
+<div class="g5 pin-head">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>How it works</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0; font-size: 56px"><span class="w"><span>How</span></span> <span class="w"><span>Restore.ai</span></span> <span class="w hl"><span>stitches</span></span> <span class="w hl"><span>it</span></span> <span class="w hl"><span>back</span></span> <span class="w hl"><span>together.</span></span></h2>
+<p class="rv up">Your shoppers didn’t disappear. Your ESP just can’t see them anymore. Restore.ai tracks server-side from your own first-party domain, matches sessions across devices, recognizes returning shoppers past the seven-day cookie cap, and writes it all into one profile in your Klaviyo.</p>
+</div>
+</div>
+<div class="g5 pin-body">
+<div class="c1 plist rv stag" aria-label="Journey steps">
+<button type="button" class="{{jr0}}" onClick="{{jgo0}}" aria-pressed="{{ja0}}"><span class="k">01</span>Data lost</button>
+<button type="button" class="{{jr1}}" onClick="{{jgo1}}" aria-pressed="{{ja1}}"><span class="k">02</span>Server-side capture</button>
+<button type="button" class="{{jr2}}" onClick="{{jgo2}}" aria-pressed="{{ja2}}"><span class="k">03</span>Identity resolution</button>
+<button type="button" class="{{jr3}}" onClick="{{jgo3}}" aria-pressed="{{ja3}}"><span class="k">04</span>Cookie-proof recognition</button>
+<button type="button" class="{{jr4}}" onClick="{{jgo4}}" aria-pressed="{{ja4}}"><span class="k">05</span>One identified profile</button>
+<button type="button" class="{{jr5}}" onClick="{{jgo5}}" aria-pressed="{{ja5}}"><span class="k">06</span>Flows fire</button>
+</div>
+<div class="c2-3 pad rv up rd1">
+<div class="ctr">
+<div class="ctr-s" style="transform: {{jctrY}}">
+<div class="ctr-i"><div class="n">~50%</div><div class="l">of your email traffic is all your ESP can still see</div></div>
+<div class="ctr-i"><div class="n sm">1st-party</div><div class="l">tracked server-side from your own domain,<br>so ad blockers can’t stop it</div></div>
+<div class="ctr-i"><div class="n">2 → 1</div><div class="l">devices, one shopper: phone and laptop sessions matched</div></div>
+<div class="ctr-i"><div class="n">Day 8</div><div class="l">and still recognized, long after the 7-day cookie wipe</div></div>
+<div class="ctr-i"><div class="n">1</div><div class="l">identified profile per shopper, synced to Klaviyo</div></div>
+<div class="ctr-i"><div class="n">50–100%</div><div class="l">more identified data, flow sends and revenue</div></div>
+</div>
+</div>
+<div class="pbar" aria-hidden="true"><i class="{{jd0}}"></i><i class="{{jd1}}"></i><i class="{{jd2}}"></i><i class="{{jd3}}"></i><i class="{{jd4}}"></i><i class="{{jd5}}"></i></div>
+<p class="pnote">{{jNote}}</p>
+</div>
+<div class="c4-5 pad rv zoom rd2">
+<div class="box">
+<div class="box-top"><span>Shoppers Klaviyo can see</span><span class="live"><i></i>{{jName}}</span></div>
+<div class="{{jlossCls}}">
+<sc-for list="{{jCells}}" as="c" hint-placeholder-count="144"><span class="c {{c.k}}" style="{{c.st}}"></span></sc-for>
+</div>
+<div class="jstrip" aria-hidden="true">
+<span class="{{js0}}"><i></i>Captured</span>
+<span class="{{js1}}"><i></i>Identified</span>
+<span class="{{js2}}"><i></i>Stitched</span>
+<span class="{{js3}}"><i></i>Flow sent</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="offer" data-bg="dark">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>02 · Predictive Offer</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Your</span></span> <span class="w"><span>pop-up</span></span> <span class="w"><span>fires</span></span> <span class="w"><span>when</span></span> <span class="w"><span>intent</span></span> <span class="w"><span>is</span></span> <span class="w hl"><span>lowest.</span></span></h2>
+<p class="rv up">Nearly every brand shows its pop-up immediately on page one. Most of those visitors just clicked their first ad: no brand affinity, no intent to buy. They dismiss it.</p>
+</div>
+</div>
+<div class="g5" style="margin-top: 96px">
+<div class="c2-3 pad"><div class="hund rv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d: 0.25s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d: 0.43s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d: 0.61s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d: 0.79s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d: 0.97s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hund-k"><span><i class="on"></i>Subscribes</span><span><i></i>Leaves unknown</span></div></div>
+<div class="c4-5 pad hund-t rv up"><div class="n">95</div><p class="l">of every 100 visitors leave without ever telling you who they are.</p><p class="d">A standard pop-up converts about five in a hundred. The rest, the people you paid to bring to your site, walk out the door and you have no way to reach them again.</p></div>
+</div>
+<div class="g5 st3 rv stag" style="margin-top: 96px">
+<div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>How it works</span></div>
+<div class="c2 pad st"><div class="st-n">01</div><div class="st-a" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><h4>Learn what intent looks like</h4><p>Models learn, per brand, which behaviors predict a purchase: product pages viewed, time on page, add to cart.</p></div>
+<div class="c3 pad st"><div class="st-n">02</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div><h4>Wait for the peak</h4><p>Visitors who dismissed your first pop-up get one more offer, only when their signals show peak buying intent.</p></div>
+<div class="c4 pad st"><div class="st-n">03</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h4>Serve the right offer</h4><p>Still your pop-up, your creative, your list. Every subscriber opts in, first-party. Nothing appended, nothing bought.</p></div>
+<div class="c5 pad st st-r"><div class="st-n">Result</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h4>More subscribers, same flows</h4><p>New sign-ups land in your Klaviyo list and welcome series, exactly where they do today.</p></div>
+</div>
+<div class="g5" style="margin-top: 96px">
+<div class="c2-5 pad">
+<h3 class="disp rv words" style="font-size: 52px; margin: 0 0 40px"><span class="w"><span>One</span></span> <span class="w"><span>offer</span></span> <span class="w"><span>at</span></span> <span class="w"><span>the</span></span> <span class="w hl"><span>right</span></span> <span class="w hl"><span>moment,</span></span> <span class="w"><span>and</span></span> <span class="w"><span>the</span></span> <span class="w"><span>numbers</span></span> <span class="w"><span>move.</span></span></h3>
+<div class="dgraph rv">
+<div class="dcard curve">
+<svg data-anim="fade" data-d="2" viewBox="-10 -26 1720 406" width="100%" style="display: block; width: 100%; height: auto; fill: var(--g-ink)" role="img" aria-label="Buying intent curve: pop-up one fires and is dismissed in the low-intent zone, signals accumulate (PDP views, time on page, add to cart), and the predictive offer fires at the intent peak, when the shopper subscribes.">
+    <rect data-anim="fade" data-d="10" x="1240" y="44" width="400" height="258" style="fill: var(--g-peak)"></rect>
+    <g data-anim="fade" data-d="2" stroke-width="1.5" style="stroke: var(--g-grid)">
+      <line x1="60" y1="110" x2="1650" y2="110"></line>
+      <line x1="60" y1="180" x2="1650" y2="180"></line>
+      <line x1="60" y1="250" x2="1650" y2="250"></line>
+    </g>
+    <line data-anim="fade" data-d="2" x1="60" y1="302" x2="1650" y2="302" stroke-width="2" style="stroke: var(--g-ink)"></line>
+    <text data-anim="fade" data-d="2" x="26" y="170" font-size="24" transform="rotate(-90 26 170)" text-anchor="middle" style="fill: var(--g-mute)">BUYING INTENT</text>
+
+    <path data-anim="draw" data-d="12" d="M1330,80 C1420,66 1520,58 1608,54" fill="none" stroke-width="4" stroke-dasharray="300" style="--len:300; stroke: var(--g-ink)"></path>
+    <g data-anim="fade" data-d="3"><rect x="60" y="44" width="480" height="258" style="fill: var(--g-low)"></rect><text x="260" y="32" font-size="24" fill="#FF0090" text-anchor="middle">LOW INTENT ZONE</text></g>
+
+    <path data-anim="draw" data-d="3" d="M80,290 C300,286 380,278 460,270 C640,252 800,200 960,158 C1120,116 1240,88 1330,80" fill="none" stroke-width="4" stroke-dasharray="1600" style="--len:1600; stroke: var(--g-ink)"></path>
+
+    <g data-anim="popin" data-d="3"><circle cx="80" cy="302" r="9" style="fill: var(--g-ink)"></circle></g>
+    <text data-anim="fade" data-d="3" x="60" y="348" font-size="24" text-anchor="start" style="fill: var(--g-mute)">LANDS</text>
+
+    <g transform="translate(236,-69)">
+    <g data-anim="popin" data-d="5">
+      <path d="M96,180 h252 a16,16 0 0 1 16,16 v92 a16,16 0 0 1 -16,16 h-252 a16,16 0 0 1 -16,-16 v-92 a16,16 0 0 1 16,-16 z" fill="#FF0090"></path>
+      <circle cx="126" cy="218" r="22" fill="#FFFFFF"></circle>
+      <g stroke="#FF0090" stroke-width="3" stroke-linecap="round"><line x1="116" y1="208" x2="136" y2="228"></line><line x1="136" y1="208" x2="116" y2="228"></line></g>
+      <text x="166" y="213" font-size="25" fill="#FFFFFF">POP-UP #1</text>
+      <text x="166" y="240" font-size="25" fill="#FFFFFF">DISMISSED</text>
+      <rect x="104" y="256" width="244" height="6" rx="3" fill="#FFFFFF" opacity=".5"></rect>
+      <rect x="104" y="272" width="88" height="20" rx="7" fill="#FFFFFF"></rect>
+      <rect x="204" y="279" width="144" height="6" rx="3" fill="#FFFFFF" opacity=".5"></rect>
+    </g>
+    </g>
+    <g data-anim="popin" data-d="5"><circle cx="460" cy="302" r="9" fill="#FF0090"></circle></g>
+    <text data-anim="fade" data-d="5" x="460" y="348" font-size="24" fill="#FF0090" text-anchor="middle">DISMISSES POP-UP</text>
+
+    <g data-anim="popin" data-d="5"><circle cx="460" cy="270" r="12" stroke="#FF0090" stroke-width="3.5" style="fill: var(--g-bg)"></circle><circle cx="460" cy="270" r="5.5" fill="#FF0090"></circle></g>
+    <g data-anim="popin" data-d="7"><circle cx="714" cy="224" r="12" stroke-width="3.5" style="stroke: var(--g-ink); fill: var(--g-bg)"></circle><circle cx="714" cy="224" r="5.5" style="fill: var(--g-ink)"></circle></g>
+    <text data-anim="fade" data-d="7" x="700" y="188" font-size="24" text-anchor="middle" style="fill: var(--g-mute)">PDP VIEWS</text>
+    <g data-anim="popin" data-d="8"><circle cx="884" cy="180" r="12" stroke-width="3.5" style="stroke: var(--g-ink); fill: var(--g-bg)"></circle><circle cx="884" cy="180" r="5.5" style="fill: var(--g-ink)"></circle></g>
+    <text data-anim="fade" data-d="8" x="880" y="148" font-size="24" text-anchor="middle" style="fill: var(--g-mute)">TIME ON PAGE</text>
+    <g data-anim="popin" data-d="9"><circle cx="1084" cy="126" r="12" stroke-width="3.5" style="stroke: var(--g-ink); fill: var(--g-bg)"></circle><circle cx="1084" cy="126" r="5.5" style="fill: var(--g-ink)"></circle></g>
+    <text data-anim="fade" data-d="9" x="1080" y="105" font-size="24" text-anchor="middle" style="fill: var(--g-mute)">ADD TO CART</text>
+    <g data-anim="popin" data-d="7"><circle cx="880" cy="302" r="9" style="fill: var(--g-ink)"></circle></g>
+    <text data-anim="fade" data-d="7" x="880" y="348" font-size="24" text-anchor="middle" style="fill: var(--g-mute)">SIGNALS ACCUMULATE</text>
+
+    <g data-anim="fade" data-d="10"><text x="1330" y="-2" font-size="24" text-anchor="middle" style="fill: var(--g-blue)">PEAK INTENT</text><text x="1330" y="24" font-size="24" text-anchor="middle" style="fill: var(--g-blue)">WINDOW</text></g>
+    <g data-anim="popin" data-d="10"><circle cx="1330" cy="80" r="12" stroke-width="3.5" style="fill: var(--g-bg); stroke: var(--g-blue)"></circle><circle cx="1330" cy="80" r="5.5" style="fill: var(--g-blue)"></circle></g>
+    <g data-anim="popin" data-d="10"><circle cx="1330" cy="302" r="10" style="fill: var(--g-blue)"></circle></g>
+    <text data-anim="fade" data-d="10" x="1330" y="348" font-size="24" text-anchor="middle" style="fill: var(--g-blue)">INTENT PEAKS</text>
+
+    <g data-anim="popin" data-d="11">
+      <path d="M1234,111 h252 a16,16 0 0 1 16,16 v92 a16,16 0 0 1 -16,16 h-252 a16,16 0 0 1 -16,-16 v-92 a16,16 0 0 1 16,-16 z" fill="#0000FF"></path>
+      <circle cx="1264" cy="149" r="22" fill="#FFFFFF"></circle>
+      <path d="M1257,149 l5,5 l10,-12" stroke="#0000FF" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+      <text x="1304" y="144" font-size="25" fill="#FFFFFF">PREDICTIVE</text>
+      <text x="1304" y="171" font-size="25" fill="#FFFFFF">OFFER FIRES</text>
+      <rect x="1242" y="187" width="244" height="6" rx="3" fill="#FFFFFF" opacity=".5"></rect>
+      <rect x="1242" y="203" width="88" height="20" rx="7" fill="#FFFFFF"></rect>
+      <rect x="1342" y="210" width="144" height="6" rx="3" fill="#FFFFFF" opacity=".5"></rect>
+    </g>
+
+    <g data-anim="popin" data-d="12"><circle cx="1608" cy="54" r="11" style="fill: var(--g-blue)"></circle><circle cx="1608" cy="54" r="21" fill="none" stroke-width="3.5" style="stroke: var(--g-blue)"></circle></g>
+    <text data-anim="fade" data-d="12" x="1600" y="8" font-size="24" text-anchor="middle" style="fill: var(--g-blue)">SUBSCRIBES</text>
+  </svg>
+</div>
+</div>
+</div>
+</div>
+<div class="duo duo-in rv stag">
+<div><div class="n">20–25<span class="hl">%</span></div><div class="l">Pop-up conversion, vs ~5% for a standard pop-up</div></div>
+<div><div class="n">100<span class="hl">%</span></div><div class="l">Opted in, first-party. Nothing appended, nothing bought.</div></div>
+</div>
+</section>
+
+<section class="sec" id="inbox" data-bg="light">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>03 · Inbox Restore</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Your</span></span> <span class="w"><span>best</span></span> <span class="w"><span>emails</span></span> <span class="w"><span>are</span></span> <span class="w"><span>buried.</span></span> <span class="w hl"><span>We</span></span> <span class="w hl"><span>move</span></span> <span class="w hl"><span>them</span></span> <span class="w hl"><span>up.</span></span></h2>
+<p class="rv up">You fought to earn the subscriber, and your email lands in a tab they never open. Inbox Restore uses your first-party engagement signals, white hat, to land more of your campaigns in the inbox your customers actually open. More of the list you already paid for sees every send.</p>
+</div>
+</div>
+<div class="g5" style="margin-top: 96px">
+<div class="c2-5 pad">
+<div class="inbox rv">
+<div class="ibcol">
+<div class="ibt"><span class="ibt-tag off">Current</span><span class="ibt-sub">Buried in Promotions</span></div>
+<div class="ib">
+<div class="ib-tabs"><span>Primary</span><span class="on">Promotions <b>42 new</b></span><span>Social</span></div>
+<div class="ib-row"><span class="fr">Sunday Market</span><span class="sbj">Weekend flash sale ends tonight: 30% off everything</span><span class="tm">9:41 AM</span></div>
+<div class="ib-row"><span class="fr">TravelBox</span><span class="sbj">Price drop alert: flights you saved just got cheaper</span><span class="tm">9:12 AM</span></div>
+<div class="ib-row"><span class="fr">GadgetHub</span><span class="sbj">Last chance: free shipping on orders over $50</span><span class="tm">8:47 AM</span></div>
+<div class="ib-row you out"><span class="fr">Your Brand</span><span class="sbj">Don’t miss out…</span><span class="tm">8:26 AM</span></div>
+<div class="ib-row"><span class="fr">FreshPlates</span><span class="sbj">Your weekly menu is ready, pick your meals</span><span class="tm">7:58 AM</span></div>
+</div>
+</div>
+<div class="ibcol">
+<div class="ibt"><span class="ibt-tag on">With Restore.ai</span><span class="ibt-sub">Moved to the Primary inbox</span></div>
+<div class="ib">
+<div class="ib-tabs"><span class="on">Primary</span><span>Promotions <b>41 new</b></span><span>Social</span></div>
+<div class="ib-row you in"><span class="fr">Your Brand</span><span class="sbj">Don’t miss out…</span><span class="tm">8:26 AM</span></div>
+<div class="ib-row"><span class="fr">Alex Rivera</span><span class="sbj">Re: dinner on Thursday</span><span class="tm">8:02 AM</span></div>
+<div class="ib-row"><span class="fr">Team Standup</span><span class="sbj">Notes from this morning</span><span class="tm">7:45 AM</span></div>
+<div class="ib-row"><span class="fr">Dana Whitfield</span><span class="sbj">Photos from the weekend</span><span class="tm">7:21 AM</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="g5 st3 rv stag" style="margin-top: 96px">
+<div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>How it works</span></div>
+<div class="c2 pad st"><div class="st-n">01</div><div class="st-a" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><h4>Read your engagement</h4><p>We use the first-party engagement signals from your own list. No shared data, no sender-reputation tricks.</p></div>
+<div class="c3 pad st"><div class="st-n">02</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div><h4>Land in Primary</h4><p>A lightweight snippet in your campaigns moves them out of Promotions and into the inbox your customers actually open.</p></div>
+<div class="c4 pad st"><div class="st-n">03</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h4>Test every send</h4><p>Each segment is measured against a held-out control that gets no snippet. Anything that underperforms gets replaced.</p></div>
+<div class="c5 pad st st-r"><div class="st-n">Result</div><div class="st-a" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h4>Every blast earns more</h4><p>More of the list you already paid for sees every send, with nothing to change in how you build campaigns.</p></div>
+</div>
+<div class="g5 bt" style="margin-top: 96px; padding-top: 48px">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Cohort results</span></div>
+<div class="c2-3 pad rv up">
+<p style="font-size: 17px; line-height: 1.65; color: var(--t2); margin: 0; max-width: 460px">Ten brands on Inbox Restore, measured on a matched basis. Every one of them saw blast revenue go up.</p>
+<div class="dist"><div><div class="n">10/10</div><div class="l">brands with a positive blast revenue lift</div></div><div><div class="n">72.4<span class="hl">%</span></div><div class="l">mean lift across the cohort (median 44.5%)</div></div></div>
+</div>
+<div class="c4-5 pad beta rv">
+<div class="lift-r hd"><span>Planet Rhinestone</span><span>Campaign revenue</span></div>
+<div class="lift-r"><span class="sz">Before</span><span class="lb"><i style="width: 43%"></i></span><b>$7,843</b></div>
+<div class="lift-r"><span class="sz">With Inbox Restore</span><span class="lb"><i style="width: 100%"></i></span><b>$18,394</b></div>
+<div class="lift-r"><span class="sz"><span class="szc l">+</span>Blast revenue lift</span><span></span><b>134%</b></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="first-party" data-bg="gray">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>First-party</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>First-party,</span></span> <span class="w"><span>or</span></span> <span class="w"><span>somebody</span></span> <span class="w hl"><span>else’s</span></span> <span class="w hl"><span>network?</span></span></h2>
+<p class="rv up">Most identity tools plug you into a shared network: a third-party identity graph built across hundreds of other brands. Restore.ai is the opposite. Every contact opts in to your list, every signal starts on your own site, and nothing leaves your Klaviyo and your Shopify.</p>
+</div>
+</div>
+<div class="cmp rv stag">
+<div class="g5 cr ch"><div class="c1 pad"></div><div class="c2-3 pad"><span class="cmp-t on">Restore.ai · first-party</span></div><div class="c4-5 pad"><span class="cmp-t">The network model</span></div></div>
+<div class="g5 cr"><div class="c1 pad k">How subscribers join</div><div class="c2-3 pad us"><i></i>100% opted in to your list</div><div class="c4-5 pad them">Appended from a shared pool, never opted in to you</div></div>
+<div class="g5 cr"><div class="c1 pad k">Where the data comes from</div><div class="c2-3 pad us"><i></i>Your own site, your first-party signals</div><div class="c4-5 pad them">A third-party identity graph built across other brands</div></div>
+<div class="g5 cr"><div class="c1 pad k">Where your data lives</div><div class="c2-3 pad us"><i></i>Your Klaviyo and your Shopify, a closed walled garden</div><div class="c4-5 pad them">Shared across every brand in the network</div></div>
+<div class="g5 cr"><div class="c1 pad k">Deliverability</div><div class="c2-3 pad us"><i></i>Engaged, opted-in contacts only, protecting your sender reputation</div><div class="c4-5 pad them">Unengaged, non-opted-in emails put your reputation and inbox placement at risk</div></div>
+<div class="g5 cr"><div class="c1 pad k">Who else can use your data</div><div class="c2-3 pad us"><i></i>No one</div><div class="c4-5 pad them">Every other brand in the network</div></div>
+</div>
+</section>
+
+<section class="sec" id="how" data-bg="blue" style="padding-bottom: 0">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>04 · How setup works</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Two</span></span> <span class="w"><span>touchpoints</span></span> <span class="w"><span>from</span></span> <span class="w"><span>your</span></span> <span class="w"><span>team.</span></span> <span class="w"><span>We</span></span> <span class="w"><span>own</span></span> <span class="w"><span>the</span></span> <span class="w"><span>rest.</span></span></h2>
+<p class="rv up">You’re not buying a tool. You’re getting a team. We install everything, build your flows and pop-ups, and optimize as we go, with real humans in a dedicated Slack channel.</p>
+</div>
+</div>
+</section>
+<section class="pin pin2" data-bg="blue">
+<div class="pin-in" style="flex-direction: column; justify-content: center; align-items: stretch">
+<div class="tabs">
+<button type="button" class="{{t0}}" onClick="{{tgo0}}" aria-pressed="{{ta0}}"><span class="k">01</span>Access</button>
+<button type="button" class="{{t1}}" onClick="{{tgo1}}" aria-pressed="{{ta1}}"><span class="k">02</span>Build</button>
+<button type="button" class="{{t2}}" onClick="{{tgo2}}" aria-pressed="{{ta2}}"><span class="k">03</span>Approval</button>
+<button type="button" class="{{t3}}" onClick="{{tgo3}}" aria-pressed="{{ta3}}"><span class="k">04</span>Live</button>
+</div>
+<div class="panes">
+<div class="{{p0}}"><div class="pc pc-1"><div class="pc-n">01</div><div class="pc-s">Access</div></div><div class="pc pc-2"><div class="pc-k">Restore.ai handles</div><h4 class="pc-h">We plug into your stack.</h4><p class="pc-d">Installation and configuration by our engineering team.</p></div><div class="pc pc-3"><div class="pc-k">Your part</div><p class="pc-y">Share access to Shopify and Klaviyo.</p><span class="pc-chip act">Touchpoint 1 of 2</span></div></div>
+<div class="{{p1}}"><div class="pc pc-1"><div class="pc-n">02</div><div class="pc-s">Build</div></div><div class="pc pc-2"><div class="pc-k">Restore.ai handles</div><h4 class="pc-h">We build it for you.</h4><p class="pc-d">Your pop-up duplicated. Same creative, same copy.</p></div><div class="pc pc-3"><div class="pc-k">Your part</div><p class="pc-y">Nothing. Your team keeps running what it runs today.</p><span class="pc-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No action required</span></div></div>
+<div class="{{p2}}"><div class="pc pc-1"><div class="pc-n">03</div><div class="pc-s">Approval</div></div><div class="pc pc-2"><div class="pc-k">Restore.ai handles</div><h4 class="pc-h">You sign off once.</h4><p class="pc-d">Everything is staged for your approval before launch.</p></div><div class="pc pc-3"><div class="pc-k">Your part</div><p class="pc-y">One review before anything goes live.</p><span class="pc-chip act">Touchpoint 2 of 2</span></div></div>
+<div class="{{p3}}"><div class="pc pc-1"><div class="pc-n">04</div><div class="pc-s">Live</div></div><div class="pc pc-2"><div class="pc-k">Restore.ai handles</div><h4 class="pc-h">We run it, every week.</h4><p class="pc-d">Launch and ongoing optimization, with proactive weekly reporting in your dedicated Slack channel.</p></div><div class="pc pc-3"><div class="pc-k">Your part</div><p class="pc-y">Nothing. We watch it weekly and fix issues without asking.</p><span class="pc-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No action required</span></div></div>
+</div>
+</div>
+</section>
+<section data-bg="blue" style="padding-bottom: 140px">
+<div class="promise rv stag">
+<div><b>Zero lift</b> on your team.</div>
+<div><b>Nothing</b> you run today changes.</div>
+<div><b>Watched weekly</b>, fixed without asking.</div>
+</div>
+<div class="g5 bt" style="padding-top: 80px">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Truly incremental</span></div>
+<div class="c2-3 pad"><h3 class="disp rv words" style="font-size: 52px; margin: 0"><span class="w"><span>We</span></span> <span class="w"><span>only</span></span> <span class="w"><span>email</span></span> <span class="w"><span>the</span></span> <span class="w"><span>people</span></span> <span class="w"><span>you</span></span> <span class="w"><span>couldn’t.</span></span></h3></div>
+<div class="c4-5 pad incr-l rv stag">
+<div>Same flows. Same copy. New audience.</div>
+<div>Zero overlap, measured in Klaviyo’s own attribution.</div>
+<div>Our fee is never more than 10% of the revenue we drive. 10× ROI, guaranteed.</div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-bg="gray">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Testimonials</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>“Like</span></span> <span class="w"><span>turning</span></span> <span class="w"><span>on</span></span> <span class="w"><span>a</span></span> <span class="w hl"><span>new</span></span> <span class="w hl"><span>revenue</span></span> <span class="w hl"><span>stream.”</span></span></h2>
+</div>
+</div>
+<div class="quotes rv fade">
+<div class="marq"><div class="track">
+<div class="q"><p>“Our email revenue doubled after installing Restore.ai. The results were immediate.”</p><div class="by"><span class="av">JG</span><div><div class="nm">Jonathan Grahm</div><div class="rl">CEO &amp; Founder, Compartés</div></div></div></div>
+<div class="q"><p>“With Restore.ai, we achieved a 50% increase in email flow revenue and recovered over $111,000.”</p><div class="by"><span class="av">YD</span><div><div class="nm">Yanal Dhailieh</div><div class="rl">CEO, Peace Collective</div></div></div></div>
+<div class="q"><p>“Restore.ai was like turning on a new revenue stream overnight. We saw flow revenue skyrocket within weeks.”</p><div class="by"><span class="av">MD</span><div><div class="nm">Morgan Decker</div><div class="rl">Director of Marketing, Andie Swim</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“Our email revenue doubled after installing Restore.ai. The results were immediate.”</p><div class="by"><span class="av">JG</span><div><div class="nm">Jonathan Grahm</div><div class="rl">CEO &amp; Founder, Compartés</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“With Restore.ai, we achieved a 50% increase in email flow revenue and recovered over $111,000.”</p><div class="by"><span class="av">YD</span><div><div class="nm">Yanal Dhailieh</div><div class="rl">CEO, Peace Collective</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“Restore.ai was like turning on a new revenue stream overnight. We saw flow revenue skyrocket within weeks.”</p><div class="by"><span class="av">MD</span><div><div class="nm">Morgan Decker</div><div class="rl">Director of Marketing, Andie Swim</div></div></div></div>
+
+</div></div>
+<div class="marq"><div class="track rev">
+<div class="q"><p>“We experienced a 66% boost in email flow revenue, and their weekly performance updates keep us consistently informed.”</p><div class="by"><span class="av">RH</span><div><div class="nm">Roman Hessary</div><div class="rl">CEO, Hours Collection</div></div></div></div>
+<div class="q"><p>“Restore is an easy win for all our clients, we get it added straight away and always helps drive up flow revenue.”</p><div class="by"><span class="av">JO</span><div><div class="nm">Jordan O’Connor</div><div class="rl">Co-Founder, Retention For Brands</div></div></div></div>
+<div class="q"><p>“Retention for Brands had our email program in a great place. Restore.ai came in, plugged right in, and helped us capture more value almost immediately.”</p><div class="by"><span class="av">MW</span><div><div class="nm">Matt Waterman</div><div class="rl">CEO, Watermans Hair Growth Products</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“We experienced a 66% boost in email flow revenue, and their weekly performance updates keep us consistently informed.”</p><div class="by"><span class="av">RH</span><div><div class="nm">Roman Hessary</div><div class="rl">CEO, Hours Collection</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“Restore is an easy win for all our clients, we get it added straight away and always helps drive up flow revenue.”</p><div class="by"><span class="av">JO</span><div><div class="nm">Jordan O’Connor</div><div class="rl">Co-Founder, Retention For Brands</div></div></div></div>
+<div class="q" aria-hidden="true"><p>“Retention for Brands had our email program in a great place. Restore.ai came in, plugged right in, and helped us capture more value almost immediately.”</p><div class="by"><span class="av">MW</span><div><div class="nm">Matt Waterman</div><div class="rl">CEO, Watermans Hair Growth Products</div></div></div></div>
+
+</div></div>
+</div>
+</section>
+
+<section class="sec" id="results" data-bg="light">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Case studies</span></div>
+<div class="c2-5 pad sh">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Free</span></span> <span class="w"><span>money,</span></span> <span class="w hl"><span>measured.</span></span></h2>
+<p class="rv up">Real outcomes from brands that plugged Restore.ai into programs that were already performing.</p>
+</div>
+</div>
+<div class="rows rv stag">
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Andie Swim" style="-webkit-mask-image: url(logos/andie.png); mask-image: url(logos/andie.png); width: 124px; height: 39px"></i></span><span class="yr">// Switch</span><span class="tt"><b>Switching to Restore.ai</b><span>How Andie Swim recaptured more revenue after switching providers.</span></span><span class="fg"><span class="n">1,144%</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Andie Swim" style="-webkit-mask-image: url(logos/andie.png); mask-image: url(logos/andie.png); width: 124px; height: 39px"></i></span><span class="yr">// 30 days</span><span class="tt"><b>Added email flow revenue</b><span>$163,362 in added email flow revenue with Restore.ai.</span></span><span class="fg"><span class="n">$163K</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Peace Collective" style="-webkit-mask-image: url(logos/peace.png); mask-image: url(logos/peace.png); width: 41px; height: 50px"></i></span><span class="yr">// 60 days</span><span class="tt"><b>Boost in email revenue</b><span>$111,478 in additional email revenue.</span></span><span class="fg"><span class="n">136%</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Planet Rhinestone" style="-webkit-mask-image: url(logos/planet.png); mask-image: url(logos/planet.png); width: 150px; height: 33px"></i></span><span class="yr">// Inbox Restore</span><span class="tt"><b>Blast revenue lift</b><span>Campaign revenue from $7,843 to $18,394.</span></span><span class="fg"><span class="n">134%</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Hours" style="-webkit-mask-image: url(logos/hours.png); mask-image: url(logos/hours.png); width: 146px; height: 33px"></i></span><span class="yr">// 30 days</span><span class="tt"><b>Storewide revenue growth</b><span>With a 66% boost in email flow revenue.</span></span><span class="fg"><span class="n">9%</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+<a class="row" href="#results"><span class="bn"><i class="bn-l" role="img" aria-label="Compartés" style="-webkit-mask-image: url(logos/compartes.png); mask-image: url(logos/compartes.png); width: 178px; height: 27px"></i></span><span class="yr">// Email</span><span class="tt"><b>Email revenue doubled</b><span>“The results were immediate.” Jonathan Grahm, CEO &amp; Founder.</span></span><span class="fg"><span class="n">2×</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a>
+</div>
+</section>
+
+<section class="sec" id="cta" data-bg="dark" style="padding-bottom: 0">
+<div class="g5">
+<div class="c1 pad"><span class="lbl rv up"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Getting started</span></div>
+<div class="c2-5 pad cta">
+<h2 class="disp rv words" style="margin-top: 0"><span class="w"><span>Stop</span></span> <span class="w"><span>leaving</span></span> <span class="w"><span>your</span></span> <span class="w"><span>best</span></span> <span class="w"><span>channel</span></span> <span class="w hl"><span>half-finished.</span></span></h2>
+<p class="rv up" style="font-size: 18px; line-height: 1.65; color: var(--t2); max-width: 600px; margin: 28px 0 0">Turn the traffic you already paid for into identified, opted-in, primary-inbox revenue. First-party, start to finish. Our team handles all setup: all we need is Shopify and Klaviyo access.</p>
+<div class="badges rv up"><span>First-party by design</span><span>No identity graph</span><span>No shared network</span><span>10× ROI guarantee</span></div>
+<div class="btns rv up">
+<a class="sb solid" href="Trial.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Start free trial</span></a>
+<a class="sb line" href="Demo.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Get a free revenue audit</span></a>
+</div>
+</div>
+</div>
+<footer class="g5 bt" style="margin-top: 160px; padding-top: 64px">
+<div class="c1 pad"><a class="logo" href="#top" aria-label="Restore.ai home"><svg viewBox="0 0 1822 303.55" fill="currentColor" aria-hidden="true"><rect x="112.49" y="252.36" width="51.19" height="51.19" rx="7.08"></rect><rect x="112.49" y="126.18" width="51.19" height="51.19" rx="7.08"></rect><rect y="139.87" width="23.81" height="23.81" rx="7.08"></rect><rect x="55.35" y="195.22" width="39.28" height="39.28" rx="7.08"></rect><rect x="55.35" y="69.04" width="39.28" height="39.28" rx="7.08"></rect><rect x="169.63" y="183.32" width="63.09" height="63.09" rx="7.08"></rect><rect x="232.72" y="120.23" width="63.09" height="63.09" rx="7.08"></rect><rect x="169.63" y="57.14" width="63.09" height="63.09" rx="7.08"></rect><rect x="112.49" width="51.19" height="51.19" rx="7.08"></rect><path d="M555.73,100.33c0-47.09-31.87-75.21-85.26-75.21h-93.98v247.27h37.8v-95.85h57.950l45.25,95.85h42.05l-49.760-103.26c29.66-10.64,45.95-34.96,45.95-68.81ZM414.3,59.57h56.17c29.52,0,45.78,14.59,45.78,41.09s-16.57,41.760-45.45,41.760h-56.51V59.57Z"></path><path d="M696.56,218.29c-5.05,17.68-20.11,27.02-43.53,27.02-29.07,0-45.95-16.81-48.93-48.67l126.48-.34v-14.2c0-49.8-31.97-83.25-79.56-83.25s-82.58,36.71-82.58,89.28,34.51,88.28,83.92,88.28c41.62,0,70.23-20.74,78.49-56.89l.69-3.03h-34.47l-.52,1.8ZM604.98,170.58c4.58-26.01,20.84-40.29,46.03-40.29s42,15.73,43.05,40.29h-89.08Z"></path><path d="M834.29,176.68l-28.81-7.03c-14.97-3.74-22.25-10.3-22.25-20.05,0-13.75,10.07-21.31,28.35-21.31s27.73,8.9,28.36,24.43l.1,2.38h35.07l-.05-2.53c-.7-32.62-25.22-53.7-62.47-53.7s-64.15,20.8-64.150,51.75c0,25.36,14.23,40.61,44.82,47.99l28.77,6.69c17.14,4.37,20.59,10.79,20.59,19.72,0,13.76-11.8,21.65-32.38,21.65-19.43,0-31.03-9.1-31.03-24.33v-2.48h-35.12v2.48c0,32.86,25.7,54.09,65.49,54.09s68.17-21.47,68.17-53.42c0-24.79-13.4-39.07-43.45-46.31Z"></path><polygon points="953.98 52.27 917.52 52.27 917.52 103.55 885.35 103.55 885.35 134.98 917.52 134.98 917.52 272.39 953.98 272.39 953.98 134.98 986.16 134.98 986.16 103.55 953.98 103.55 953.98 52.27"></polygon><path d="M1076.18,99.19c-50.96,0-87.94,37.27-87.94,88.61s36.98,88.61,87.94,88.61,87.61-37.27,87.61-88.61-36.84-88.61-87.61-88.61ZM1076.18,243.31c-30.11,0-51.15-22.82-51.15-55.5s21.03-55.5,51.15-55.5,51.15,22.82,51.15,55.5-21.03,55.5-51.15,55.5Z"></path><path d="M1266.74,100.2c-19.17,0-34.96,8.09-43.82,22.03l-1.49-18.34h-34.26v168.51h36.46v-89.28c0-29.51,17.11-47.13,45.78-47.13h16.56v-33.31l-1.97-.41c-6.05-1.28-11.05-2.06-17.27-2.06Z"></path><path d="M1418.62,218.29c-5.05,17.68-20.1,27.02-43.53,27.02-29.07,0-45.95-16.81-48.93-48.67l126.48-.34v-14.2c0-49.8-31.97-83.25-79.56-83.25s-82.58,36.71-82.58,89.28,34.51,88.28,83.92,88.28c41.62,0,70.23-20.74,78.49-56.89l.69-3.03h-34.47l-.52,1.8ZM1327.05,170.58c4.58-26.01,20.84-40.29,46.03-40.29s42,15.73,43.05,40.29h-89.08Z"></path><path d="M1499.1,224.2c-14.42,0-26.61,12.03-26.61,26.28s12.19,25.94,26.61,25.94,26.27-11.88,26.27-25.94-12.03-26.28-26.27-26.28Z"></path><path d="M1636.11,25.12l-90.29,247.27h39.48l21.45-60.33h98.4l21.78,60.33h39.81l-90.64-247.27h-40ZM1655.91,75.54c.53,1.72,1.12,3.49,1.73,5.2l35.98,97.88h-75.02l35.68-97.95c.52-1.56,1.09-3.33,1.64-5.13Z"></path><rect x="1784.2" y="25.12" width="37.8" height="247.27"></rect></svg></a><p style="font-size: 14px; line-height: 1.6; color: var(--t3); margin: 20px 0 0; max-width: 220px">The first-party revenue engine for email. A Marketech product.</p></div>
+<div class="c2 fcol"><h4>Platform</h4><a href="#data">Data Restoration</a><a href="#offer">Predictive Offer</a><a href="#inbox">Inbox Restore</a></div>
+<div class="c3 fcol"><h4>Company</h4><a href="#results">Case studies</a><a href="#how">How setup works</a><a href="#first-party">First-party</a><a href="Demo.dc.html">Free revenue audit</a></div>
+<div class="c4 fcol"><h4>Legal</h4><a href="#top">Privacy policy</a><a href="#top">Terms of service</a></div>
+<div class="c5 fcol"><h4>Follow</h4><a class="soc" href="https://www.linkedin.com/" aria-label="Restore.ai on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div>
+<div class="c1-5 pad bt" style="margin-top: 64px; padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--t3)"><span>© 2026 Restore.ai. All rights reserved.</span><span>All first-party · GDPR &amp; CCPA compliant</span></div>
+<div class="c1-5 huge rv fade" aria-hidden="true">Restore.ai</div>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"displayWeight":{"editor":"enum","options":["300","400","500"],"default":"400"},"backgroundShift":{"editor":"boolean","default":true},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  cells(cols, rows, seed, mode) {
+    const r = this.rng(seed);
+    const out = [];
+    for (let i = 0; i < cols * rows; i++) {
+      const col = i % cols, row = Math.floor(i / cols);
+      const p = col / (cols - 1);
+      const x = r();
+      let k;
+      if (mode === 'pattern-b') {
+        k = x < p - 0.1 ? 'solid' : (x < p + 0.2 ? 'half' : 'empty');
+      } else if (mode === 'pattern-a') {
+        const inner = col > 0 && col < cols - 1 && row > 0 && row < rows - 1;
+        const edge = !inner;
+        k = edge ? (x < 0.75 ? 'solid' : 'half') : (x < 0.12 ? 'half' : 'empty');
+        if (row === rows - 2 && col > 2 && col < cols - 3) k = 'solid';
+      } else if (mode === 'pattern-c') {
+        k = row < 2 ? (x < 0.85 ? 'solid' : 'half') : (x < 0.25 ? 'half' : 'empty');
+        if (row >= 2 && x > 0.93) k = 'solid';
+      } else {
+        k = x < p - 0.12 ? 'solid' : (x < p + 0.18 ? 'half' : 'empty');
+      }
+      if (r() < 0.03) k = 'flag';
+      let st;
+      if (mode === 'hero') {
+        const dx = Math.round((r() - 0.5) * 180), dy = Math.round((r() - 0.5) * 140);
+        const d = (0.3 + col * 0.05 + r() * 0.35).toFixed(2);
+        const g = (2.2 + col * 0.12 + row * 0.05).toFixed(2);
+        st = '--x: ' + dx + 'px; --y: ' + dy + 'px; --d: ' + d + 's; --g: ' + g + 's';
+      } else {
+        st = '--g: ' + (col * 0.15 + row * 0.07 + r()).toFixed(2) + 's';
+      }
+      out.push({ k: k, st: st });
+    }
+    return out;
+  }
+  journeyGrid() {
+    const r = this.rng(19);
+    const out = [];
+    for (let i = 0; i < 144; i++) {
+      const base = r() < 0.86 ? 'solid' : 'half';
+      const x = r();
+      const t = x < 0.30 ? 1 : x < 0.46 ? 2 : x < 0.62 ? 3 : 0;
+      out.push({ k: base + (t ? ' t' + t : ''), st: '--g: ' + ((i % 16) * 0.08 + Math.floor(i / 16) * 0.04).toFixed(2) + 's' });
+    }
+    return out;
+  }
+  lossGrid() {
+    const r = this.rng(7);
+    const out = [];
+    for (let i = 0; i < 144; i++) {
+      const base = r() < 0.86 ? 'solid' : 'half';
+      const x = r();
+      const t = x < 0.26 ? 1 : x < 0.46 ? 2 : x < 0.62 ? 3 : x < 0.78 ? 4 : 0;
+      out.push({ k: base + (t ? ' t' + t : '') });
+    }
+    return out;
+  }
+  componentDidMount() { this._t = setTimeout(() => this.setup(), 80); }
+  componentWillUnmount() {
+    clearTimeout(this._t); clearInterval(this._cycle); clearInterval(this._scanTimer);
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
+  }
+  setup() {
+    const root = document.querySelector('.rs-site');
+    if (!root) { this._t = setTimeout(() => this.setup(), 80); return; }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = (this.props.motion ?? true) && !reduce;
+    const tall = window.innerHeight > 2400;
+    this._tall = tall;
+    const fx = (this.props.backgroundShift ?? true) && !tall;
+    this.setState({ rv: motion, fx: fx, sp: tall ? 1 : 0 });
+    this._motion = motion;
+    this._seen = new WeakSet();
+    if (motion && !tall && ('IntersectionObserver' in window)) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); this._io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }
+    this.scan();
+    // keep watching for elements added or re-rendered later (live edits, hot reloads)
+    this._scanTimer = setInterval(() => this.scan(), 700);
+    if (tall && motion) {
+      this._cycle = setInterval(() => {
+        const s = this.state || {};
+        this.setState({ stage: ((s.stage || 0) + 1) % 5, step: ((s.step || 0) + 1) % 4, jstage: ((s.jstage || 0) + 1) % 6 });
+      }, 2200);
+    }
+    if (tall) return;
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => { this._raf = 0; this.tick(); });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    this.tick();
+  }
+  scan() {
+    const root = document.querySelector('.rs-site');
+    if (!root) return;
+    const els = root.querySelectorAll('.rv:not(.in)');
+    const vh = window.innerHeight;
+    for (let i = 0; i < els.length; i++) {
+      const e = els[i];
+      if (!this._io) { e.classList.add('in'); continue; }
+      if (!this._seen.has(e)) { this._seen.add(e); this._io.observe(e); }
+      const r = e.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) e.classList.add('in');
+    }
+  }
+  pickPin(sel, n, i, key) {
+    if (this._cycle) { clearInterval(this._cycle); this._cycle = null; }
+    const pin = document.querySelector(sel);
+    const inner = pin && pin.querySelector('.pin-in');
+    if (pin && inner && !this._tall && getComputedStyle(inner).position === 'sticky') {
+      const r = pin.getBoundingClientRect();
+      const range = r.height - window.innerHeight;
+      if (range > 0) {
+        const top = (window.scrollY || document.documentElement.scrollTop) + r.top + range * (i + 0.5) / n;
+        const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+    const o = {}; o[key] = i; this.setState(o);
+  }
+  pickStage(i) {
+    if (this._cycle) { clearInterval(this._cycle); this._cycle = null; }
+    const pin = document.querySelector('#problem');
+    const inner = pin && pin.querySelector('.pin-in');
+    if (pin && inner && !this._tall && getComputedStyle(inner).position === 'sticky') {
+      const r = pin.getBoundingClientRect();
+      const range = r.height - window.innerHeight;
+      if (range > 0) {
+        const top = (window.scrollY || document.documentElement.scrollTop) + r.top + range * (i + 0.5) / 5;
+        const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+    this.setState({ stage: i });
+  }
+  pinProgress(el, n) {
+    if (!el) return 0;
+    const r = el.getBoundingClientRect();
+    const range = r.height - window.innerHeight;
+    let p = range > 0 ? -r.top / range : (r.top < window.innerHeight * 0.5 ? 1 : 0);
+    p = Math.max(0, Math.min(0.999, p));
+    return Math.floor(p * n);
+  }
+  tick() {
+    const st = this.state || {};
+    const vh = window.innerHeight;
+    const next = {};
+    const scrolled = (window.scrollY || document.documentElement.scrollTop) > 24;
+    if (scrolled !== !!st.scrolled) next.scrolled = scrolled;
+    const pinEl = document.querySelector('#problem');
+    const pinIn = pinEl && pinEl.querySelector('.pin-in');
+    if (pinIn && getComputedStyle(pinIn).position === 'sticky') {
+      const stage = this.pinProgress(pinEl, 5);
+      if (stage !== (st.stage || 0)) next.stage = stage;
+    }
+    const jEl = document.querySelector('#journey');
+    const jIn = jEl && jEl.querySelector('.pin-in');
+    if (jIn && getComputedStyle(jIn).position === 'sticky') {
+      const js = this.pinProgress(jEl, 6);
+      if (js !== (st.jstage || 0)) next.jstage = js;
+    }
+    const step = this.pinProgress(document.querySelector('.pin2'), 4);
+    if (step !== (st.step || 0)) next.step = step;
+    const sc = document.querySelector('.scrub');
+    if (sc) {
+      const r = sc.getBoundingClientRect();
+      let p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+      p = Math.round(Math.max(0, Math.min(1, p)) * 200) / 200;
+      if (p !== st.sp) next.sp = p;
+    }
+    if (st.fx) {
+      let th = st.theme || 'light';
+      const secs = document.querySelectorAll('.rs-site [data-bg]');
+      for (let i = 0; i < secs.length; i++) {
+        const r = secs[i].getBoundingClientRect();
+        if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) { th = secs[i].getAttribute('data-bg'); break; }
+      }
+      if (th !== st.theme) next.theme = th;
+    }
+    if (Object.keys(next).length) this.setState(next);
+  }
+  journeyVals(st) {
+    const j = st.jstage || 0;
+    const names = ['Data lost', 'Capturing', 'Resolving', 'Recognizing', 'Stitched', 'Flows firing'];
+    const notes = [
+      'Ad blockers, device switches and 7-day cookie wipes leave gaps in every journey. Your ESP sees barely half your email traffic.',
+      'Server-side tracking on your own first-party domain records each event, even when ad blockers stop Klaviyo’s script from loading.',
+      'First-party identity resolution recognizes the same shopper across phone and laptop, so two sessions become one person.',
+      'Returning shoppers are recognized even after the 7-day cookie wipe, so their history comes back with them.',
+      'Every signal is stitched into one identified profile and synced to Klaviyo. Zero overlap with what Klaviyo already sees.',
+      'Same flows. Same copy. New audience. Your abandonment flows now reach the shoppers you couldn’t, and every dollar is incremental.'
+    ];
+    const o = {
+      jctrY: 'translateY(-' + (j * (100 / 6)).toFixed(4) + '%)',
+      jlossCls: 'jloss s' + j,
+      jName: names[j],
+      jNote: notes[j],
+      jCells: this._jcells
+    };
+    for (let i = 0; i < 6; i++) {
+      o['jr' + i] = 'pli' + (i === j ? ' on' : '');
+      o['ja' + i] = String(i === j);
+      o['jd' + i] = i <= j ? 'on' : '';
+      if (!this['_jg' + i]) { const k = i; this['_jg' + i] = () => this.pickPin('#journey', 6, k, 'jstage'); }
+      o['jgo' + i] = this['_jg' + i];
+    }
+    // pipeline strip: Captured → Identified → Stitched → Flow sent
+    const lit = [j >= 1, j >= 2, j >= 4, j >= 5];
+    for (let i = 0; i < 4; i++) o['js' + i] = lit[i] ? 'on' : '';
+    return o;
+  }
+  renderVals() {
+    const st = this.state || {};
+    const stage = st.stage || 0;
+    const step = st.step || 0;
+    if (!this._hero) this._hero = this.cells(14, 10, 11, 'hero');
+    if (!this._pA) this._pA = this.cells(8, 6, 31, 'pattern-a');
+    if (!this._pB) this._pB = this.cells(8, 6, 32, 'pattern-b');
+    if (!this._pC) this._pC = this.cells(8, 6, 33, 'pattern-c');
+    if (!this._loss) this._loss = this.lossGrid();
+    if (!this._jcells) this._jcells = this.journeyGrid();
+    const names = ['Pre-privacy', 'Ad blockers', 'Safari 7-day cap', 'Firefox & ETP', 'Today'];
+    const li = (i) => 'pli' + (i === stage ? ' on' : '');
+    const dot = (i) => (i <= stage ? 'on' : '');
+    const tab = (i) => 'tab' + (i === step ? ' on' : '');
+    const pane = (i) => 'pane' + (i === step ? ' on' : '');
+    const sp = st.sp == null ? 1 : st.sp;
+    return {
+      rootCls: 'rs-site' + (st.rv ? ' rv-on' : '') + (st.fx ? ' bgfx th-' + (st.theme || 'light') : ''),
+      dw: this.props.displayWeight ?? '400',
+      sp: String(sp),
+      hdrCls: 'hdr' + (st.scrolled ? ' scrolled' : ''),
+      heroCells: this._hero, pA: this._pA, pB: this._pB, pC: this._pC,
+      lossCells: this._loss,
+      lossCls: 'loss s' + stage,
+      stageName: names[stage],
+      ctrY: 'translateY(-' + (stage * 20) + '%)',
+      r0: li(0), r1: li(1), r2: li(2), r3: li(3), r4: li(4),
+      ...this.journeyVals(st),
+      a0: String(stage === 0), a1: String(stage === 1), a2: String(stage === 2), a3: String(stage === 3), a4: String(stage === 4),
+      go0: this._go0 || (this._go0 = () => this.pickStage(0)),
+      go1: this._go1 || (this._go1 = () => this.pickStage(1)),
+      go2: this._go2 || (this._go2 = () => this.pickStage(2)),
+      go3: this._go3 || (this._go3 = () => this.pickStage(3)),
+      go4: this._go4 || (this._go4 = () => this.pickStage(4)),
+      d0: dot(0), d1: dot(1), d2: dot(2), d3: dot(3), d4: dot(4),
+      t0: tab(0), t1: tab(1), t2: tab(2), t3: tab(3),
+      ta0: String(step === 0), ta1: String(step === 1), ta2: String(step === 2), ta3: String(step === 3),
+      tgo0: this._tg0 || (this._tg0 = () => this.pickPin('.pin2', 4, 0, 'step')),
+      tgo1: this._tg1 || (this._tg1 = () => this.pickPin('.pin2', 4, 1, 'step')),
+      tgo2: this._tg2 || (this._tg2 = () => this.pickPin('.pin2', 4, 2, 'step')),
+      tgo3: this._tg3 || (this._tg3 = () => this.pickPin('.pin2', 4, 3, 'step')),
+      p0: pane(0), p1: pane(1), p2: pane(2), p3: pane(3)
+    };
+  }
+}
+</script>
+</body>
+</html>

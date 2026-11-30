@@ -1,0 +1,20 @@
+{
+  "canvas": "https://claude.ai/artifact/7Wfn4T3L2tKBfD9roxPbYk",
+  "stage": "staging",
+  "domains": {
+    "staging": "new.getrestore.ai",
+    "production": "getrestore.ai"
+  },
+  "home": "Main",
+  "routes": {
+    "Main": "/",
+    "Trial": "/start-free-trial",
+    "Demo": "/demo"
+  },
+  "tracking": {
+    "metaPixelId": "1073168573804213",
+    "googleAdsId": "AW-11561888314",
+    "viewContentRoute": "/start-free-trial"
+  },
+  "pages": {}
+}
