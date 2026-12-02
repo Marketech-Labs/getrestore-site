@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peace Collective case study | Restore.ai</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/restore-ai/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;color:#141414;font-family:'Epilogue',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0000ff}a:hover{color:#0000cc}
+.pg{--fg:#141414;--t2:#63666a;--t3:#76797d;--line:rgba(20,20,20,0.1);--card:#f5f5f5;--ac:#0000ff;--eo:cubic-bezier(0.16,1,0.3,1);--ez:cubic-bezier(0.22,0.61,0.36,1);min-height:100vh;background:#ffffff;color:var(--fg);display:flex;flex-direction:column}
+.pg *{box-sizing:border-box}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.c1{grid-column:1 / 2}.c2-3{grid-column:2 / 4}.c4-5{grid-column:4 / 6}.c2-5{grid-column:2 / 6}
+.pad{padding:0 32px}
+.alt{font-family:'Space Grotesk','Epilogue',system-ui,sans-serif}
+.disp{font-weight:400;letter-spacing:-0.045em;line-height:1.02}
+.hl{color:#0000ff}
+.lbl{display:inline-flex;align-items:center;gap:12px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--t2)}
+.lbl svg{color:var(--fg)}
+.hd{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line)}
+.logo{display:flex;height:24px;color:var(--fg)}
+.logo svg{height:100%;width:auto;display:block}
+.logo svg rect{fill:#0000ff}
+.hd-r{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500}
+.hd-r a{color:var(--t2);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hd-r a:hover{color:var(--fg)}
+.hd-r .pw{color:var(--t2);margin-right:-14px}
+.hd-r a.sw{color:#ffffff;background:#141414;border-radius:6px;height:40px;gap:0;align-items:stretch;overflow:hidden;letter-spacing:-0.01em;transition:transform .2s var(--ez),box-shadow .25s var(--ez)}
+.hd-r a.sw .bx{width:40px;display:flex;align-items:center;justify-content:center;background:#0000ff;color:#ffffff}
+.hd-r a.sw .bx svg{transition:transform .3s var(--eo)}
+.hd-r a.sw .tx{display:flex;align-items:center;padding:0 16px}
+.hd-r a.sw:hover{color:#ffffff;transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,0.18)}
+.hd-r a.sw:hover .bx svg{transform:rotate(45deg)}
+.hero{flex:1 1 auto;padding:88px 0 96px;align-items:start}
+h1{font-size:76px;margin:24px 0 0;max-width:720px}
+@media (prefers-reduced-motion:no-preference){.in1,.in2,.in3{animation:rise 1s var(--eo) both}.in2{animation-delay:.08s}.in3{animation-delay:.16s}}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hd-nav{display:flex;gap:28px}
+.hd-r .hd-nav a.on{color:var(--fg)}
+@media (max-width: 1180px){.hd-nav{display:none}}
+@font-face{font-family:'Satoshi';src:url(fonts/Satoshi-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+.sfoot{--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);background:#141414;color:#ffffff;padding-top:64px;overflow:hidden}
+.sfoot .c1-5{grid-column:1 / 6}.sfoot .c2{grid-column:2 / 3}.sfoot .c3{grid-column:3 / 4}.sfoot .c4{grid-column:4 / 5}.sfoot .c5{grid-column:5 / 6}
+.sfoot .bt{border-top:1px solid var(--line)}
+.sfoot .logo{color:#ffffff}.sfoot .logo svg rect{fill:#ffffff}
+.fcol{padding:0 32px}
+.fcol h4{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);font-weight:500;margin:0 0 18px}
+.fcol a{display:block;color:var(--t2);text-decoration:none;font-size:15px;padding:6px 0}
+.fcol a:hover{color:var(--fg)}
+.soc{width:44px;height:44px;border-radius:6px;display:flex !important;align-items:center;justify-content:flex-start;color:var(--t2)}
+.soc:hover{color:var(--fg)}
+.huge{font-family:'Satoshi','Epilogue',system-ui,sans-serif;font-size:min(21vw,360px);line-height:0.9;letter-spacing:-0.05em;font-weight:500;color:var(--fg);opacity:1;white-space:nowrap;padding:0 32px 0.08em;margin-top:80px;user-select:none;text-align:center;max-width:100%}
+@media (max-width: 900px){.fcol{padding:0 20px;margin-top:28px}.sfoot .c1-5.pad{flex-direction:column;gap:8px}}
+.cs-img{margin:0;padding:0}
+.cs-img img{display:block;width:100%;height:auto;aspect-ratio:16 / 7;max-height:820px;object-fit:cover;border-radius:0;background:var(--card)}
+@media (max-width: 900px){.cs-img img{aspect-ratio:4 / 3}}
+
+.cs-hero{padding:88px 0 56px;align-items:start}
+.cs-logo{display:block;background:var(--fg);-webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;margin-top:24px}
+.cs-name{display:block;margin-top:24px;font-size:26px;font-weight:600;letter-spacing:-0.04em}
+.cs-hero h1{font-size:84px;max-width:1080px;margin:28px 0 0}
+.meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:36px;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.meta b{font-weight:500;color:var(--fg)}
+.stats{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,4fr));border-top:0;border-bottom:1px solid var(--line)}
+.stats .k{grid-column:1 / 2;padding:80px 32px 40px}
+.stat{padding:80px 32px 44px;border-left:1px solid var(--line)}
+.stat .n{font-size:72px;line-height:1;letter-spacing:-0.06em;font-weight:400}
+.stat .l{font-size:15px;color:var(--t2);margin-top:16px;line-height:1.5;max-width:220px}
+.stat .n .u{color:#0000ff}
+.cs-sec{padding:72px 0;border-bottom:1px solid var(--line);align-items:start}
+.cs-sec h2{font-size:40px;font-weight:400;letter-spacing:-0.035em;line-height:1.1;margin:0 0 20px}
+.cs-sec p{font-size:19px;line-height:1.65;color:var(--t2);margin:0;max-width:720px}
+.cs-list{list-style:none;padding:0;margin:0;max-width:760px}
+.cs-list li{position:relative;padding:16px 0 16px 26px;border-top:1px solid var(--line);font-size:18px;line-height:1.6;color:var(--t2)}
+.cs-list li:last-child{border-bottom:1px solid var(--line)}
+.cs-list li::before{content:'';position:absolute;left:0;top:27px;width:10px;height:10px;border-radius:3px;background:#0000ff}
+.hh{margin-top:32px;padding:24px 28px;border-radius:14px;background:var(--card);max-width:760px}
+.hh .k{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0000ff;margin-bottom:8px}
+.hh p{font-size:17px;color:var(--fg)}
+.cs-q{padding:72px 0;border-bottom:1px solid var(--line)}
+.qt{background:#0000ff;color:#ffffff;border-radius:20px;padding:48px 48px 40px}
+.qt p{margin:0;font-size:38px;line-height:1.25;letter-spacing:-0.03em;font-weight:400;max-width:980px}
+.qt .by{display:flex;align-items:center;gap:14px;margin-top:32px}
+.qt .av{width:44px;height:44px;border-radius:10px;background:#ffffff;color:#0000ff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;font-weight:500}
+.qt .nm{font-size:16px;font-weight:500}
+.qt .rl{font-family:'Space Grotesk',system-ui,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);margin-top:2px}
+.more{padding:72px 0 24px;align-items:start}
+.more h2{font-size:40px;font-weight:400;letter-spacing:-0.035em;margin:0}
+.mrows{border-top:1px solid var(--line);margin-top:40px}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;min-height:96px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);transition:background .3s}
+.mrow:hover{background:var(--card);color:var(--fg)}
+.mrow .bn{padding:0 32px;font-size:20px;font-weight:600;letter-spacing:-0.04em}
+.mrow .bn-l{display:block;background:var(--fg);-webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.mrow .tt{grid-column:2 / 5;padding:0 32px;font-size:18px;color:var(--t2)}
+.mrow .n{padding:0 32px;display:flex;align-items:center;justify-content:flex-end;gap:16px;font-size:36px;letter-spacing:-0.05em}
+.mrow .go{width:40px;height:40px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.mrow:hover .go{background:#0000ff;color:#ffffff;box-shadow:none}
+.cta{padding:96px 0 120px;align-items:start}
+.cta h2{font-size:64px;font-weight:400;letter-spacing:-0.045em;line-height:1.02;margin:0;max-width:900px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.sb{display:inline-flex;align-items:stretch;height:52px;border-radius:6px;overflow:hidden;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-0.01em;transition:transform .2s var(--ez),box-shadow .25s var(--ez)}
+.sb .bx{width:52px;display:flex;align-items:center;justify-content:center}
+.sb .bx svg{transition:transform .3s var(--eo)}
+.sb .tx{display:flex;align-items:center;padding:0 22px}
+.sb:hover{transform:translateY(-2px)}
+.sb:hover .bx svg{transform:rotate(45deg)}
+.sb.solid{background:#141414;color:#ffffff}.sb.solid .bx{background:#0000ff;color:#ffffff}
+.sb.solid:hover{color:#ffffff;box-shadow:0 14px 36px rgba(0,0,0,0.18)}
+.sb.line{box-shadow:inset 0 0 0 1px var(--fg);color:var(--fg)}.sb.line .bx{box-shadow:inset -1px 0 0 var(--fg)}
+.sb.line:hover{color:var(--fg);background:var(--card)}
+.ft{border-top:1px solid var(--line);padding:24px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--t3)}
+.ft a{color:var(--t3);text-decoration:none}.ft a:hover{color:var(--fg)}
+.pg .hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,0.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media (max-width: 900px){
+  .g5,.stats,.mrow{grid-template-columns:minmax(0,1fr)}
+  .g5 > *,.stats > *,.mrow > *{grid-column:1 / -1 !important}
+  .pad{padding:0 20px}
+  .hd{padding:0 20px;height:68px}
+  .hd-r .bk,.hd-r .pw{display:none}
+  .cs-hero{padding:48px 0}
+  .cs-hero h1{font-size:44px}
+  .stat{border-left:0;border-top:1px solid var(--line);padding:28px 20px}
+  .stats .k{padding:28px 20px 0}
+  .stat .n{font-size:56px}
+  .cs-sec,.cs-q{padding:48px 0}
+  .cs-sec h2{margin-top:12px}
+  .qt{padding:32px 24px}
+  .qt p{font-size:26px}
+  .mrow{padding:20px 0;gap:8px}
+  .mrow .bn,.mrow .tt,.mrow .n{padding:0 20px;justify-content:flex-start}
+  .cta h2{font-size:40px}
+}
+</style>
+</helmet>
+<div class="pg" style="width: 100%; min-height: 1000px">
+<header class="hd">
+<a class="logo" href="Main.dc.html" aria-label="Back to the Restore.ai home page"><svg viewBox="0 0 1763.5 303.55" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="112.49" y="252.36" width="51.19" height="51.19" rx="7.08"></rect><rect x="112.49" y="126.18" width="51.19" height="51.19" rx="7.08"></rect><rect y="139.87" width="23.81" height="23.81" rx="7.08"></rect><rect x="55.35" y="195.22" width="39.28" height="39.28" rx="7.08"></rect><rect x="55.35" y="69.04" width="39.28" height="39.28" rx="7.08"></rect><rect x="169.63" y="183.32" width="63.09" height="63.09" rx="7.08"></rect><rect x="232.72" y="120.23" width="63.09" height="63.09" rx="7.08"></rect><rect x="169.63" y="57.14" width="63.09" height="63.09" rx="7.08"></rect><rect x="112.49" width="51.19" height="51.19" rx="7.08"></rect><path d="M378.88 273.24L378.88 25.51L472.42 25.51C525.53 25.51 557.06 53.6 557.06 99.86C557.06 134.13 539.93 158.8 509.09 168.74L559.46 273.24L522.11 273.24L475.85 175.25L412.46 175.25L412.46 273.24L378.88 273.24ZM412.46 145.43L472.77 145.43C503.95 145.43 521.77 128.65 521.77 100.2C521.77 71.42 503.26 55.66 472.42 55.66L412.46 55.66L412.46 145.43Z"/><path d="M566.31 189.64C566.31 137.21 599.54 100.89 648.2 100.89C695.83 100.89 727.01 133.78 727.01 183.47L727.01 195.46L597.49 195.8C599.89 231.1 618.39 250.63 650.26 250.63C675.27 250.63 691.72 240.35 697.2 221.16L727.35 221.16C719.13 257.14 691.03 277.36 649.57 277.36C600.23 277.36 566.31 241.72 566.31 189.64ZM598.17 174.22L694.8 174.22C694.8 146.46 676.64 127.96 648.2 127.96C620.1 127.96 602.29 144.75 598.17 174.22Z"/><path d="M771.89 224.59C771.89 241.72 784.91 252 806.16 252C828.77 252 841.79 242.75 841.79 227.33C841.79 216.02 836.31 209.17 818.84 204.71L789.37 197.86C759.56 190.66 745.51 175.93 745.51 151.26C745.51 120.42 771.55 100.89 808.56 100.89C845.22 100.89 869.21 121.45 869.89 153.32L839.05 153.32C838.37 136.53 827.06 125.9 807.53 125.9C787.31 125.9 776 134.81 776 150.23C776 161.54 784.23 169.08 800.67 173.19L830.14 180.39C858.58 187.24 872.63 200.26 872.63 225.27C872.63 257.14 845.22 277.36 805.47 277.36C766.07 277.36 741.05 256.45 741.05 224.59L771.89 224.59Z"/><path d="M915.12 273.24L915.12 132.76L882.22 132.76L882.22 105.69L915.12 105.69L915.12 53.26L947.33 53.26L947.33 105.69L980.22 105.69L980.22 132.76L947.33 132.76L947.33 273.24L915.12 273.24Z"/><path d="M1075.48 101.23C1125.5 101.23 1162.51 137.55 1162.51 189.29C1162.51 241.03 1125.5 277.36 1075.48 277.36C1025.11 277.36 988.1 241.03 988.1 189.29C988.1 137.55 1025.11 101.23 1075.48 101.23ZM1075.48 248.57C1107.69 248.57 1130.3 224.24 1130.3 189.29C1130.3 154.34 1107.69 130.02 1075.48 130.02C1042.93 130.02 1020.65 154.34 1020.65 189.29C1020.65 224.24 1042.93 248.57 1075.48 248.57Z"/><path d="M1285.86 133.78L1271.47 133.78C1240.97 133.78 1222.13 152.29 1222.13 184.5L1222.13 273.24L1189.92 273.24L1189.92 106.03L1220.07 106.03L1222.13 131.39C1228.98 113.91 1245.77 102.26 1268.73 102.26C1274.55 102.26 1279.35 102.95 1285.86 104.32L1285.86 133.78Z"/><path d="M1290.66 189.64C1290.66 137.21 1323.89 100.89 1372.55 100.89C1420.18 100.89 1451.36 133.78 1451.36 183.47L1451.36 195.46L1321.84 195.8C1324.23 231.1 1342.74 250.63 1374.61 250.63C1399.62 250.63 1416.07 240.35 1421.55 221.16L1451.7 221.16C1443.48 257.14 1415.38 277.36 1373.92 277.36C1324.58 277.36 1290.66 241.72 1290.66 189.64ZM1322.52 174.22L1419.15 174.22C1419.15 146.46 1400.99 127.96 1372.55 127.96C1344.45 127.96 1326.63 144.75 1322.52 174.22Z"/><path d="M1468.14 253.37C1468.14 240.01 1479.45 229.04 1492.81 229.04C1505.84 229.04 1517.14 240.01 1517.14 253.37C1517.14 266.39 1505.84 277.36 1492.81 277.36C1479.45 277.36 1468.14 266.39 1468.14 253.37Z"/><path d="M1543.52 226.64C1543.52 195.8 1566.48 176.62 1605.88 173.53L1658.65 169.42L1658.65 164.62C1658.65 136.53 1641.86 126.59 1619.25 126.59C1592.18 126.59 1576.76 138.58 1576.76 158.8L1548.66 158.8C1548.66 123.85 1577.44 100.89 1620.62 100.89C1662.08 100.89 1690.18 122.82 1690.18 168.05L1690.18 273.24L1662.77 273.24L1659.34 246.17C1650.77 265.36 1627.81 277.36 1600.74 277.36C1564.77 277.36 1543.52 257.14 1543.52 226.64ZM1658.99 200.94L1658.99 192.04L1616.16 195.46C1587.72 198.2 1576.07 209.17 1576.07 225.62C1576.07 243.43 1589.1 252.34 1610 252.34C1640.49 252.34 1658.99 232.47 1658.99 200.94Z"/><path d="M1721.01 44.7C1721.01 32.7 1730.61 23.45 1742.26 23.45C1753.91 23.45 1763.5 32.7 1763.5 44.7C1763.5 56.35 1753.91 65.94 1742.26 65.94C1730.61 65.94 1721.01 56.35 1721.01 44.7ZM1726.49 105.69L1758.7 105.69L1758.7 273.24L1726.49 273.24L1726.49 105.69Z"/></svg></a>
+<nav class="hd-r" aria-label="Page">
+<a class="bk" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>Back to site</a>
+<span class="pw">Ready to go?</span><a class="sw" href="Trial.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Start free trial</span></a>
+</nav>
+</header>
+<main>
+<div class="g5 cs-hero">
+<div class="c1 pad"><span class="lbl in1"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Case study</span></div>
+<div class="c2-5 pad">
+<div class="in1"><i class="cs-logo" role="img" aria-label="Peace Collective" style="-webkit-mask-image: url(logos/peace.png); mask-image: url(logos/peace.png); width: 51px; height: 62px"></i></div>
+<h1 class="disp in1">How Peace Collective boosted email flow revenue by <span class="hl">136%</span>.</h1>
+<div class="meta in2"><span>Industry <b>Apparel & accessories</b></span><span>Measured over <b>60 days</b></span></div>
+</div>
+</div>
+<figure class="cs-img in3"><img src="images/peace-hero.jpg" alt="Two people lounging on a sofa wearing Peace Collective apparel" width="2400" height="1200" loading="eager"></figure>
+<div class="stats rv stag in4"><div class="k"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Results</span></div><div class="stat"><div class="n">136<span class="u">%</span></div><div class="l">Boost in email flow revenue</div></div><div class="stat"><div class="n">$111,478</div><div class="l">New email revenue from Restore.ai</div></div><div class="stat"><div class="n">42<span class="u">%</span></div><div class="l">Increase in Facebook data quality</div></div></div>
+<section class="g5 cs-sec"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Their story</span></div><div class="c2-5 pad"><h2>About Peace Collective</h2><p>Peace Collective is a Canadian apparel and accessories brand known for retro and everyday pieces, with a giving program that supports breakfast programs for Canadian children.</p></div></section>
+<section class="g5 cs-sec"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Challenge</span></div><div class="c2-5 pad"><h2>The challenge</h2><p>Privacy technologies were steadily eroding data quality, which made retargeting harder. The team wanted to grow its reach and retarget the audience it already had.</p></div></section>
+<section class="g5 cs-sec"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Our solution</span></div><div class="c2-5 pad"><h2>What Restore.ai did</h2><ul class="cs-list"><li>136% revenue growth across abandonment and welcome flows, more than doubling flow revenue.</li><li>42% better Facebook data quality from restored first-party signals.</li><li>Monthly revenue up 75%, measured 60 days after implementation.</li></ul></div></section>
+<section class="g5 cs-q"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>In their words</span></div><div class="c2-5 pad"><figure class="qt" style="margin: 0"><p>“With Restore.ai, we recovered over $111,000 in additional revenue.”</p><div class="by"><span class="av">YD</span><div><div class="nm">Yanal Dhailieh</div><div class="rl">CEO, Peace Collective</div></div></div></figure></div></section>
+<section class="g5 more"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>More case studies</span></div><div class="c2-5 pad"><h2>More brands, measured.</h2></div></section>
+<div class="mrows"><a class="mrow" href="Case-Andie.dc.html"><span class="bn"><i class="bn-l" role="img" aria-label="Andie Swim" style="-webkit-mask-image: url(logos/andie.png); mask-image: url(logos/andie.png); width: 110px; height: 35px"></i></span><span class="tt">Added email flow revenue</span><span class="n">$163K<span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a><a class="mrow" href="Case-Hours.dc.html"><span class="bn"><i class="bn-l" role="img" aria-label="Hours Collection" style="-webkit-mask-image: url(logos/hours.png); mask-image: url(logos/hours.png); width: 130px; height: 29px"></i></span><span class="tt">Storewide revenue growth</span><span class="n">9%<span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a><a class="mrow" href="Case-UnHide.dc.html"><span class="bn"><i class="bn-l" role="img" aria-label="UnHide" style="-webkit-mask-image: url(logos/unhide.svg); mask-image: url(logos/unhide.svg); width: 124px; height: 31px"></i></span><span class="tt">Email flow revenue growth</span><span class="n">51%<span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a><a class="mrow" href="Case-Watermans.dc.html"><span class="bn"><i class="bn-l" role="img" aria-label="Watermans" style="-webkit-mask-image: url(logos/watermans.png); mask-image: url(logos/watermans.png); width: 160px; height: 20px"></i></span><span class="tt">Increase in revenue per send</span><span class="n">160%<span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></span></a></div>
+<section class="g5 cta"><div class="c1 pad"><span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Getting started</span></div><div class="c2-5 pad"><h2>See what Restore.ai can <span class="hl">recover for your store.</span></h2><div class="btns"><a class="sb solid" href="Trial.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Start free trial</span></a><a class="sb line" href="Demo.dc.html"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span><span class="tx">Get a free revenue audit</span></a></div></div></section>
+</main>
+<footer class="g5 sfoot">
+<div class="c1 pad"><a class="logo" href="Main.dc.html#top" aria-label="Restore.ai home"><svg viewBox="0 0 1763.5 303.55" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="112.49" y="252.36" width="51.19" height="51.19" rx="7.08"></rect><rect x="112.49" y="126.18" width="51.19" height="51.19" rx="7.08"></rect><rect y="139.87" width="23.81" height="23.81" rx="7.08"></rect><rect x="55.35" y="195.22" width="39.28" height="39.28" rx="7.08"></rect><rect x="55.35" y="69.04" width="39.28" height="39.28" rx="7.08"></rect><rect x="169.63" y="183.32" width="63.09" height="63.09" rx="7.08"></rect><rect x="232.72" y="120.23" width="63.09" height="63.09" rx="7.08"></rect><rect x="169.63" y="57.14" width="63.09" height="63.09" rx="7.08"></rect><rect x="112.49" width="51.19" height="51.19" rx="7.08"></rect><path d="M378.88 273.24L378.88 25.51L472.42 25.51C525.53 25.51 557.06 53.6 557.06 99.86C557.06 134.13 539.93 158.8 509.09 168.74L559.46 273.24L522.11 273.24L475.85 175.25L412.46 175.25L412.46 273.24L378.88 273.24ZM412.46 145.43L472.77 145.43C503.95 145.43 521.77 128.65 521.77 100.2C521.77 71.42 503.26 55.66 472.42 55.66L412.46 55.66L412.46 145.43Z"/><path d="M566.31 189.64C566.31 137.21 599.54 100.89 648.2 100.89C695.83 100.89 727.01 133.78 727.01 183.47L727.01 195.46L597.49 195.8C599.89 231.1 618.39 250.63 650.26 250.63C675.27 250.63 691.72 240.35 697.2 221.16L727.35 221.16C719.13 257.14 691.03 277.36 649.57 277.36C600.23 277.36 566.31 241.72 566.31 189.64ZM598.17 174.22L694.8 174.22C694.8 146.46 676.64 127.96 648.2 127.96C620.1 127.96 602.29 144.75 598.17 174.22Z"/><path d="M771.89 224.59C771.89 241.72 784.91 252 806.16 252C828.77 252 841.79 242.75 841.79 227.33C841.79 216.02 836.31 209.17 818.84 204.71L789.37 197.86C759.56 190.66 745.51 175.93 745.51 151.26C745.51 120.42 771.55 100.89 808.56 100.89C845.22 100.89 869.21 121.45 869.89 153.32L839.05 153.32C838.37 136.53 827.06 125.9 807.53 125.9C787.31 125.9 776 134.81 776 150.23C776 161.54 784.23 169.08 800.67 173.19L830.14 180.39C858.58 187.24 872.63 200.26 872.63 225.27C872.63 257.14 845.22 277.36 805.47 277.36C766.07 277.36 741.05 256.45 741.05 224.59L771.89 224.59Z"/><path d="M915.12 273.24L915.12 132.76L882.22 132.76L882.22 105.69L915.12 105.69L915.12 53.26L947.33 53.26L947.33 105.69L980.22 105.69L980.22 132.76L947.33 132.76L947.33 273.24L915.12 273.24Z"/><path d="M1075.48 101.23C1125.5 101.23 1162.51 137.55 1162.51 189.29C1162.51 241.03 1125.5 277.36 1075.48 277.36C1025.11 277.36 988.1 241.03 988.1 189.29C988.1 137.55 1025.11 101.23 1075.48 101.23ZM1075.48 248.57C1107.69 248.57 1130.3 224.24 1130.3 189.29C1130.3 154.34 1107.69 130.02 1075.48 130.02C1042.93 130.02 1020.65 154.34 1020.65 189.29C1020.65 224.24 1042.93 248.57 1075.48 248.57Z"/><path d="M1285.86 133.78L1271.47 133.78C1240.97 133.78 1222.13 152.29 1222.13 184.5L1222.13 273.24L1189.92 273.24L1189.92 106.03L1220.07 106.03L1222.13 131.39C1228.98 113.91 1245.77 102.26 1268.73 102.26C1274.55 102.26 1279.35 102.95 1285.86 104.32L1285.86 133.78Z"/><path d="M1290.66 189.64C1290.66 137.21 1323.89 100.89 1372.55 100.89C1420.18 100.89 1451.36 133.78 1451.36 183.47L1451.36 195.46L1321.84 195.8C1324.23 231.1 1342.74 250.63 1374.61 250.63C1399.62 250.63 1416.07 240.35 1421.55 221.16L1451.7 221.16C1443.48 257.14 1415.38 277.36 1373.92 277.36C1324.58 277.36 1290.66 241.72 1290.66 189.64ZM1322.52 174.22L1419.15 174.22C1419.15 146.46 1400.99 127.96 1372.55 127.96C1344.45 127.96 1326.63 144.75 1322.52 174.22Z"/><path d="M1468.14 253.37C1468.14 240.01 1479.45 229.04 1492.81 229.04C1505.84 229.04 1517.14 240.01 1517.14 253.37C1517.14 266.39 1505.84 277.36 1492.81 277.36C1479.45 277.36 1468.14 266.39 1468.14 253.37Z"/><path d="M1543.52 226.64C1543.52 195.8 1566.48 176.62 1605.88 173.53L1658.65 169.42L1658.65 164.62C1658.65 136.53 1641.86 126.59 1619.25 126.59C1592.18 126.59 1576.76 138.58 1576.76 158.8L1548.66 158.8C1548.66 123.85 1577.44 100.89 1620.62 100.89C1662.08 100.89 1690.18 122.82 1690.18 168.05L1690.18 273.24L1662.77 273.24L1659.34 246.17C1650.77 265.36 1627.81 277.36 1600.74 277.36C1564.77 277.36 1543.52 257.14 1543.52 226.64ZM1658.99 200.94L1658.99 192.04L1616.16 195.46C1587.72 198.2 1576.07 209.17 1576.07 225.62C1576.07 243.43 1589.1 252.34 1610 252.34C1640.49 252.34 1658.99 232.47 1658.99 200.94Z"/><path d="M1721.01 44.7C1721.01 32.7 1730.61 23.45 1742.26 23.45C1753.91 23.45 1763.5 32.7 1763.5 44.7C1763.5 56.35 1753.91 65.94 1742.26 65.94C1730.61 65.94 1721.01 56.35 1721.01 44.7ZM1726.49 105.69L1758.7 105.69L1758.7 273.24L1726.49 273.24L1726.49 105.69Z"/></svg></a><p style="font-size: 14px; line-height: 1.6; color: var(--t3); margin: 20px 0 0; max-width: 220px">The first-party revenue engine for email. A Marketech product.</p></div>
+<div class="c2 fcol"><h4>Platform</h4><a href="Main.dc.html#data">Data Restoration</a><a href="Main.dc.html#offer">Predictive Offer</a><a href="Main.dc.html#inbox">Inbox Restore</a></div>
+<div class="c3 fcol"><h4>Company</h4><a href="Main.dc.html#results">Case studies</a><a href="Main.dc.html#how">How setup works</a><a href="Main.dc.html#first-party">First-party</a><a href="Demo.dc.html">Free revenue audit</a></div>
+<div class="c4 fcol"><h4>Legal</h4><a href="Privacy.dc.html">Privacy policy</a></div>
+<div class="c5 fcol"><h4>Follow</h4><a class="soc" href="https://www.linkedin.com/company/restore-ai/about/" target="_blank" rel="noopener" aria-label="Restore.ai on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div>
+<div class="c1-5 pad bt" style="margin-top: 64px; padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--t3)"><span>© 2026 Restore.ai. All rights reserved.</span><span>All first-party · GDPR &amp; CCPA compliant</span></div>
+<div class="c1-5 huge" aria-hidden="true">Restore.ai</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // remember which home-page section a menu link points to, so the home page can scroll there
+    this._onNav = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[data-goto]') : null;
+      if (!a) return;
+      try { localStorage.setItem('rs-goto', JSON.stringify({ id: a.getAttribute('data-goto'), t: Date.now() })); } catch (err) {}
+    };
+    document.addEventListener('click', this._onNav, true);
+  }
+  componentWillUnmount() { document.removeEventListener('click', this._onNav, true); }
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
