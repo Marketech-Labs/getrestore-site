@@ -180,10 +180,15 @@ test('static/ holds only top-level pages; dotfiles are ignored', () => {
   ok({ 'src/Main.dc.html': page('<p>x</p>'), 'src/.DS_Store': 'x', 'src/logos/.DS_Store': 'x' });
 });
 
-test('ViewContent fires on the configured route, which must exist', () => {
+test('ViewContent and AddToCart key on the configured route, which must exist; Lead on a valid submit', () => {
   const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Trial.dc.html': page('<p>t</p>') };
   const cfg = { ...CONFIG, stage: 'production', routes: { Trial: '/start-free-trial' }, tracking: { ...CONFIG.tracking, viewContentRoute: '/start-free-trial' } };
-  assert.match(ok(files, cfg).read('index.html'), /indexOf\("\/start-free-trial"\)===0\)fbq\('track','ViewContent'\)/);
+  const html = ok(files, cfg).read('index.html');
+  assert.match(html, /location\.pathname\.indexOf\("\/start-free-trial"\)===0\)fbq\('track','ViewContent'\)/);
+  assert.match(html, /a\.pathname\.indexOf\("\/start-free-trial"\)===0\)fbq\('track','AddToCart'\)/);
+  assert.match(html, /checkValidity\(\)\)fbq\('track','Lead'\)/);
+  assert.doesNotMatch(html, /mkt-/);
+  assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /AddToCart|'Lead'/);
   const s = site(files, { ...cfg, tracking: { ...cfg.tracking, viewContentRoute: '/gone' } });
   assert.ok(s.errors.some((e) => /viewContentRoute "\/gone" is not a page/.test(e)), s.errors.join('\n'));
 });

@@ -50,9 +50,9 @@ UPDATE_GOLDEN=1 npm test       # accept a reviewed change to the golden pages
   Nothing is sent. (With `config`, the Ads account's automatic events send `page_view`, `form_start`,
   `form_submit` and the form fields, whatever `send_page_view` or `ga-disable` say.)
 - `production`: indexable, and the tags send what the Webflow site sent: Meta `PageView`, `ViewContent`
-  on `tracking.viewContentRoute` (`/start-free-trial`), `AddToCart` on clicks of `.mkt-link-clicked`,
-  `Lead` on submits of `.mkt-form-submitted`; Google Ads `config`. The canvas carries neither class yet,
-  so `AddToCart` and `Lead` do not fire until it does.
+  on `tracking.viewContentRoute` (`/start-free-trial`), `AddToCart` on clicks of any link to that route,
+  `Lead` on submits of any form whose fields are valid; Google Ads `config`. The canvas needs no tracking
+  classes: Webflow's `.mkt-link-clicked` and `.mkt-form-submitted` are replaced by these rules.
 
 ## Launch runbook (staging to getrestore.ai)
 

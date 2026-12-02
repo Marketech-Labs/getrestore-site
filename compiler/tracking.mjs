@@ -1,6 +1,9 @@
-// Ad tags injected into every page's <head>. Mirrors the Webflow site's custom
-// code. With live=false (staging) the tags load but send nothing: Google gets no
-// config call, Meta skips PageView and its automatic button-click events.
+// Ad tags injected into every page's <head>. Sends what the Webflow site's custom
+// code sent, keyed on the page instead of on classes the canvas would have to carry:
+// AddToCart on a click of any link to the trial route (viewContentRoute), Lead on a
+// submit of any form whose fields are valid (the forms are novalidate, so an invalid
+// email still fires submit). With live=false (staging) the tags load but send nothing:
+// Google gets no config call, Meta skips PageView and its automatic button-click events.
 export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute }, live) {
   const out = [];
   if (googleAdsId) {
@@ -14,10 +17,11 @@ export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute }, liv
     );
   }
   if (metaPixelId) {
+    const route = JSON.stringify(viewContentRoute);
     const events = live
       ? `fbq('track','PageView');
-${viewContentRoute ? `if(location.pathname.indexOf(${JSON.stringify(viewContentRoute)})===0)fbq('track','ViewContent');\n` : ''}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mkt-link-clicked'))fbq('track','AddToCart');},true);
-document.addEventListener('submit',function(e){if(e.target.closest&&e.target.closest('.mkt-form-submitted'))fbq('track','Lead');},true);`
+${viewContentRoute ? `if(location.pathname.indexOf(${route})===0)fbq('track','ViewContent');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(${route})===0)fbq('track','AddToCart');},true);\n` : ''}document.addEventListener('submit',function(e){if(e.target.checkValidity&&e.target.checkValidity())fbq('track','Lead');},true);`
       : `fbq('set','autoConfig',false,'${metaPixelId}');`;
     out.push(
       `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
