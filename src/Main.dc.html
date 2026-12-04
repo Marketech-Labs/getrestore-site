@@ -39,7 +39,9 @@ html{scroll-behavior:smooth}
 [data-bg="gray"]{--gblue:#0000ff;--gpeak:rgba(0,0,255,0.07);--grid:rgba(20,20,20,0);--bg:#f1f2f5;--fg:#141414;--t2:#63666a;--t3:#76797d;--line:rgba(20,20,20,0.1);--card:#ffffff;--hl:#0000ff;--ac:#0000ff;--inv:#141414;--invfg:#ffffff;--sq:#0000ff;--sq2:rgba(0,0,255,0.28);--sq0:rgba(20,20,20,0.07)}
 [data-bg="dark"]{--gblue:#8080ff;--gpeak:rgba(128,128,255,0.14);--grid:rgba(255,255,255,0);--bg:#141414;--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);--card:#1e1e1e;--hl:#ff0090;--ac:#ff4db0;--inv:#ffffff;--invfg:#141414;--sq:#2a2aff;--sq2:rgba(90,90,255,0.45);--sq0:rgba(255,255,255,0.06)}
 [data-bg="blue"]{--gblue:#ffffff;--gpeak:rgba(255,255,255,0.12);--grid:rgba(255,255,255,0);--bxbg:#ffffff;--bxfg:#141414;--bg:#0000ff;--fg:#ffffff;--t2:rgba(255,255,255,0.88);--t3:rgba(255,255,255,0.72);--line:rgba(255,255,255,0.22);--card:#1414e6;--hl:#ffffff;--ac:#ffffff;--inv:#141414;--invfg:#ffffff;--sq:#ffffff;--sq2:rgba(255,255,255,0.4);--sq0:rgba(255,255,255,0.1)}
-.rs-site.bgfx{transition:--bg .9s cubic-bezier(0.22,0.61,0.36,1),--fg .9s,--t2 .9s,--t3 .9s,--line .9s,--card .9s,--hl .9s,--ac .9s,--inv .9s,--invfg .9s,--sq .9s,--sq2 .9s,--sq0 .9s,--bxbg .9s,--bxfg .9s,--grid .9s}
+.rs-site.bgfx{isolation:isolate;transition:--fg 0s .3s,--t2 0s .3s,--t3 0s .3s,--line 0s .3s,--card 0s .3s,--hl 0s .3s,--ac 0s .3s,--inv 0s .3s,--invfg 0s .3s,--sq 0s .3s,--sq2 0s .3s,--sq0 0s .3s,--bxbg 0s .3s,--bxfg 0s .3s,--grid 0s .3s}
+.bgfade{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0}
+.rs-site.bgfx .hdr{transition:background .9s var(--ez),backdrop-filter .3s}
 .rs-site.bgfx [data-bg]{--gblue:inherit;--gpeak:inherit;--grid:inherit;--bxbg:inherit;--bxfg:inherit;--bg:inherit;--fg:inherit;--t2:inherit;--t3:inherit;--line:inherit;--card:inherit;--hl:inherit;--ac:inherit;--inv:inherit;--invfg:inherit;--sq:inherit;--sq2:inherit;--sq0:inherit}
 .rs-site.bgfx.th-gray{--gblue:#0000ff;--gpeak:rgba(0,0,255,0.07);--grid:rgba(20,20,20,0);--bg:#f1f2f5;--t3:#76797d;--card:#ffffff;--sq0:rgba(20,20,20,0.07)}
 .rs-site.bgfx.th-dark{--gblue:#8080ff;--gpeak:rgba(128,128,255,0.14);--grid:rgba(255,255,255,0);--bg:#141414;--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);--card:#1e1e1e;--hl:#ff0090;--ac:#ff4db0;--inv:#ffffff;--invfg:#141414;--sq:#2a2aff;--sq2:rgba(90,90,255,0.45);--sq0:rgba(255,255,255,0.06)}
@@ -585,6 +587,7 @@ footer .soc{justify-content:center}
 </helmet>
 <div class="{{rootCls}}" style="width: 100%; min-height: 8000px; --dw: {{dw}}">
 
+<div class="bgfade" aria-hidden="true"></div>
 <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="{{hdrCls}}">
@@ -1234,6 +1237,13 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._onScroll);
     this.tick();
   }
+  fadeBg() {
+    const root = document.querySelector('.rs-site');
+    const el = root && root.querySelector('.bgfade');
+    if (!el || !el.animate) return;
+    el.style.background = getComputedStyle(root).getPropertyValue('--bg').trim();
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'cubic-bezier(0.22,0.61,0.36,1)' });
+  }
   scan() {
     const root = document.querySelector('.rs-site');
     if (!root) return;
@@ -1319,7 +1329,7 @@ class Component extends DCLogic {
         const r = secs[i].getBoundingClientRect();
         if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) { th = secs[i].getAttribute('data-bg'); break; }
       }
-      if (th !== st.theme) next.theme = th;
+      if (th !== st.theme) { next.theme = th; this.fadeBg(); }
     }
     if (Object.keys(next).length) this.setState(next);
   }
