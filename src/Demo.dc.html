@@ -42,7 +42,13 @@ a{color:#0000ff}a:hover{color:#0000cc}
 .hero{flex:1 1 auto;padding:88px 0 96px;align-items:start}
 h1{font-size:76px;margin:24px 0 0;max-width:720px}
 .sub{font-size:19px;line-height:1.6;color:var(--t2);margin:28px 0 0;max-width:560px}
-.fm{margin-top:44px;max-width:620px}
+.fm{margin-top:44px;max-width:760px}
+.fm-opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.fm-f{display:flex;flex-direction:column;min-width:0}
+.fm-l .op{font-weight:400;letter-spacing:.08em;color:var(--t3);margin-left:6px}
+.fm-f input{border:0;outline:0;font:inherit;font-size:16px;height:52px;padding:0 16px;border-radius:10px;min-width:0;background:#ffffff;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg);transition:box-shadow .2s}
+.fm-f input:focus{box-shadow:inset 0 0 0 2px #0000ff,0 0 0 4px rgba(0,0,255,0.12)}
+.fm-f input::placeholder{color:#888b8d}
 .fm-l{display:block;font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);margin-bottom:10px}
 .fm-row{display:flex;gap:8px;padding:6px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--fg);background:#ffffff;transition:box-shadow .2s}
 .fm-row:focus-within{box-shadow:inset 0 0 0 2px #0000ff,0 0 0 4px rgba(0,0,255,0.12)}
@@ -112,6 +118,7 @@ body{background:#f1f2f5}
 .pg.lite .vrow .k{color:var(--t3)}
 .pg.lite .vrow .d{color:var(--t2)}
 .hero h1.big{font-size:104px;max-width:1120px;margin:24px 0 0}
+.c2-4{grid-column:2 / 5}
 .hero-l{margin-top:64px}
 .hero-l .sub{margin-top:0}
 @media (max-width: 900px){
@@ -125,12 +132,30 @@ body{background:#f1f2f5}
   .hero{padding:48px 0 64px;row-gap:48px}
   h1{font-size:46px}
   .fm-row{flex-direction:column;padding:6px}
+  .fm-opt{grid-template-columns:minmax(0,1fr)}
   .fm-row input{height:48px}
   .sb{width:100%}
   .sb .tx{flex:1 1 auto;justify-content:center}
   .ts{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:16px}
   .ts .brands b{margin-left:0}
 }
+@font-face{font-family:'Satoshi';src:url(fonts/Satoshi-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+.sfoot{--fg:#ffffff;--t2:#d0d0ce;--t3:#a7a8a9;--line:rgba(255,255,255,0.12);background:#141414;color:#ffffff;padding-top:64px;overflow:hidden}
+.sfoot .c1-5{grid-column:1 / 6}.sfoot .c2{grid-column:2 / 3}.sfoot .c3{grid-column:3 / 4}.sfoot .c4{grid-column:4 / 5}.sfoot .c5{grid-column:5 / 6}
+.sfoot .bt{border-top:1px solid var(--line)}
+.sfoot .logo{color:#ffffff}.sfoot .logo svg rect{fill:#ffffff}
+.fcol{padding:0 32px}
+.fcol h4{font-family:'Space Grotesk',system-ui,sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);font-weight:500;margin:0 0 18px}
+.fcol a{display:block;color:var(--t2);text-decoration:none;font-size:15px;padding:6px 0}
+.fcol a:hover{color:var(--fg)}
+.soc{width:44px;height:44px;border-radius:6px;display:flex !important;align-items:center;justify-content:flex-start;color:var(--t2)}
+.soc:hover{color:var(--fg)}
+.huge{font-family:'Satoshi','Epilogue',system-ui,sans-serif;font-size:min(21vw,360px);line-height:0.9;letter-spacing:-0.05em;font-weight:500;color:var(--fg);opacity:1;white-space:nowrap;padding:0 32px 0.08em;margin-top:80px;user-select:none;text-align:center;max-width:100%}
+@media (max-width: 900px){.fcol{padding:0 20px;margin-top:28px}.sfoot .c1-5.pad{flex-direction:column;gap:8px}}
+.fcol a:hover,.soc:hover,footer .fcol a:hover,footer .soc:hover{color:#ff0090 !important}
+footer .logo,footer .logo:hover{color:#ffffff !important}
+footer .logo svg rect,footer .logo:hover svg rect{fill:#ffffff !important}
+.pg .hd{position:sticky;top:0;z-index:30;background:rgba(241,242,245,0.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 </style>
 </helmet>
 <div class="pg lite" style="width: 100%; min-height: 1000px">
@@ -146,9 +171,14 @@ body{background:#f1f2f5}
 <div class="c2-5 pad">
 <h1 class="disp in1 big">See what Restore.ai can <span class="hl">recover for your store.</span></h1>
 </div>
-<div class="c2-3 pad hero-l">
+<div class="c2-4 pad hero-l">
 <p class="sub in2">A short call with our team. Share your work email, pick a time, and we’ll show you where your email program is losing revenue and what Restore.ai can win back, first-party.</p>
 <form class="fm in3" onSubmit="{{submit}}" novalidate>
+<div class="fm-opt">
+<div class="fm-f"><label class="fm-l" for="name">Name <span class="op">Optional</span></label><input id="name" type="text" name="name" autocomplete="name" placeholder="Jane Smith" value="{{name}}" onChange="{{onName}}"></div>
+<div class="fm-f"><label class="fm-l" for="company">Company name <span class="op">Optional</span></label><input id="company" type="text" name="company" autocomplete="organization" placeholder="Your brand" value="{{company}}" onChange="{{onCompany}}"></div>
+<div class="fm-f"><label class="fm-l" for="website">Website <span class="op">Optional</span></label><input id="website" type="url" name="website" autocomplete="url" inputmode="url" placeholder="yourbrand.com" value="{{website}}" onChange="{{onWebsite}}"></div>
+</div>
 <label class="fm-l" for="email">Work email</label>
 <div class="{{rowCls}}">
 <input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourbrand.com" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{invalid}}" aria-describedby="email-msg" required>
@@ -163,6 +193,15 @@ body{background:#f1f2f5}
 <span class="lbl"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9 5 1M6 9l4-8M11 9l4-8"></path></svg>Trusted by</span>
 <div class="brands"><span>Andie Swim</span><span>Boat Outfitters</span><span>Peace Collective</span><span>Hours</span><span>Compartés</span><span>Canvasback</span><b>$9.9M+ generated for brands</b></div>
 </section>
+<footer class="g5 sfoot">
+<div class="c1 pad"><a class="logo" href="Main.dc.html#top" aria-label="Restore.ai home"><svg viewBox="0 0 1763.5 303.55" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><rect x="112.49" y="252.36" width="51.19" height="51.19" rx="7.08"></rect><rect x="112.49" y="126.18" width="51.19" height="51.19" rx="7.08"></rect><rect y="139.87" width="23.81" height="23.81" rx="7.08"></rect><rect x="55.35" y="195.22" width="39.28" height="39.28" rx="7.08"></rect><rect x="55.35" y="69.04" width="39.28" height="39.28" rx="7.08"></rect><rect x="169.63" y="183.32" width="63.09" height="63.09" rx="7.08"></rect><rect x="232.72" y="120.23" width="63.09" height="63.09" rx="7.08"></rect><rect x="169.63" y="57.14" width="63.09" height="63.09" rx="7.08"></rect><rect x="112.49" width="51.19" height="51.19" rx="7.08"></rect><path d="M378.88 273.24L378.88 25.51L472.42 25.51C525.53 25.51 557.06 53.6 557.06 99.86C557.06 134.13 539.93 158.8 509.09 168.74L559.46 273.24L522.11 273.24L475.85 175.25L412.46 175.25L412.46 273.24L378.88 273.24ZM412.46 145.43L472.77 145.43C503.95 145.43 521.77 128.65 521.77 100.2C521.77 71.42 503.26 55.66 472.42 55.66L412.46 55.66L412.46 145.43Z"/><path d="M566.31 189.64C566.31 137.21 599.54 100.89 648.2 100.89C695.83 100.89 727.01 133.78 727.01 183.47L727.01 195.46L597.49 195.8C599.89 231.1 618.39 250.63 650.26 250.63C675.27 250.63 691.72 240.35 697.2 221.16L727.35 221.16C719.13 257.14 691.03 277.36 649.57 277.36C600.23 277.36 566.31 241.72 566.31 189.64ZM598.17 174.22L694.8 174.22C694.8 146.46 676.64 127.96 648.2 127.96C620.1 127.96 602.29 144.75 598.17 174.22Z"/><path d="M771.89 224.59C771.89 241.72 784.91 252 806.16 252C828.77 252 841.79 242.75 841.79 227.33C841.79 216.02 836.31 209.17 818.84 204.71L789.37 197.86C759.56 190.66 745.51 175.93 745.51 151.26C745.51 120.42 771.55 100.89 808.56 100.89C845.22 100.89 869.21 121.45 869.89 153.32L839.05 153.32C838.37 136.53 827.06 125.9 807.53 125.9C787.31 125.9 776 134.81 776 150.23C776 161.54 784.23 169.08 800.67 173.19L830.14 180.39C858.58 187.24 872.63 200.26 872.63 225.27C872.63 257.14 845.22 277.36 805.47 277.36C766.07 277.36 741.05 256.45 741.05 224.59L771.89 224.59Z"/><path d="M915.12 273.24L915.12 132.76L882.22 132.76L882.22 105.69L915.12 105.69L915.12 53.26L947.33 53.26L947.33 105.69L980.22 105.69L980.22 132.76L947.33 132.76L947.33 273.24L915.12 273.24Z"/><path d="M1075.48 101.23C1125.5 101.23 1162.51 137.55 1162.51 189.29C1162.51 241.03 1125.5 277.36 1075.48 277.36C1025.11 277.36 988.1 241.03 988.1 189.29C988.1 137.55 1025.11 101.23 1075.48 101.23ZM1075.48 248.57C1107.69 248.57 1130.3 224.24 1130.3 189.29C1130.3 154.34 1107.69 130.02 1075.48 130.02C1042.93 130.02 1020.65 154.34 1020.65 189.29C1020.65 224.24 1042.93 248.57 1075.48 248.57Z"/><path d="M1285.86 133.78L1271.47 133.78C1240.97 133.78 1222.13 152.29 1222.13 184.5L1222.13 273.24L1189.92 273.24L1189.92 106.03L1220.07 106.03L1222.13 131.39C1228.98 113.91 1245.77 102.26 1268.73 102.26C1274.55 102.26 1279.35 102.95 1285.86 104.32L1285.86 133.78Z"/><path d="M1290.66 189.64C1290.66 137.21 1323.89 100.89 1372.55 100.89C1420.18 100.89 1451.36 133.78 1451.36 183.47L1451.36 195.46L1321.84 195.8C1324.23 231.1 1342.74 250.63 1374.61 250.63C1399.62 250.63 1416.07 240.35 1421.55 221.16L1451.7 221.16C1443.48 257.14 1415.38 277.36 1373.92 277.36C1324.58 277.36 1290.66 241.72 1290.66 189.64ZM1322.52 174.22L1419.15 174.22C1419.15 146.46 1400.99 127.96 1372.55 127.96C1344.45 127.96 1326.63 144.75 1322.52 174.22Z"/><path d="M1468.14 253.37C1468.14 240.01 1479.45 229.04 1492.81 229.04C1505.84 229.04 1517.14 240.01 1517.14 253.37C1517.14 266.39 1505.84 277.36 1492.81 277.36C1479.45 277.36 1468.14 266.39 1468.14 253.37Z"/><path d="M1543.52 226.64C1543.52 195.8 1566.48 176.62 1605.88 173.53L1658.65 169.42L1658.65 164.62C1658.65 136.53 1641.86 126.59 1619.25 126.59C1592.18 126.59 1576.76 138.58 1576.76 158.8L1548.66 158.8C1548.66 123.85 1577.44 100.89 1620.62 100.89C1662.08 100.89 1690.18 122.82 1690.18 168.05L1690.18 273.24L1662.77 273.24L1659.34 246.17C1650.77 265.36 1627.81 277.36 1600.74 277.36C1564.77 277.36 1543.52 257.14 1543.52 226.64ZM1658.99 200.94L1658.99 192.04L1616.16 195.46C1587.72 198.2 1576.07 209.17 1576.07 225.62C1576.07 243.43 1589.1 252.34 1610 252.34C1640.49 252.34 1658.99 232.47 1658.99 200.94Z"/><path d="M1721.01 44.7C1721.01 32.7 1730.61 23.45 1742.26 23.45C1753.91 23.45 1763.5 32.7 1763.5 44.7C1763.5 56.35 1753.91 65.94 1742.26 65.94C1730.61 65.94 1721.01 56.35 1721.01 44.7ZM1726.49 105.69L1758.7 105.69L1758.7 273.24L1726.49 273.24L1726.49 105.69Z"/></svg></a><p style="font-size: 14px; line-height: 1.6; color: var(--t3); margin: 20px 0 0; max-width: 220px">The first-party revenue engine for email. A Marketech product.</p></div>
+<div class="c2 fcol"><h4>Platform</h4><a href="Main.dc.html#data">Data Restoration</a><a href="Main.dc.html#offer">Predictive Offer</a><a href="Main.dc.html#inbox">Inbox Restore</a></div>
+<div class="c3 fcol"><h4>Company</h4><a href="Main.dc.html#results">Case studies</a><a href="Main.dc.html#how">How setup works</a><a href="Main.dc.html#first-party">First-party</a><a href="Demo.dc.html">Free revenue audit</a></div>
+<div class="c4 fcol"><h4>Legal</h4><a href="Privacy.dc.html">Privacy policy</a></div>
+<div class="c5 fcol"><h4>Follow</h4><a class="soc" href="https://www.linkedin.com/company/restore-ai/about/" target="_blank" rel="noopener" aria-label="Restore.ai on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div>
+<div class="c1-5 pad bt" style="margin-top: 64px; padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--t3)"><span>© 2026 Restore.ai. All rights reserved.</span><span>All first-party · GDPR &amp; CCPA compliant</span></div>
+<div class="c1-5 huge" aria-hidden="true">Restore.ai</div>
+</footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
@@ -182,9 +221,11 @@ class Component extends DCLogic {
     this._cells = out;
     return out;
   }
-  calUrl(email) {
+  calUrl(email, name) {
     const base = "https://calendly.com/justin-mkt/restoreai-discovery-call?back=1";
-    return email ? base + '&email=' + encodeURIComponent(email) : base;
+    let u = email ? base + '&email=' + encodeURIComponent(email) : base;
+    if (name) u += '&name=' + encodeURIComponent(name);
+    return u;
   }
   renderVals() {
     const st = this.state || {};
@@ -193,12 +234,18 @@ class Component extends DCLogic {
     const sent = !!st.sent;
     return {
       email: email,
+      name: st.name || '',
+      company: st.company || '',
+      website: st.website || '',
+      onName: this._onName || (this._onName = (e) => this.setState({ name: e.target.value })),
+      onCompany: this._onCompany || (this._onCompany = (e) => this.setState({ company: e.target.value })),
+      onWebsite: this._onWebsite || (this._onWebsite = (e) => this.setState({ website: e.target.value })),
       invalid: String(!!err),
       rowCls: 'fm-row' + (err ? ' err' : ''),
       msgCls: 'fm-msg' + (err ? ' err' : (sent ? ' ok' : '')),
       msg: err || (sent ? 'Your calendar opened in a new tab. Pick a time that works.' : "Next: pick a time that works. Your calendar invite goes to this email."),
       sent: sent,
-      calUrl: this.calUrl(email.trim()),
+      calUrl: this.calUrl(email.trim(), (st.name || '').trim()),
       cells: this.cells(),
       onEmail: this._onEmail || (this._onEmail = (e) => this.setState({ email: e.target.value, err: '' })),
       submit: this._submit || (this._submit = (e) => {
@@ -208,7 +255,7 @@ class Component extends DCLogic {
           this.setState({ err: 'Enter a valid work email so we can send your calendar invite.', sent: false });
           return;
         }
-        window.open(this.calUrl(v), '_blank', 'noopener');
+        window.open(this.calUrl(v, ((this.state && this.state.name) || '').trim()), '_blank', 'noopener');
         this.setState({ sent: true, err: '' });
       })
     };

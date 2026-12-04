@@ -583,6 +583,10 @@ footer .soc{justify-content:center}
   .dcard.curve{padding:20px 12px 12px;overflow-x:auto}
   .dcard.curve svg{min-width:720px}
 }
+
+.fcol a:hover,.soc:hover,footer .fcol a:hover,footer .soc:hover{color:#ff0090 !important}
+footer .logo,footer .logo:hover{color:#ffffff !important}
+footer .logo svg rect,footer .logo:hover svg rect{fill:#ffffff !important}
 </style>
 </helmet>
 <div class="{{rootCls}}" style="width: 100%; min-height: 8000px; --dw: {{dw}}">
@@ -1201,7 +1205,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearTimeout(this._t); clearTimeout(this._g); clearInterval(this._gotoPoll); window.removeEventListener('storage', this._onStore); window.removeEventListener('focus', this._chkGoto); document.removeEventListener('visibilitychange', this._chkGoto); clearInterval(this._cycle); clearInterval(this._scanTimer);
     if (this._io) this._io.disconnect();
-    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); window.removeEventListener('scrollend', this._onScroll); }
   }
   setup() {
     const root = document.querySelector('.rs-site');
@@ -1221,7 +1225,7 @@ class Component extends DCLogic {
     }
     this.scan();
     // keep watching for elements added or re-rendered later (live edits, hot reloads)
-    this._scanTimer = setInterval(() => this.scan(), 700);
+    this._scanTimer = setInterval(() => { this.scan(); this.tick(); }, 700);
     if (tall && motion) {
       this._cycle = setInterval(() => {
         const s = this.state || {};
@@ -1235,6 +1239,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onScroll);
+    window.addEventListener('scrollend', this._onScroll);
     this.tick();
   }
   fadeBg() {
@@ -1323,12 +1328,20 @@ class Component extends DCLogic {
       if (p !== st.sp) next.sp = p;
     }
     if (st.fx) {
-      let th = st.theme || 'light';
-      const secs = document.querySelectorAll('.rs-site [data-bg]');
+      // pick the section under the middle of the screen; if none spans it, use the closest one,
+      // and the hero's light theme whenever the page is at (or near) the top
+      let th = null, best = Infinity;
+      const mid = vh * 0.5;
+      const secs = document.querySelectorAll('.rs-site section[data-bg]');
       for (let i = 0; i < secs.length; i++) {
         const r = secs[i].getBoundingClientRect();
-        if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) { th = secs[i].getAttribute('data-bg'); break; }
+        if (r.height <= 0) continue;
+        if (r.top <= mid && r.bottom > mid) { th = secs[i].getAttribute('data-bg'); break; }
+        const d = Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+        if (d < best) { best = d; th = secs[i].getAttribute('data-bg'); }
       }
+      if ((window.scrollY || document.documentElement.scrollTop) < vh * 0.4) th = 'light';
+      th = th || 'light';
       if (th !== st.theme) { next.theme = th; this.fadeBg(); }
     }
     if (Object.keys(next).length) this.setState(next);
