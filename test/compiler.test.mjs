@@ -209,9 +209,9 @@ function runTag(js, ctx = {}) {
   const fire = (type, ev) => (listeners[type] || []).forEach((fn) => fn(ev));
   return { c, added, fire };
 }
-const submit = (value) => ({ target: { querySelector: () => ({ value }) } });
+const submit = (value, extra = []) => ({ target: { querySelector: () => ({ value }), elements: [{ name: 'email', type: 'email', value }, ...extra] } });
 // a@b passes the browser's type=email check but not the forms' own rule.
-const SUBMITS = ['a@b', ' a@b.co ', 'a@b.co', 'c@d.io'].map(submit);
+const SUBMITS = [submit('a@b'), submit(' a@b.co ', [{ name: 'company_name', type: 'text', value: ' Acme ' }, { name: '', type: 'text', value: 'x' }, { name: 'go', type: 'submit', value: 'Send' }]), submit('a@b.co'), submit('c@d.io')];
 
 test('Marketech tracker: production only; Viewed Page once loaded, Link Clicked to the trial route, Form Submitted once per valid email', () => {
   const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Trial.dc.html': page('<p>t</p>') };
@@ -237,7 +237,7 @@ test('Marketech tracker: production only; Viewed Page once loaded, Link Clicked 
   assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
     ['Viewed Page'],
     ['Link Clicked', { href: 'https://example.com/start-free-trial' }],
-    ['Form Submitted', { email: 'a@b.co' }],
+    ['Form Submitted', { email: 'a@b.co', company_name: 'Acme' }],
     ['Form Submitted', { email: 'c@d.io' }],
   ]);
   const s = site(files, { ...cfg, tracking: { ...tracking, marketechHubUrl: undefined } });

@@ -6,7 +6,8 @@
 // button-click events.
 // The Marketech tracker (our own tracking hub, as on Webflow) loads in production only:
 // Viewed Page once it loads, Link Clicked on a link to the trial route, and Form Submitted
-// with the email on a lead submit, which identifies the visitor and notifies the team.
+// with the form's named fields on a lead submit (as Webflow's form mapping sent them), whose
+// email identifies the visitor and notifies the team.
 
 // A submit is a lead when its email passes the rule the canvas Trial and Demo logic
 // enforces (the forms are novalidate, and the browser's own type=email check is looser:
@@ -23,7 +24,7 @@ export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute, marke
 if(!window.Marketech){var M=window.Marketech=[];window.MarketechQueue=[];['track','group','identify','page'].forEach(function(m){M[m]=function(){var a=[].slice.call(arguments);a.unshift(m);MarketechQueue.push(a);return M}});var s=document.createElement('script');s.src='https://d2xo6khwzbhes8.cloudfront.net/ft/analytics.js';s.async=true;s.onload=function(){window.Marketech.init(h,k,{userHashingEnabled:true,identifiableProperties:['email','first_name','last_name'],onInit:function(){window.Marketech.track('Viewed Page')}})};document.head.appendChild(s)}
 var r=${route};
 if(r)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(r)===0)window.Marketech.track('Link Clicked',{href:a.href});},true);})();
-${onLead(`window.Marketech.track('Form Submitted',{email:v});`)}</script>`,
+${onLead(`var p={};[].forEach.call(e.target.elements||[],function(x){if(x.name&&x.type!=='submit'&&x.value)p[x.name]=x.value.trim()});p.email=v;window.Marketech.track('Form Submitted',p);`)}</script>`,
     );
   }
   if (googleAdsId) {

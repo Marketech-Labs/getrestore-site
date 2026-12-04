@@ -54,7 +54,8 @@ UPDATE_GOLDEN=1 npm test       # accept a reviewed change to the golden pages
   `Lead` on a lead submit; Google Ads `config`. The canvas needs no tracking
   classes: Webflow's `.mkt-link-clicked` and `.mkt-form-submitted` are replaced by these rules.
   The Marketech tracker (`tracking.marketechWriteKey`, our tracking hub) loads too: `Viewed Page` once it
-  loads, `Link Clicked` on a link to that route, and `Form Submitted` with the email on a lead submit. The
+  loads, `Link Clicked` on a link to that route, and `Form Submitted` with the form's named fields on a lead submit
+  (an input `name="company_name"` arrives as `company_name`). The
   email identifies the visitor in the hub, whose Klaviyo destination notifies the team of the lead.
   A lead submit is a form whose email passes the rule the Trial and Demo logic enforces (stricter than the
   browser's `type=email`, which accepts `a@b`), counted once per email per page load.
