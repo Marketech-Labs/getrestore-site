@@ -53,6 +53,10 @@ UPDATE_GOLDEN=1 npm test       # accept a reviewed change to the golden pages
   on `tracking.viewContentRoute` (`/start-free-trial`), `AddToCart` on clicks of any link to that route,
   `Lead` on submits of any form whose fields are valid; Google Ads `config`. The canvas needs no tracking
   classes: Webflow's `.mkt-link-clicked` and `.mkt-form-submitted` are replaced by these rules.
+  The Marketech tracker (`tracking.marketechWriteKey`, our tracking hub) loads too: `Viewed Page` on load,
+  `Link Clicked` on a link to that route, and `Form Submitted` with the typed email on a valid form submit.
+  The email identifies the visitor in the hub, whose Klaviyo destination notifies the team of the lead.
+  In `staging` the tracker does not load at all.
 
 ## Launch runbook (staging to getrestore.ai)
 

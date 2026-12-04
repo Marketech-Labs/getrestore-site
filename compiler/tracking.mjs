@@ -4,8 +4,21 @@
 // submit of any form whose fields are valid (the forms are novalidate, so an invalid
 // email still fires submit). With live=false (staging) the tags load but send nothing:
 // Google gets no config call, Meta skips PageView and its automatic button-click events.
-export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute }, live) {
+// The Marketech tracker (our own tracking hub, as on Webflow) loads in production only:
+// Viewed Page on load, Link Clicked on a link to the trial route, and Form Submitted with
+// the email on a valid submit, which identifies the visitor and notifies the team.
+export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute, marketechWriteKey, marketechHubUrl }, live) {
   const out = [];
+  if (live && marketechWriteKey) {
+    const route = JSON.stringify(viewContentRoute || null);
+    out.push(
+      `<script>(function(){var k=${JSON.stringify(marketechWriteKey)},h=${JSON.stringify(marketechHubUrl)};
+if(!window.Marketech){var M=window.Marketech=[];window.MarketechQueue=[];['track','group','identify','page'].forEach(function(m){M[m]=function(){var a=[].slice.call(arguments);a.unshift(m);MarketechQueue.push(a);return M}});var s=document.createElement('script');s.src='https://d2xo6khwzbhes8.cloudfront.net/ft/analytics.js';s.async=true;s.onload=function(){window.Marketech.init(h,k,{userHashingEnabled:true,identifiableProperties:['email','first_name','last_name'],onInit:function(){window.Marketech.track('Viewed Page')}})};document.head.appendChild(s)}
+var r=${route};
+if(r)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(r)===0)window.Marketech.track('Link Clicked',{href:a.href});},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!(f.checkValidity&&f.checkValidity()))return;var i=f.querySelector('input[type=email],input[name=email]'),p={page:location.pathname};if(i&&i.value)p.email=i.value.trim();window.Marketech.track('Form Submitted',p);},true);})();</script>`,
+    );
+  }
   if (googleAdsId) {
     // Staging skips the config call: with it, the Ads account's automatic events
     // (page_view, form_start, form_submit, form-data) fire whatever

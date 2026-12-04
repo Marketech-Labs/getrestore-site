@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from '../compiler/build.mjs';
@@ -191,6 +192,46 @@ test('ViewContent and AddToCart key on the configured route, which must exist; L
   assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /AddToCart|'Lead'/);
   const s = site(files, { ...cfg, tracking: { ...cfg.tracking, viewContentRoute: '/gone' } });
   assert.ok(s.errors.some((e) => /viewContentRoute "\/gone" is not a page/.test(e)), s.errors.join('\n'));
+});
+
+test('Marketech tracker: production only; Viewed Page on load, Link Clicked to the trial route, Form Submitted with the email on a valid submit', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Trial.dc.html': page('<p>t</p>') };
+  const tracking = { ...CONFIG.tracking, viewContentRoute: '/start-free-trial', marketechWriteKey: 'wk', marketechHubUrl: 'https://hub' };
+  const cfg = { ...CONFIG, stage: 'production', routes: { Trial: '/start-free-trial' }, tracking };
+  assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /Marketech|analytics\.js/);
+  const js = ok(files, cfg).read('index.html').match(/<script>(\(function\(\)\{var k=[\s\S]*?)<\/script>/)[1];
+
+  // Run the injected script against a fake page, then let the tracker "load".
+  const listeners = {}, calls = [], added = [];
+  const document = {
+    createElement: () => ({}),
+    head: { appendChild: (el) => added.push(el) },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+  };
+  const ctx = vm.createContext({ document, location: { pathname: '/start-free-trial' } });
+  ctx.window = ctx;
+  vm.runInContext(js, ctx);
+  assert.equal(added[0].src, 'https://d2xo6khwzbhes8.cloudfront.net/ft/analytics.js');
+  let init;
+  ctx.Marketech.init = (...a) => { init = a; };
+  added[0].onload();
+  assert.deepEqual(init.slice(0, 2), ['https://hub', 'wk']);
+  ctx.Marketech = { track: (...a) => calls.push(a) }; // the loaded tracker replaces the queue stub
+  init[2].onInit();
+
+  const link = (href) => ({ target: { closest: () => ({ href, pathname: new URL(href).pathname }) } });
+  listeners.click(link('https://example.com/start-free-trial'));
+  listeners.click(link('https://example.com/demo'));
+  const form = (valid, value) => ({ target: { checkValidity: () => valid, querySelector: () => ({ value }) } });
+  listeners.submit(form(false, 'bad'));
+  listeners.submit(form(true, ' a@b.co '));
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    ['Viewed Page'],
+    ['Link Clicked', { href: 'https://example.com/start-free-trial' }],
+    ['Form Submitted', { page: '/start-free-trial', email: 'a@b.co' }],
+  ]);
+  const s = site(files, { ...cfg, tracking: { ...tracking, marketechHubUrl: undefined } });
+  assert.ok(s.errors.some((e) => /go together/.test(e)), s.errors.join('\n'));
 });
 
 test('golden: the approved canvas still compiles to the same pages', () => {
