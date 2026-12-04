@@ -1,12 +1,19 @@
 // Ad tags injected into every page's <head>. Sends what the Webflow site's custom
 // code sent, keyed on the page instead of on classes the canvas would have to carry:
 // AddToCart on a click of any link to the trial route (viewContentRoute), Lead on a
-// submit of any form whose fields are valid (the forms are novalidate, so an invalid
-// email still fires submit). With live=false (staging) the tags load but send nothing:
-// Google gets no config call, Meta skips PageView and its automatic button-click events.
+// submit that counts as a lead (onLead below). With live=false (staging) the tags load
+// but send nothing: Google gets no config call, Meta skips PageView and its automatic
+// button-click events.
 // The Marketech tracker (our own tracking hub, as on Webflow) loads in production only:
-// Viewed Page on load, Link Clicked on a link to the trial route, and Form Submitted with
-// the email on a valid submit, which identifies the visitor and notifies the team.
+// Viewed Page once it loads, Link Clicked on a link to the trial route, and Form Submitted
+// with the email on a lead submit, which identifies the visitor and notifies the team.
+
+// A submit is a lead when its email passes the rule the canvas Trial and Demo logic
+// enforces (the forms are novalidate, and the browser's own type=email check is looser:
+// it accepts a@b), once per email per page load, like Webflow's form that turned into a
+// success message. `call` runs with the email in `v`. Meta and the tracker share this rule.
+const onLead = (call) => String.raw`(function(){var sent={};document.addEventListener('submit',function(e){var q=e.target.querySelector&&e.target.querySelector('input[type=email],input[name=email]'),v=q&&q.value.trim();if(!v||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||sent[v])return;sent[v]=1;` + call + `},true);})();`;
+
 export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute, marketechWriteKey, marketechHubUrl }, live) {
   const out = [];
   if (live && marketechWriteKey) {
@@ -15,8 +22,8 @@ export function trackingHead({ metaPixelId, googleAdsId, viewContentRoute, marke
       `<script>(function(){var k=${JSON.stringify(marketechWriteKey)},h=${JSON.stringify(marketechHubUrl)};
 if(!window.Marketech){var M=window.Marketech=[];window.MarketechQueue=[];['track','group','identify','page'].forEach(function(m){M[m]=function(){var a=[].slice.call(arguments);a.unshift(m);MarketechQueue.push(a);return M}});var s=document.createElement('script');s.src='https://d2xo6khwzbhes8.cloudfront.net/ft/analytics.js';s.async=true;s.onload=function(){window.Marketech.init(h,k,{userHashingEnabled:true,identifiableProperties:['email','first_name','last_name'],onInit:function(){window.Marketech.track('Viewed Page')}})};document.head.appendChild(s)}
 var r=${route};
-if(r)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(r)===0)window.Marketech.track('Link Clicked',{href:a.href});},true);
-document.addEventListener('submit',function(e){var f=e.target;if(!(f.checkValidity&&f.checkValidity()))return;var i=f.querySelector('input[type=email],input[name=email]'),p={page:location.pathname};if(i&&i.value)p.email=i.value.trim();window.Marketech.track('Form Submitted',p);},true);})();</script>`,
+if(r)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(r)===0)window.Marketech.track('Link Clicked',{href:a.href});},true);})();
+${onLead(`window.Marketech.track('Form Submitted',{email:v});`)}</script>`,
     );
   }
   if (googleAdsId) {
@@ -34,7 +41,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!(f.checkValidi
     const events = live
       ? `fbq('track','PageView');
 ${viewContentRoute ? `if(location.pathname.indexOf(${route})===0)fbq('track','ViewContent');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(${route})===0)fbq('track','AddToCart');},true);\n` : ''}document.addEventListener('submit',function(e){if(e.target.checkValidity&&e.target.checkValidity())fbq('track','Lead');},true);`
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.pathname.indexOf(${route})===0)fbq('track','AddToCart');},true);\n` : ''}${onLead(`fbq('track','Lead');`)}`
       : `fbq('set','autoConfig',false,'${metaPixelId}');`;
     out.push(
       `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
