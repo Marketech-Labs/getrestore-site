@@ -52,8 +52,12 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
   const staticFiles = staticAll.filter((f) => /^[^/]+\.html$/.test(f));
   // The link-preview image (og:image) is the one non-page file static/ may hold.
   const shareImage = cfg.shareImage;
-  if (shareImage && !(/^[^/]+\.(png|jpe?g)$/.test(shareImage) && staticAll.includes(shareImage))) {
-    errors.push(`site.config.json: shareImage "${shareImage}" must be a .png or .jpg file in static/.`);
+  if (shareImage) {
+    // Link-preview crawlers drop an image that is not a real PNG/JPEG or is over 5 MB.
+    const file = path.join(root, staticDir, shareImage);
+    const bytes = /^[a-z0-9._-]+\.(png|jpe?g)$/.test(shareImage) && staticAll.includes(shareImage) ? fs.readFileSync(file) : null;
+    const isImage = bytes && (bytes.subarray(0, 4).toString('hex') === '89504e47' || bytes.subarray(0, 3).toString('hex') === 'ffd8ff');
+    if (!isImage || bytes.length > 5e6) errors.push(`site.config.json: shareImage "${shareImage}" must be a PNG or JPEG of at most 5 MB in static/, named with lowercase letters, digits, dots and dashes.`);
   }
   for (const f of staticAll) if (!staticFiles.includes(f) && f !== shareImage) errors.push(`static/${f}: only top-level .html pages are allowed in static/.`);
   const staticRoutes = new Set(staticFiles.map((f) => '/' + f.replace(/\.html$/, '')));
@@ -63,6 +67,9 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
     if (staticRoutes.has(r)) errors.push(`route ${r} is both the artboard ${n} and static/${r.slice(1)}.html; delete the static file once the artboard replaces it.`);
     if (owner[r]) errors.push(`route ${r} is claimed by both ${owner[r]}.dc.html and ${n}.dc.html.`);
     owner[r] = n;
+  }
+  for (const k of Object.keys(cfg.pages || {})) {
+    if (!pages.has(k) && !staticFiles.includes(k + '.html')) errors.push(`site.config.json: pages "${k}" matches no artboard or static page.`);
   }
   if (cfg.home && !pages.has(cfg.home)) errors.push(`site.config.json: home "${cfg.home}" has no ${cfg.home}.dc.html.`);
   const tracking = cfg.tracking || {};

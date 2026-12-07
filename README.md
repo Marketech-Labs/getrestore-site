@@ -21,7 +21,7 @@ comment in an artboard.
 | Path | What |
 |---|---|
 | `src/` | The canvas: `*.dc.html` artboards and the files they use. Written by the publish skill only. |
-| `static/` | Pages kept by hand, outside the canvas, and the `shareImage` file (`privacy-policy.html`). An artboard with the same route replaces one. |
+| `static/` | Pages kept by hand, outside the canvas (`privacy-policy.html`), and the `shareImage` file. An artboard with the same route replaces one. |
 | `site.config.json` | Canvas URL, stage, domains, routes, ad tag IDs, per-page meta description (also used for link previews with the page title), `shareImage` (the link-preview image, a .png or .jpg in `static/`), `redirects` (old URL to a page of the site). |
 | `compiler/` | `compile.mjs` turns an artboard into a template tree; `dc-runtime.js` renders it with Preact (server side at build, hydrated in the browser); `tracking.mjs` writes the ad tags; `build.mjs` writes `dist/`. |
 | `test/` | One test per supported syntax feature, the guards, and a golden build of `test/fixtures/`. |

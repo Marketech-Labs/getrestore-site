@@ -223,8 +223,9 @@ test('404: a trailing slash is stripped keeping the query; anything else stays o
   assert.equal(go('/'), null);
 });
 
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 test('link previews: og and twitter tags from the title and description; shareImage from static/ or the build fails', () => {
-  const files = { 'src/Main.dc.html': page('<p>x</p>').replace('<title>T</title>', '<title>Home | X</title>'), 'static/share.png': 'png' };
+  const files = { 'src/Main.dc.html': page('<p>x</p>').replace('<title>T</title>', '<title>Home | X</title>'), 'static/share.png': PNG };
   const cfg = { ...CONFIG, stage: 'production', pages: { Main: { description: 'About "x"' } }, shareImage: 'share.png' };
   const s = ok(files, cfg);
   const html = s.read('index.html');
@@ -232,12 +233,14 @@ test('link previews: og and twitter tags from the title and description; shareIm
   assert.match(html, /<meta property="og:description" content="About &quot;x&quot;">/);
   assert.match(html, /<meta property="og:image" content="https:\/\/example\.com\/share\.png">/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
-  assert.equal(s.read('share.png'), 'png');
+  assert.ok(s.read('share.png').length > 0);
   assert.match(ok({ 'src/Main.dc.html': page('<p>x</p>') }).read('index.html'), /twitter:card" content="summary"/);
-  for (const shareImage of ['missing.png', 'share.gif']) {
-    const bad = site({ ...files, 'static/share.gif': 'gif' }, { ...cfg, shareImage });
-    assert.ok(bad.errors.some((e) => /shareImage .* must be a \.png or \.jpg file in static/.test(e)), bad.errors.join('\n'));
+  for (const shareImage of ['missing.png', 'share.gif', 'fake.png', 'Share Image.png']) {
+    const bad = site({ ...files, 'static/share.gif': 'GIF89a', 'static/fake.png': 'not a png', 'static/Share Image.png': PNG }, { ...cfg, shareImage });
+    assert.ok(bad.errors.some((e) => /shareImage .* must be a PNG or JPEG/.test(e)), shareImage + ': ' + bad.errors.join('\n'));
   }
+  const typo = site(files, { ...cfg, pages: { Mian: { description: 'x' } } });
+  assert.ok(typo.errors.some((e) => /pages "Mian" matches no artboard or static page/.test(e)), typo.errors.join('\n'));
 });
 
 test('golden: the approved canvas still compiles to the same pages', () => {
