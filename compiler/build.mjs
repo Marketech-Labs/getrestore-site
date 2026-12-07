@@ -73,6 +73,7 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
   }
   if (cfg.home && !pages.has(cfg.home)) errors.push(`site.config.json: home "${cfg.home}" has no ${cfg.home}.dc.html.`);
   const tracking = cfg.tracking || {};
+  if (!tracking.marketechWriteKey !== !tracking.marketechHubUrl) errors.push('site.config.json: tracking.marketechWriteKey and tracking.marketechHubUrl go together.');
   if (tracking.viewContentRoute && !owner[tracking.viewContentRoute] && !staticRoutes.has(tracking.viewContentRoute)) {
     errors.push(`site.config.json: tracking.viewContentRoute "${tracking.viewContentRoute}" is not a page of the site.`);
   }

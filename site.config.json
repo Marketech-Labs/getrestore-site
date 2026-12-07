@@ -14,7 +14,9 @@
   "tracking": {
     "metaPixelId": "1073168573804213",
     "googleAdsId": "AW-11561888314",
-    "viewContentRoute": "/start-free-trial"
+    "viewContentRoute": "/start-free-trial",
+    "marketechWriteKey": "c2fb85a6-03c6-4fd2-bab4-97cc0ef92ddb",
+    "marketechHubUrl": "https://vpsy1npuua.execute-api.us-east-1.amazonaws.com"
   },
   "pages": {
     "Main": {
