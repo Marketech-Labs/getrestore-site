@@ -22,12 +22,15 @@ comment in an artboard.
 |---|---|
 | `src/` | The canvas: `*.dc.html` artboards and the files they use. Written by the publish skill only. |
 | `static/` | Pages kept by hand, outside the canvas (`privacy-policy.html`). An artboard with the same route replaces one. |
-| `site.config.json` | Canvas URL, stage, domains, routes, ad tag IDs, per-page meta description. |
+| `site.config.json` | Canvas URL, stage, domains, routes, ad tag IDs, per-page meta description, `redirects` (old URL to a page of the site). |
 | `compiler/` | `compile.mjs` turns an artboard into a template tree; `dc-runtime.js` renders it with Preact (server side at build, hydrated in the browser); `tracking.mjs` writes the ad tags; `build.mjs` writes `dist/`. |
 | `test/` | One test per supported syntax feature, the guards, and a golden build of `test/fixtures/`. |
 
 Routes: `home` is `/`, `routes` maps artboard names to paths, any other artboard `Name.dc.html` is
 served at `/name`. Links between artboards (`href="Trial.dc.html"`) become those paths.
+`redirects` keeps the Webflow site's old URLs alive (`/case-study/andie-swim` to `/case-andie`): each
+becomes a `noindex` page that forwards to its target, keeping the query string, so ad and email links with
+UTM tags still land. A target must be a page of the site.
 
 Syntax the compiler does not know fails the build with the file and line. Adding support means a change
 in `compiler/compile.mjs` (and `dc-runtime.js` for new runtime behaviour) plus a test.

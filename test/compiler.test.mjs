@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from '../compiler/build.mjs';
@@ -191,6 +192,21 @@ test('ViewContent and AddToCart key on the configured route, which must exist; L
   assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /AddToCart|'Lead'/);
   const s = site(files, { ...cfg, tracking: { ...cfg.tracking, viewContentRoute: '/gone' } });
   assert.ok(s.errors.some((e) => /viewContentRoute "\/gone" is not a page/.test(e)), s.errors.join('\n'));
+});
+
+test('redirects: old URLs, nested too, forward to a page keeping the query; bad ones fail', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Case-A.dc.html': page('<p>a</p>') };
+  const html = ok(files, { ...CONFIG, redirects: { '/case-study/a-b': '/case-a', '/cases': '/' } }).read('case-study/a-b.html');
+  assert.match(html, /noindex/);
+  assert.doesNotMatch(html, /fbq|gtag/);
+  let to;
+  const loc = { search: '?utm_source=ad', hash: '#top', replace: (u) => (to = u) };
+  vm.runInNewContext(html.match(/<script>([^<]*)<\/script>/)[1], { location: loc });
+  assert.equal(to, '/case-a?utm_source=ad#top');
+  const s = site(files, { ...CONFIG, redirects: { '/Bad_Path': '/', '/case-a': '/', '/old': '/gone' } });
+  for (const re of [/"\/Bad_Path" must look like/, /"\/case-a" is a page of the site/, /goes to "\/gone", which is not a page/]) {
+    assert.ok(s.errors.some((e) => re.test(e)), s.errors.join('\n'));
+  }
 });
 
 test('golden: the approved canvas still compiles to the same pages', () => {
