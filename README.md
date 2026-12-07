@@ -86,7 +86,9 @@ Staging, once:
 Launch:
 1. Org Settings > Pages > verified domains: verify `getrestore.ai` (a TXT record), so no other GitHub
    account can serve it.
-2. PR: `stage` -> `production`. Merge.
+2. PR: `stage` -> `production`. Merge only once the Marketech tracker and the team's lead notification
+   work, then run steps 3 and 4 straight away: from the merge until the domain moves, `new.getrestore.ai`
+   serves the production build, indexable and sending live ad events.
 3. Repo Settings > Pages: custom domain `getrestore.ai`.
 4. Namecheap: `@` -> four A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
    `185.199.111.153`; `www` -> CNAME `marketech-labs.github.io.`; remove the `new` record.
@@ -94,5 +96,6 @@ Launch:
    on getrestore.ai: `PageView` and the Ads tag on every page, `ViewContent` on `/start-free-trial`,
    `AddToCart` on a tracked CTA click and `Lead` on a lead submit. In the network panel, submit the
    trial form with an internal address: a request to the tracking hub carries `Form Submitted` with that
-   email, and the team's lead notification arrives.
+   email, and the team's lead notification arrives. Open each `redirects` URL in `site.config.json` with
+   `?utm_source=test`: it lands on its target with the query kept.
 6. Keep Webflow active for two weeks. Rollback: put back the two Webflow records above.
