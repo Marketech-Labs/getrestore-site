@@ -9,6 +9,7 @@ import vm from 'node:vm';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from '../compiler/build.mjs';
+import { LEAD_EMAIL } from '../compiler/tracking.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG = {
@@ -187,11 +188,79 @@ test('ViewContent and AddToCart key on the configured route, which must exist; L
   const html = ok(files, cfg).read('index.html');
   assert.match(html, /location\.pathname\.indexOf\("\/start-free-trial"\)===0\)fbq\('track','ViewContent'\)/);
   assert.match(html, /a\.pathname\.indexOf\("\/start-free-trial"\)===0\)fbq\('track','AddToCart'\)/);
-  assert.match(html, /checkValidity\(\)\)fbq\('track','Lead'\)/);
   assert.doesNotMatch(html, /mkt-/);
   assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /AddToCart|'Lead'/);
   const s = site(files, { ...cfg, tracking: { ...cfg.tracking, viewContentRoute: '/gone' } });
   assert.ok(s.errors.some((e) => /viewContentRoute "\/gone" is not a page/.test(e)), s.errors.join('\n'));
+});
+
+// Runs one injected <script> against a fake page; returns its submit/click listeners.
+function runTag(js, ctx = {}) {
+  const listeners = {}, added = [];
+  const el = { parentNode: { insertBefore: () => {} } };
+  const document = {
+    createElement: () => ({}),
+    getElementsByTagName: () => [el],
+    head: { appendChild: (x) => added.push(x) },
+    addEventListener: (type, fn) => (listeners[type] = listeners[type] || []).push(fn),
+  };
+  const c = vm.createContext({ document, location: { pathname: '/start-free-trial' }, ...ctx });
+  c.window = c;
+  vm.runInContext(js, c);
+  const fire = (type, ev) => (listeners[type] || []).forEach((fn) => fn(ev));
+  return { c, added, fire };
+}
+const submit = (value, extra = []) => ({ target: { querySelector: () => ({ value }), elements: [{ name: 'email', type: 'email', value }, ...extra] } });
+// a@b passes the browser's type=email check but not the forms' own rule.
+const SUBMITS = [submit('a@b'), submit(' a@b.co ', [{ name: 'company', type: 'text', value: ' Acme ' }, { name: 'website', type: 'url', value: 'acme.co' }, { name: 'name', type: 'text', value: 'Ana' }, { name: '', type: 'text', value: 'x' }, { name: 'go', type: 'submit', value: 'Send' }]), submit('A@B.CO'), submit('c@d.io', [{ name: 'company', type: 'text', value: '' }])];
+
+test('Marketech tracker: production only; Viewed Page once loaded, Link Clicked to the trial route, Form Submitted once per valid email', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>'), 'src/Trial.dc.html': page('<p>t</p>') };
+  const tracking = { ...CONFIG.tracking, viewContentRoute: '/start-free-trial', marketechWriteKey: 'wk', marketechHubUrl: 'https://hub' };
+  const cfg = { ...CONFIG, stage: 'production', routes: { Trial: '/start-free-trial' }, tracking };
+  assert.doesNotMatch(ok(files, { ...cfg, stage: 'staging' }).read('index.html'), /Marketech|analytics\.js/);
+  const js = ok(files, cfg).read('index.html').match(/<script>(\(function\(\)\{var k=[\s\S]*?)<\/script>/)[1];
+
+  const { c, added, fire } = runTag(js);
+  assert.equal(added[0].src, 'https://d2xo6khwzbhes8.cloudfront.net/ft/analytics.js');
+  let init;
+  c.Marketech.init = (...a) => { init = a; };
+  added[0].onload();
+  assert.deepEqual(init.slice(0, 2), ['https://hub', 'wk']);
+  assert.deepEqual(JSON.parse(JSON.stringify(init[2].destinations)), { google: {} }); // the tracker fills it with gclid and the GA client id
+  const calls = [];
+  c.Marketech = { track: (...a) => calls.push(a) }; // the loaded tracker replaces the queue stub
+  init[2].onInit();
+
+  const link = (href) => ({ target: { closest: () => ({ href, pathname: new URL(href).pathname, textContent: '  Start free\n trial ' }) } });
+  fire('click', link('https://example.com/start-free-trial'));
+  fire('click', link('https://example.com/demo'));
+  SUBMITS.forEach((ev) => fire('submit', ev));
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    ['Viewed Page'],
+    ['Link Clicked', { href: 'https://example.com/start-free-trial', text: 'Start free trial' }],
+    ['Form Submitted', { email: 'a@b.co', company_name: 'Acme', website_url: 'acme.co', name: 'Ana' }],
+    ['Form Submitted', { email: 'c@d.io', company_name: '' }],
+  ]);
+  const s = site(files, { ...cfg, tracking: { ...tracking, marketechHubUrl: undefined } });
+  assert.ok(s.errors.some((e) => /go together/.test(e)), s.errors.join('\n'));
+});
+
+test('Meta Lead uses the same rule: once per valid email, never for a@b', () => {
+  const html = ok({ 'src/Main.dc.html': page('<p>x</p>') }, { ...CONFIG, stage: 'production' }).read('index.html');
+  const js = html.match(/<script>(!function\(f,b,e,v[\s\S]*?)<\/script>/)[1];
+  const { c, fire } = runTag(js);
+  const before = c.fbq.queue.length;
+  SUBMITS.forEach((ev) => fire('submit', ev));
+  const leads = c.fbq.queue.slice(before).filter((a) => a[0] === 'track' && a[1] === 'Lead');
+  assert.equal(leads.length, 2);
+});
+
+test('the canvas Trial and Demo forms still enforce the lead email rule', () => {
+  for (const f of ['Trial', 'Demo']) {
+    const src = fs.readFileSync(path.join(here, '..', 'src', `${f}.dc.html`), 'utf8');
+    assert.ok(src.includes(LEAD_EMAIL), `src/${f}.dc.html no longer uses ${LEAD_EMAIL}; update LEAD_EMAIL in compiler/tracking.mjs to match`);
+  }
 });
 
 test('redirects: old URLs, nested too, forward to a page keeping the query; bad ones fail', () => {
