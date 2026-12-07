@@ -16,7 +16,35 @@
     "googleAdsId": "AW-11561888314",
     "viewContentRoute": "/start-free-trial"
   },
-  "pages": {},
+  "pages": {
+    "Main": {
+      "description": "First-party identity resolution and AI-driven list growth for Klaviyo brands. Recover the visitors your ESP can’t see and land more email in the primary inbox."
+    },
+    "Trial": {
+      "description": "Start a free Restore.ai trial, backed by a 10× ROI guarantee. Share your work email, book a quick kickoff call, and our team handles the entire setup."
+    },
+    "Demo": {
+      "description": "Get a free revenue audit: a short call where we show where your email program is losing revenue and what Restore.ai can win back, first-party."
+    },
+    "Privacy": {
+      "description": "How Restore.ai, operated by Marketech Digital Solutions LLC, collects, uses and protects data about website visitors, customers and their end users."
+    },
+    "Case-Andie": {
+      "description": "Andie Swim added $163,362 in email flow revenue in 30 days with Restore.ai, a 31% increase in flow revenue over their previous setup."
+    },
+    "Case-Hours": {
+      "description": "Restore.ai boosted Hours Collection’s storewide revenue by 9% and its email flow revenue by 75%."
+    },
+    "Case-PeaceCollective": {
+      "description": "Peace Collective boosted email flow revenue by 136% in 60 days with Restore.ai, adding $111,478 in new email revenue."
+    },
+    "Case-UnHide": {
+      "description": "UnHide grew email flow revenue 51% in its first 30 days with Restore.ai, turning around underperforming welcome, browse and cart flows."
+    },
+    "Case-Watermans": {
+      "description": "Watermans lifted revenue per send by 160% with Restore.ai, adding incremental revenue to an already high-performing email program."
+    }
+  },
   "redirects": {
     "/start-free-trial-2": "/start-free-trial",
     "/case-studies": "/",

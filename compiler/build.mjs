@@ -50,7 +50,12 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
   const routes = Object.fromEntries([...pages].map((n) => [n, routeFor(n, cfg)]));
   const staticAll = walk(path.join(root, staticDir));
   const staticFiles = staticAll.filter((f) => /^[^/]+\.html$/.test(f));
-  for (const f of staticAll) if (!staticFiles.includes(f)) errors.push(`static/${f}: only top-level .html pages are allowed in static/.`);
+  // The link-preview image (og:image) is the one non-page file static/ may hold.
+  const shareImage = cfg.shareImage;
+  if (shareImage && !(/^[^/]+\.(png|jpe?g)$/.test(shareImage) && staticAll.includes(shareImage))) {
+    errors.push(`site.config.json: shareImage "${shareImage}" must be a .png or .jpg file in static/.`);
+  }
+  for (const f of staticAll) if (!staticFiles.includes(f) && f !== shareImage) errors.push(`static/${f}: only top-level .html pages are allowed in static/.`);
   const staticRoutes = new Set(staticFiles.map((f) => '/' + f.replace(/\.html$/, '')));
   const owner = {};
   for (const [n, r] of Object.entries(routes)) {
@@ -162,10 +167,18 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
   const versionPath = path.join(srcDir, VERSION_FILE);
   const version = fs.existsSync(versionPath) ? fs.readFileSync(versionPath, 'utf8').trim() : '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const extraHead = (route, desc) =>
+  // Link previews (LinkedIn, Slack, X) read og:* and twitter:*; they reuse the page's title and
+  // description, plus the site-wide shareImage when one is set.
+  const extraHead = (route, desc, title) =>
     [
       `<link rel="canonical" href="https://${domain}${route}">`,
       desc ? `<meta name="description" content="${esc(desc)}">` : '',
+      '<meta property="og:type" content="website">',
+      `<meta property="og:url" content="https://${domain}${route}">`,
+      title ? `<meta property="og:title" content="${esc(title)}">` : '',
+      desc ? `<meta property="og:description" content="${esc(desc)}">` : '',
+      shareImage ? `<meta property="og:image" content="https://${domain}/${esc(shareImage)}">` : '',
+      `<meta name="twitter:card" content="${shareImage ? 'summary_large_image' : 'summary'}">`,
       live ? '' : '<meta name="robots" content="noindex,nofollow">',
       version ? `<meta name="canvas-version" content="${esc(version)}">` : '',
       trackingHead(tracking, live),
@@ -195,7 +208,7 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
     html[fileForRoute(route)] = `<!doctype html>
 <html lang="${esc(c.lang)}">
 <head>
-${[...c.head, ...extraHead(route, cfg.pages?.[c.name]?.description), ...c.helmet].join('\n')}
+${[...c.head, ...extraHead(route, cfg.pages?.[c.name]?.description, c.title), ...c.helmet].join('\n')}
 </head>
 <body>
 <div id="dc-root" style="display:contents">${bodies[c.name]}</div>
@@ -221,9 +234,10 @@ P.hydrate(P.h(dc.get(${json(c.name)}), null), document.getElementById('dc-root')
     fs.copyFileSync(path.join(srcDir, f), path.join(outDir, f));
   }
   for (const [f, page] of Object.entries(staticPages)) {
-    const head = extraHead('/' + f.replace(/\.html$/, ''), cfg.pages?.[f.replace(/\.html$/, '')]?.description).join('\n');
+    const head = extraHead('/' + f.replace(/\.html$/, ''), cfg.pages?.[f.replace(/\.html$/, '')]?.description, unescape((page.match(/<title>([^<]*)<\/title>/) || [])[1] || '')).join('\n');
     fs.writeFileSync(path.join(outDir, f), page.replace('</head>', () => `${head}\n</head>`));
   }
+  if (shareImage) fs.copyFileSync(path.join(root, staticDir, shareImage), path.join(outDir, shareImage));
   fs.copyFileSync(preactFile, path.join(outDir, 'assets/preact.module.js'));
   fs.copyFileSync(runtimeFile, path.join(outDir, 'assets/dc-runtime.js'));
   fs.writeFileSync(path.join(outDir, 'robots.txt'), live ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');

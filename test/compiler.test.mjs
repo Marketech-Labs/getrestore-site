@@ -223,6 +223,23 @@ test('404: a trailing slash is stripped keeping the query; anything else stays o
   assert.equal(go('/'), null);
 });
 
+test('link previews: og and twitter tags from the title and description; shareImage from static/ or the build fails', () => {
+  const files = { 'src/Main.dc.html': page('<p>x</p>').replace('<title>T</title>', '<title>Home | X</title>'), 'static/share.png': 'png' };
+  const cfg = { ...CONFIG, stage: 'production', pages: { Main: { description: 'About "x"' } }, shareImage: 'share.png' };
+  const s = ok(files, cfg);
+  const html = s.read('index.html');
+  assert.match(html, /<meta property="og:title" content="Home \| X">/);
+  assert.match(html, /<meta property="og:description" content="About &quot;x&quot;">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/example\.com\/share\.png">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.equal(s.read('share.png'), 'png');
+  assert.match(ok({ 'src/Main.dc.html': page('<p>x</p>') }).read('index.html'), /twitter:card" content="summary"/);
+  for (const shareImage of ['missing.png', 'share.gif']) {
+    const bad = site({ ...files, 'static/share.gif': 'gif' }, { ...cfg, shareImage });
+    assert.ok(bad.errors.some((e) => /shareImage .* must be a \.png or \.jpg file in static/.test(e)), bad.errors.join('\n'));
+  }
+});
+
 test('golden: the approved canvas still compiles to the same pages', () => {
   const root = path.join(here, 'fixtures');
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'golden-'));
