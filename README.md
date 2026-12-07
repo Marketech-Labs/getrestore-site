@@ -30,7 +30,9 @@ Routes: `home` is `/`, `routes` maps artboard names to paths, any other artboard
 served at `/name`. Links between artboards (`href="Trial.dc.html"`) become those paths.
 `redirects` keeps the Webflow site's old URLs alive (`/case-study/andie-swim` to `/case-andie`): each
 becomes a `noindex` page that forwards to its target, keeping the query string, so ad and email links with
-UTM tags still land. A target must be a page of the site.
+UTM tags still land (a referrer-only source shows as the old URL; tagged links keep their attribution). A
+target must be a page of the site. The build also writes `404.html`: a URL with a trailing slash
+(`/case-andie/`), which Webflow forwarded and Pages does not serve, retries once without it.
 
 Syntax the compiler does not know fails the build with the file and line. Adding support means a change
 in `compiler/compile.mjs` (and `dc-runtime.js` for new runtime behaviour) plus a test.

@@ -203,10 +203,24 @@ test('redirects: old URLs, nested too, forward to a page keeping the query; bad 
   const loc = { search: '?utm_source=ad', hash: '#top', replace: (u) => (to = u) };
   vm.runInNewContext(html.match(/<script>([^<]*)<\/script>/)[1], { location: loc });
   assert.equal(to, '/case-a?utm_source=ad#top');
-  const s = site(files, { ...CONFIG, redirects: { '/Bad_Path': '/', '/case-a': '/', '/old': '/gone' } });
-  for (const re of [/"\/Bad_Path" must look like/, /"\/case-a" is a page of the site/, /goes to "\/gone", which is not a page/]) {
+  assert.match(html, /<noscript><meta http-equiv="refresh"/);
+  const s = site(files, { ...CONFIG, redirects: { '/Bad_Path': '/', '/case-a': '/', '/old': '/gone', '/index': '/', '/case-a/old': '/' } });
+  for (const re of [/"\/Bad_Path" must look like/, /"\/case-a" is a page of the site/, /goes to "\/gone", which is not a page/, /"\/index" would overwrite/, /"\/case-a\/old" sits under the page \/case-a/]) {
     assert.ok(s.errors.some((e) => re.test(e)), s.errors.join('\n'));
   }
+});
+
+test('404: a trailing slash is stripped keeping the query; anything else stays on the not-found page', () => {
+  const html = ok({ 'src/Main.dc.html': page('<p>x</p>') }).read('404.html');
+  assert.match(html, /noindex/);
+  const go = (pathname) => {
+    let to = null;
+    vm.runInNewContext(html.match(/<script>([^<]*)<\/script>/)[1], { location: { pathname, search: '?utm_source=ad', hash: '', replace: (u) => (to = u) } });
+    return to;
+  };
+  assert.equal(go('/case-study/a-b/'), '/case-study/a-b?utm_source=ad');
+  assert.equal(go('/nope'), null);
+  assert.equal(go('/'), null);
 });
 
 test('golden: the approved canvas still compiles to the same pages', () => {
