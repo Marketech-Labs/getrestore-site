@@ -16,5 +16,15 @@
     "googleAdsId": "AW-11561888314",
     "viewContentRoute": "/start-free-trial"
   },
-  "pages": {}
+  "pages": {},
+  "redirects": {
+    "/start-free-trial-2": "/start-free-trial",
+    "/case-studies": "/",
+    "/case-study/andie-swim": "/case-andie",
+    "/case-study/hours-collection": "/case-hours",
+    "/case-study/peace-collective": "/case-peacecollective",
+    "/case-study/unhide": "/case-unhide",
+    "/case-study/watermans-x-retention-for-brands-x-restore-ai": "/case-watermans",
+    "/case-study/restore-ai-vs-elevar": "/"
+  }
 }

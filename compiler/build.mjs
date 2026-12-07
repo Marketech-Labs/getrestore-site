@@ -64,6 +64,23 @@ export function build({ root, src = 'src', staticDir = 'static', out = 'dist', c
   if (tracking.viewContentRoute && !owner[tracking.viewContentRoute] && !staticRoutes.has(tracking.viewContentRoute)) {
     errors.push(`site.config.json: tracking.viewContentRoute "${tracking.viewContentRoute}" is not a page of the site.`);
   }
+  // Old URLs (the Webflow site's) kept alive: each becomes a page that forwards to a page of
+  // this site, keeping the query string, so ad and email links with UTM tags still land.
+  const redirects = cfg.redirects || {};
+  for (const [from, to] of Object.entries(redirects)) {
+    if (!/^(\/[a-z0-9-]+)+$/.test(from)) errors.push(`site.config.json: redirect "${from}" must look like /name or /dir/name.`);
+    else if (owner[from] || staticRoutes.has(from)) errors.push(`site.config.json: redirect "${from}" is a page of the site; drop the redirect or the page.`);
+    else if (['/index', '/404'].includes(from)) errors.push(`site.config.json: redirect "${from}" would overwrite ${from.slice(1)}.html.`);
+    else {
+      // A redirect under a page (/start-free-trial/old) makes a folder that can shadow the page on Pages.
+      const parts = from.split('/').slice(1, -1);
+      parts.forEach((_, i) => {
+        const parent = '/' + parts.slice(0, i + 1).join('/');
+        if (owner[parent] || staticRoutes.has(parent)) errors.push(`site.config.json: redirect "${from}" sits under the page ${parent}.`);
+      });
+    }
+    if (!owner[to] && !staticRoutes.has(to)) errors.push(`site.config.json: redirect "${from}" goes to "${to}", which is not a page of the site.`);
+  }
 
   const staticPages = {};
   for (const f of staticFiles) {
@@ -211,6 +228,24 @@ P.hydrate(P.h(dc.get(${json(c.name)}), null), document.getElementById('dc-root')
   fs.copyFileSync(runtimeFile, path.join(outDir, 'assets/dc-runtime.js'));
   fs.writeFileSync(path.join(outDir, 'robots.txt'), live ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
   fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
+  // Pages serves 404.html for any unknown path. Webflow answered /name/ with a 301 to /name, so
+  // links with a trailing slash still land: strip it, keep the query, and try again once.
+  fs.writeFileSync(path.join(outDir, '404.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="robots" content="noindex">
+<script>var p=location.pathname;if(p.length>1&&p.slice(-1)==='/')location.replace(p.replace(/\\/+$/,'')+location.search+location.hash)</script>
+</head><body><p>Page not found. <a href="/">Go to the home page</a>.</p></body></html>
+`);
+  for (const [from, to] of Object.entries(redirects)) {
+    const f = path.join(outDir, fileForRoute(from));
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Redirecting</title>
+<link rel="canonical" href="https://${domain}${esc(to)}"><meta name="robots" content="noindex">
+<script>location.replace(${json(to)}+location.search+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=${esc(to)}"></noscript>
+</head><body><a href="${esc(to)}">${esc(to)}</a></body></html>
+`);
+  }
   return { pages: built, errors };
 }
 
