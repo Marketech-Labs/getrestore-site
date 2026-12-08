@@ -1,6 +1,6 @@
 {
   "canvas": "https://claude.ai/artifact/7Wfn4T3L2tKBfD9roxPbYk",
-  "stage": "staging",
+  "stage": "production",
   "domains": {
     "staging": "new.getrestore.ai",
     "production": "getrestore.ai"
@@ -9,7 +9,8 @@
   "routes": {
     "Main": "/",
     "Trial": "/start-free-trial",
-    "Demo": "/demo"
+    "Demo": "/demo",
+    "Privacy": "/privacy-policy"
   },
   "tracking": {
     "metaPixelId": "1073168573804213",
@@ -55,6 +56,19 @@
     "/case-study/peace-collective": "/case-peacecollective",
     "/case-study/unhide": "/case-unhide",
     "/case-study/watermans-x-retention-for-brands-x-restore-ai": "/case-watermans",
-    "/case-study/restore-ai-vs-elevar": "/"
+    "/case-study/restore-ai-vs-elevar": "/",
+    "/blackcrow-alternative": "/",
+    "/compare-customer-id-platforms": "/",
+    "/new-home": "/",
+    "/case-studies/peace-collective": "/case-peacecollective",
+    "/case-studies/case-studies-peace-collective": "/case-peacecollective",
+    "/case-studies-peace-collective": "/case-peacecollective",
+    "/peace-collective": "/case-peacecollective",
+    "/case-studies/hours-collection": "/case-hours",
+    "/case-studies/case-studies-hours-collection": "/case-hours",
+    "/case-studies-hours-collection": "/case-hours",
+    "/hours-collection": "/case-hours",
+    "/case-studies-unhide": "/case-unhide",
+    "/unhide": "/case-unhide"
   }
 }
